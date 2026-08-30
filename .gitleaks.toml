@@ -1,0 +1,8 @@
+[allowlist]
+description = "Allow intentional public demo credentials only"
+
+paths = [
+  '''api/app/scripts/seed.py''',
+  '''web/src/app/login/page.tsx''',
+  '''README.md'''
+]
