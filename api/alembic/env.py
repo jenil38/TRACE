@@ -20,7 +20,22 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
+POSTGRES_ONLY_INDEXES = {
+    "ix_case_file_title_trgm",
+    "ix_chunk_content_fts",
+    "ix_chunk_embedding_cosine",
+}
 
+
+def include_object(object, name, type_, reflected, compare_to):
+    if (
+        type_ == "index"
+        and reflected
+        and name in POSTGRES_ONLY_INDEXES
+    ):
+        return False
+
+    return True
 def run_migrations_offline() -> None:
     context.configure(
         url=settings.database_url,
@@ -45,6 +60,7 @@ def run_migrations_online() -> None:
             connection=connection,
             target_metadata=target_metadata,
             compare_type=True,
+            include_object=include_object,
             # SQLite cannot ALTER most things in place; batch mode rebuilds the
             # table instead, which keeps one migration set valid on both engines.
             render_as_batch=settings.database_url.startswith("sqlite"),
