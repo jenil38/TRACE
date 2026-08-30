@@ -1,0 +1,9 @@
+node_modules/
+.next/
+*.log
+
+# Never copy secrets into an image. A .env present in the build context would
+# otherwise be baked into a layer and travel with every push of that image.
+.env
+.env.*
+!.env.example

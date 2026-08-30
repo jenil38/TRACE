@@ -1,0 +1,83 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: eci
+      POSTGRES_PASSWORD: eci
+      POSTGRES_DB: eci
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eci -d eci"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./api
+    environment: &backend-env
+      ECI_DATABASE_URL: postgresql+psycopg://eci:eci@db:5432/eci
+      ECI_JWT_SECRET: ${ECI_JWT_SECRET:-dev-secret-change-me-in-production}
+      # This file is the local demo stack, so it declares itself development.
+      # The API refuses to start with the default signing key under any other
+      # environment name — deploying it means supplying a real ECI_JWT_SECRET
+      # and setting ECI_ENVIRONMENT to production, in that order.
+      ECI_ENVIRONMENT: ${ECI_ENVIRONMENT:-development}
+      ECI_STORAGE_DIR: /data/documents
+      ECI_CORS_ORIGINS: '["http://localhost:3000"]'
+      # Providers default to the offline implementations so the stack runs with
+      # no API keys. Set a key and flip the provider to use a hosted model.
+      ECI_EMBEDDING_PROVIDER: ${ECI_EMBEDDING_PROVIDER:-local}
+      ECI_GENERATOR_PROVIDER: ${ECI_GENERATOR_PROVIDER:-extractive}
+      ECI_OPENAI_API_KEY: ${ECI_OPENAI_API_KEY:-}
+      ECI_ANTHROPIC_API_KEY: ${ECI_ANTHROPIC_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - doc-data:/data/documents
+    # Alembic owns the schema; the API never creates it in a real deployment.
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    build:
+      context: ./api
+    environment: *backend-env
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - doc-data:/data/documents
+    # Separate process so CPU-bound ingestion never competes with request
+    # handling for the GIL. Scale with `docker compose up --scale worker=4`.
+    command: python -m app.workers.worker
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
+  doc-data:
