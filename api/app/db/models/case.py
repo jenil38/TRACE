@@ -126,8 +126,12 @@ class CaseNote(Base, TimestampMixin):
 
 
 class CaseEvent(Base):
-    """Append-only ledger. UPDATE/DELETE are revoked at the DB role level in
-    production (see alembic migration); the ORM never mutates these rows."""
+    """Append-only ledger.
+
+    On PostgreSQL a BEFORE UPDATE OR DELETE trigger installed by the migration
+    rejects any mutation outright. On SQLite there is no such guard, so the
+    append-only property rests on `services.events` being the only writer.
+    """
 
     __tablename__ = "case_event"
     __table_args__ = (

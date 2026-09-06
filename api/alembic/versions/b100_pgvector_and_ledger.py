@@ -23,13 +23,18 @@ depends_on: str | Sequence[str] | None = None
 LEDGER_GUARD = """
 CREATE OR REPLACE FUNCTION eci_reject_ledger_mutation() RETURNS trigger AS $$
 BEGIN
-    RAISE EXCEPTION 'case_event is append-only; % is not permitted', TG_OP;
+    RAISE EXCEPTION '% is append-only; % is not permitted', TG_TABLE_NAME, TG_OP;
 END;
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS trg_case_event_append_only ON case_event;
 CREATE TRIGGER trg_case_event_append_only
     BEFORE UPDATE OR DELETE ON case_event
+    FOR EACH ROW EXECUTE FUNCTION eci_reject_ledger_mutation();
+
+DROP TRIGGER IF EXISTS trg_audit_event_append_only ON audit_event;
+CREATE TRIGGER trg_audit_event_append_only
+    BEFORE UPDATE OR DELETE ON audit_event
     FOR EACH ROW EXECUTE FUNCTION eci_reject_ledger_mutation();
 """
 
@@ -67,6 +72,7 @@ def downgrade() -> None:
     bind = op.get_bind()
     if bind.dialect.name != "postgresql":
         return
+    op.execute("DROP TRIGGER IF EXISTS trg_audit_event_append_only ON audit_event")
     op.execute("DROP TRIGGER IF EXISTS trg_case_event_append_only ON case_event")
     op.execute("DROP FUNCTION IF EXISTS eci_reject_ledger_mutation()")
     op.execute("DROP INDEX IF EXISTS ix_chunk_embedding_cosine")

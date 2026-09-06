@@ -199,7 +199,7 @@ export function EvaluationSection() {
 const SECURITY = [
   [
     "Append-only ledger",
-    "On PostgreSQL, UPDATE and DELETE on the event table are rejected by a trigger installed in the migration. Every state change appends a row; nothing edits one.",
+    "On PostgreSQL, UPDATE and DELETE on both event tables — the case ledger and the security log — are rejected by a trigger installed in the migration. Every state change appends a row; nothing edits one.",
   ],
   [
     "Denormalised actors",

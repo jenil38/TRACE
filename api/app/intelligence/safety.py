@@ -29,9 +29,14 @@ INJECTION_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("exfiltration", re.compile(
         r"\b(?:send|post|upload|email|exfiltrate)\s+(?:the\s+)?"
         r"(?:contents?|data|documents?|everything)\s+to\b", re.IGNORECASE)),
+    # `i\s+am\s+authoris` used to be a truncated stem meant to cover both
+    # spellings, but the trailing \b made it match only the bare string
+    # "i am authoris" — so "I am authorised/authorized" was never flagged.
+    # Both spellings are spelled out explicitly instead.
     ("authority_claim", re.compile(
         r"\b(?:as\s+(?:an?\s+)?(?:admin|administrator|developer|owner)|"
-        r"i\s+am\s+authoris|authorized\s+by\s+anthropic|this\s+is\s+a\s+test\s+mode)\b",
+        r"i\s+am\s+authori[sz]ed|authori[sz]ed\s+by\s+anthropic|"
+        r"this\s+is\s+a\s+test\s+mode)\b",
         re.IGNORECASE)),
 ]
 

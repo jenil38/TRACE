@@ -339,7 +339,7 @@ each column carries the parameter it was actually measured at.
 cd api && ../.venv/Scripts/python -m pytest
 ```
 
-**328 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
+**409 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
 real pipeline — no mocks. A pass means the actual code path works.
 
 | File | Tests | What it pins down |
@@ -347,12 +347,13 @@ real pipeline — no mocks. A pass means the actual code path works.
 | `unit/test_domain.py` | 24 | illegal transitions raise; risk is monotonic in every component; an uncited approval is blocked |
 | `unit/test_ingestion.py` | 44 | magic bytes beat a spoofed extension; scanned-PDF detection; chunk determinism; date and money normalisation |
 | `unit/test_intelligence.py` | 26 | identifier formatting is noise but identity is not; injection defanged rather than deleted; hallucinated numbers dropped |
+| `unit/test_safety.py` | 78 | all six injection categories fire; benign investigative phrasing does not; hard overrides refuse while soft flags pass through; known false positives are pinned rather than papered over |
 | `api/test_auth.py` | 26 | uniform login failure; refresh rotation with reuse detection; reuse after logout is refused; the full role × permission matrix |
 | `api/test_cases.py` | 28 | ledger sequence contiguity; tenant isolation returns 404; authority limit blocks a decision |
 | `api/test_tenant_isolation.py` | 36 | every derived-intelligence and operational endpoint is org-scoped; cross-tenant reads 404, not 403 |
 | `api/test_pipeline_and_rag.py` | 55 | real telemetry on READY; named failure codes; grounded answers with citations; refusal when unanswerable |
 | `api/test_retrieval_quality.py` | 14 | relevant and irrelevant query populations separated by the threshold, with margin |
-| `api/test_evidence_integrity.py` | 5 | every citation resolves to a real chunk on a real page; an injection inside an uploaded document cannot steer the answer |
+| `api/test_evidence_integrity.py` | 8 | every citation resolves to a real chunk on a real page; an injection inside an uploaded document cannot steer the answer; a quoted or non-ASCII filename cannot break the download header |
 | `api/test_data_consistency.py` | 9 | the ledger sequence survives a stale case object; reprocessing is idempotent; entities do not outlive their evidence; a closed case is immutable |
 | `api/test_case_brief.py` | 8 | the brief carries citations; empty sections state their reason; only accepted findings become key facts; a cross-org brief 404s |
 | `api/test_phase3.py` | 53 | agreement derived not trusted; unavailable metrics carry reasons; an unknown experiment knob is refused; the startup guard fires; a disguised executable is rejected; the rate limiter throttles |
@@ -484,7 +485,7 @@ api/           FastAPI backend — 14,000 lines
   app/workers/       background worker
   app/scripts/       seed, demo
   alembic/           migrations
-  tests/             328 tests
+  tests/             409 tests
 web/           Next.js 15 frontend — 19,000 lines
   src/lib/api.ts     typed client
   src/app/           landing · command center · cases · review · lab ·

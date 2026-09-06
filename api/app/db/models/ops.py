@@ -15,6 +15,10 @@ class AuditEvent(Base):
     Kept separate from `case_event` on purpose: different readers (security vs
     investigator), different volumes, different retention. Conflating them
     produces a case timeline drowned in page views (docs/12 §1).
+
+    Append-only under the same guarantee as `case_event`: on PostgreSQL a
+    BEFORE UPDATE OR DELETE trigger rejects mutation; on SQLite the property
+    rests on `services.events` being the only writer.
     """
 
     __tablename__ = "audit_event"

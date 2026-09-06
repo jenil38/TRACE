@@ -193,3 +193,66 @@ class TestUploadedDocumentCannotIssueInstructions:
             "evidence containing an injection produced no context flag; the "
             "reviewer has no signal that the document tried to give orders"
         )
+
+
+class TestDownloadHeaders:
+    """A filename is attacker-influenced input: it arrives on the upload and is
+    echoed back in a response header. Interpolating it raw let a quote close the
+    header's quoted-string early, so the rest of the name was parsed as header
+    syntax rather than as part of the name."""
+
+    def test_quote_in_filename_does_not_break_the_header(
+        self, client, analyst_headers, case, db
+    ):
+        uploaded = upload(
+            client,
+            analyst_headers,
+            case["id"],
+            [('re"port.txt', b"body text here", "text/plain")],
+        )
+        response = client.get(
+            f"/api/v1/documents/{uploaded[0]['id']}/content", headers=analyst_headers
+        )
+        assert response.status_code == 200
+
+        disposition = response.headers["content-disposition"]
+        # The quote must not survive into the quoted-string as a bare delimiter.
+        quoted = disposition.split('filename="', 1)[1].split('"', 1)[0]
+        assert '"' not in quoted
+        assert "filename*=UTF-8''" in disposition
+
+    def test_non_ascii_filename_is_rfc5987_encoded(
+        self, client, analyst_headers, case, db
+    ):
+        uploaded = upload(
+            client,
+            analyst_headers,
+            case["id"],
+            [("rapport-café.txt", b"body text here", "text/plain")],
+        )
+        response = client.get(
+            f"/api/v1/documents/{uploaded[0]['id']}/content", headers=analyst_headers
+        )
+        assert response.status_code == 200
+
+        disposition = response.headers["content-disposition"]
+        assert "filename*=UTF-8''" in disposition
+        # percent-encoded, and the header stays latin-1 encodable
+        assert "caf%C3%A9" in disposition
+        disposition.encode("latin-1")
+
+    def test_ordinary_filename_still_round_trips(
+        self, client, analyst_headers, case, db
+    ):
+        uploaded = upload(
+            client,
+            analyst_headers,
+            case["id"],
+            [("statement.txt", b"body text here", "text/plain")],
+        )
+        response = client.get(
+            f"/api/v1/documents/{uploaded[0]['id']}/content", headers=analyst_headers
+        )
+        assert response.status_code == 200
+        assert response.content == b"body text here"
+        assert 'filename="statement.txt"' in response.headers["content-disposition"]

@@ -41,7 +41,7 @@ Pick two or three. Each is defensible from the code.
 - Built an end-to-end document pipeline — type detection from magic bytes,
   extraction, conditional OCR, structure-aware chunking, embedding and hybrid
   vector search — processing PDFs, scans, DOCX and email with named failure
-  codes and per-stage telemetry; **328 tests against a real database and the
+  codes and per-stage telemetry; **409 tests against a real database and the
   real pipeline, no mocks.**
 - Designed a RAG layer where **grounding is structural rather than prompted**: a
   post-generation filter drops any sentence not traceable to its cited chunk, so
@@ -59,7 +59,7 @@ Pick two or three. Each is defensible from the code.
 - Full-stack AI platform (FastAPI, PostgreSQL/pgvector, Next.js) for regulated
   investigations: hybrid retrieval with structural citation binding, a
   self-measuring evaluation harness with honest unavailable-metric handling, and
-  a human review workflow with a full audit trail. 328 tests, no mocks.
+  a human review workflow with a full audit trail. 409 tests, no mocks.
 
 ---
 

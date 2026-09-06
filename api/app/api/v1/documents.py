@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse
@@ -283,11 +284,19 @@ def download(
     path = settings.storage_dir / document.storage_key
     if not path.exists():
         raise HTTPException(status_code=404, detail="Stored file is missing")
+    ascii_name = document.filename.encode("ascii", "replace").decode()
+    safe_ascii = ascii_name.replace('"', "_").replace("\\", "_")
+    utf8_name = quote(document.filename, safe="")
     return FileResponse(
         path,
         media_type=document.mime_type,
         filename=document.filename,
-        headers={"Content-Disposition": f'inline; filename="{document.filename}"'},
+        headers={
+            "Content-Disposition": (
+                f'inline; filename="{safe_ascii}"; '
+                f"filename*=UTF-8''{utf8_name}"
+            )
+        },
     )
 
 
