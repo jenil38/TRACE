@@ -73,7 +73,7 @@ function CommandPalette({
 }) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
-  // Only fetched while the palette is open — it is a search surface, not a
+  // Only fetched while the palette is open - it is a search surface, not a
   // background subscription.
   const cases = useResource(() => api.listCases(), [open], { enabled: open });
 
@@ -282,7 +282,7 @@ const SHORTCUTS: { group: string; items: [string, string][] }[] = [
     items: [
       ["[", "Toggle evidence rail"],
       ["]", "Toggle intelligence rail"],
-      ["1 – 6", "Switch centre tab"],
+      ["1 - 6", "Switch centre tab"],
       ["J / K", "Next / previous item"],
       ["A", "Accept focused finding"],
       ["X", "Reject focused finding"],

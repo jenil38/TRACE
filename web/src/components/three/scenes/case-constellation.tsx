@@ -18,7 +18,7 @@ import { use3DEnabled } from "@/hooks";
  *   size = document count  colour = risk band  halo = requires review
  *   edges = shared entities between cases (the fraud-ring signal)
  *
- * Every axis encodes a variable — that is the entry price for 3D (docs/15 §1).
+ * Every axis encodes a variable - that is the entry price for 3D (docs/15 §1).
  */
 export function CaseConstellationScene({
   nodes,
@@ -62,7 +62,7 @@ export function CaseConstellationScene({
         autoRotate={!selectedId}
       />
 
-      {/* axis reference — the scene is unreadable without labelled axes */}
+      {/* axis reference - the scene is unreadable without labelled axes */}
       <AxisRule
         from={[-24, -16, 0]}
         to={[24, -16, 0]}
@@ -165,7 +165,7 @@ function CaseNode({
         </mesh>
       )}
 
-      {/* drop line to the risk floor — makes the Y axis readable */}
+      {/* drop line to the risk floor - makes the Y axis readable */}
       {!dimmed && (
         <Line
           points={[

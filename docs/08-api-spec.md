@@ -1,4 +1,4 @@
-# 08 — API Structure
+# 08 - API Structure
 
 Base: `/api/v1`. JSON only. JWT bearer. Cursor pagination. All mutating routes accept an
 `Idempotency-Key` header.
@@ -11,7 +11,7 @@ Base: `/api/v1`. JSON only. JWT bearer. Cursor pagination. All mutating routes a
 - **Pagination**: `?limit=50&cursor=…` → `{ "items": [...], "nextCursor": "…", "total": 1284 }`
 - **Filtering**: repeatable typed params, e.g. `?state=ANALYSIS&state=IN_REVIEW&riskBand=HIGH`
 - **Sorting**: `?sort=-riskScore,slaDueAt`
-- **Sparse fields**: `?include=riskComponents,counts` — the case index does not pay for the
+- **Sparse fields**: `?include=riskComponents,counts` - the case index does not pay for the
   workspace payload.
 
 ## Auth
@@ -66,7 +66,7 @@ PUT; the client uploads directly to object storage; `POST /documents:complete` e
 | GET | `/cases/{id}/contradictions` | `case:read` |
 | POST | `/contradictions/{id}/resolve` | `finding:decide` |
 | GET | `/cases/{id}/policy-references` | `case:read` |
-| POST | `/cases/{id}/summarise` | `ai:invoke` — regenerate the grounded brief |
+| POST | `/cases/{id}/summarise` | `ai:invoke` - regenerate the grounded brief |
 
 ## Search & copilot
 
@@ -82,7 +82,7 @@ committed to case state until the terminal grounded response has passed validati
 
 | Method | Path | Permission |
 | --- | --- | --- |
-| GET | `/review` | `review:read` — queue with reason codes and SLA headroom |
+| GET | `/review` | `review:read` - queue with reason codes and SLA headroom |
 | POST | `/review/{id}/claim` | `review:act` |
 | POST | `/review/{id}/approve` | `review:act` |
 | POST | `/review/{id}/return` | `review:act` |
@@ -91,8 +91,8 @@ committed to case state until the terminal grounded response has passed validati
 
 | Method | Path | Permission |
 | --- | --- | --- |
-| GET | `/cases/{id}/events` | `case:read` — the ledger, filterable by actor type |
-| GET | `/audit` | `audit:read` — org-wide, cross-case |
+| GET | `/cases/{id}/events` | `case:read` - the ledger, filterable by actor type |
+| GET | `/audit` | `audit:read` - org-wide, cross-case |
 | GET | `/health` | public liveness; `/health/detail` requires `ops:read` |
 | GET | `/metrics` | Prometheus scrape, network-restricted |
 

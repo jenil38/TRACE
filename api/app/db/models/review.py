@@ -1,7 +1,7 @@
 """Human review: AI recommendation vs human decision.
 
 The product's core claim is that a model *proposes* and a human *decides*. That
-only means something if both sides are recorded separately and comparably — so a
+only means something if both sides are recorded separately and comparably - so a
 recommendation is a first-class row with its own evidence and rationale, and the
 reviewer's decision records what they did to it (accepted it, changed it, threw
 it out, or asked for more evidence) rather than just an outcome.
@@ -27,7 +27,7 @@ from app.db.types import GUID, JSONDict, new_id
 
 
 class Recommendation(Base, TimestampMixin):
-    """What the system would do, and why — generated before a human looks."""
+    """What the system would do, and why - generated before a human looks."""
 
     __tablename__ = "recommendation"
     __table_args__ = (Index("ix_recommendation_case_status", "case_id", "status"),)
@@ -46,7 +46,7 @@ class Recommendation(Base, TimestampMixin):
     headline: Mapped[str] = mapped_column(String(400), nullable=False)
     rationale: Mapped[str] = mapped_column(Text, nullable=False)
     confidence: Mapped[float] = mapped_column(Numeric(4, 3), default=0.0, nullable=False)
-    #: the ordered signals that produced it — never a bare score
+    #: the ordered signals that produced it - never a bare score
     drivers: Mapped[list] = mapped_column(JSONDict, default=list, nullable=False)
     #: [{documentId, documentName, page, quote, chunkId, relevance}]
     evidence: Mapped[list] = mapped_column(JSONDict, default=list, nullable=False)
@@ -92,13 +92,13 @@ class ReviewDecision(Base, TimestampMixin):
     decision: Mapped[str] = mapped_column(String(24), nullable=False)
     #: the action actually taken, which may differ from the recommended one
     final_action: Mapped[str] = mapped_column(String(24), nullable=False)
-    #: ACCEPTED | MODIFIED | OVERTURNED — derived, stored for cheap aggregation
+    #: ACCEPTED | MODIFIED | OVERTURNED - derived, stored for cheap aggregation
     agreement: Mapped[str] = mapped_column(String(16), nullable=False, default="ACCEPTED")
     final_value: Mapped[float | None] = mapped_column(Numeric(14, 2))
     note: Mapped[str] = mapped_column(Text, nullable=False)
     #: for REQUEST_EVIDENCE: which manifest entries were asked for
     requested_evidence: Mapped[list] = mapped_column(JSONDict, default=list, nullable=False)
-    #: citations the reviewer actually opened — evidence that review was real
+    #: citations the reviewer actually opened - evidence that review was real
     inspected_citations: Mapped[list] = mapped_column(JSONDict, default=list, nullable=False)
 
     reviewer_id: Mapped[str | None] = mapped_column(

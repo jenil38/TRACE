@@ -30,7 +30,7 @@ class TestRegistration:
     @pytest.mark.parametrize("requested", ["ADMIN", "REVIEWER", "ANALYST"])
     def test_registration_ignores_the_requested_role(self, client, requested):
         """Creating a *new* organisation makes you its admin because there is
-        nobody else to grant it. The requested role is never consulted — asking
+        nobody else to grant it. The requested role is never consulted - asking
         for REVIEWER previously granted `review:act` and `case:decide`."""
         response = client.post(
             "/api/v1/auth/register",
@@ -51,7 +51,7 @@ class TestRegistration:
 
     def test_email_is_globally_unique_across_organisations(self, client, admin):
         """Login resolves an account by email alone. Two rows sharing an address
-        made that lookup non-deterministic — you could be authenticated against
+        made that lookup non-deterministic - you could be authenticated against
         the wrong tenant, or refused with the correct password."""
         response = client.post(
             "/api/v1/auth/register",
@@ -178,7 +178,7 @@ class TestTokens:
         """This previously asserted 200.
 
         Logout set `refresh_family = None`, and the reuse check read
-        `if user.refresh_family and ...` — a NULL family made that condition
+        `if user.refresh_family and ...` - a NULL family made that condition
         falsy and skipped verification entirely, so a refresh token presented
         after logout minted a brand new session. The revocation re-enabled
         exactly the tokens it was meant to kill.
@@ -219,7 +219,7 @@ class TestTokens:
             "/api/v1/auth/refresh", json={"refreshToken": analyst["refreshToken"]}
         ).status_code == 401
 
-        # Detection revokes the family, so the legitimate token dies too — the
+        # Detection revokes the family, so the legitimate token dies too - the
         # safe direction when a token has demonstrably leaked.
         assert client.post(
             "/api/v1/auth/refresh", json={"refreshToken": current}

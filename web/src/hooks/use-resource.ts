@@ -141,7 +141,7 @@ export function useCaseStream(
       try {
         handlersRef.current.onEvent?.(JSON.parse(e.data));
       } catch {
-        /* malformed frame — skip it rather than tear down the stream */
+        /* malformed frame - skip it rather than tear down the stream */
       }
     };
     const onDocStatus = (e: MessageEvent) => {

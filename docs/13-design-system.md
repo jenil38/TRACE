@@ -1,9 +1,9 @@
-# 13 — Design System: "OBSIDIAN"
+# 13 - Design System: "OBSIDIAN"
 
 ## 1. Design direction
 
 The interface is an **instrument**, not a dashboard. Reference points: a forensic lab bench, a
-Bloomberg terminal, a film-grading suite, a mastering console. Dark, matte, dense, quiet — with a
+Bloomberg terminal, a film-grading suite, a mastering console. Dark, matte, dense, quiet - with a
 single cold accent that behaves like an indicator lamp rather than a brand colour.
 
 Four principles, applied as tie-breakers whenever a design decision is contested:
@@ -41,10 +41,10 @@ Defined as HSL channel triplets in CSS variables so Tailwind can compose them wi
 | `--text-tertiary` | `hsl(220 8% 48%)` | |
 | `--text-disabled` | `hsl(220 8% 34%)` | |
 
-Surfaces are **cool-neutral, not pure grey** — a 220° hue at 10–14% saturation. Pure `#111` reads
+Surfaces are **cool-neutral, not pure grey** - a 220° hue at 10-14% saturation. Pure `#111` reads
 cheap; a slight blue-slate cast reads like calibrated equipment.
 
-### Accent — "Verdigris"
+### Accent - "Verdigris"
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ cheap; a slight blue-slate cast reads like calibrated equipment.
 | `--accent-muted` | `hsl(168 40% 22%)` | tinted fills, chip backgrounds |
 | `--accent-contrast` | `hsl(220 20% 6%)` | text on accent |
 
-One accent. It never means "good" or "bad" — it means **"the system is paying attention here"**:
+One accent. It never means "good" or "bad" - it means **"the system is paying attention here"**:
 current selection, focus, active tab, live pipeline, retrieved chunk. This separation of accent
 from semantics is what lets status colours stay legible.
 
@@ -82,8 +82,8 @@ for AA contrast on light. Status hues darken ~12% lightness and gain ~6% saturat
 
 | Role | Family | Rationale |
 | --- | --- | --- |
-| Display | **Instrument Serif** | The forensic/legal register. A serif on a landing hero and section titles is the single most differentiating typographic choice here — it reads as gravitas, not startup. |
-| UI / body | **Inter** | Highest legibility at 12–14 px in dense tables. |
+| Display | **Instrument Serif** | The forensic/legal register. A serif on a landing hero and section titles is the single most differentiating typographic choice here - it reads as gravitas, not startup. |
+| UI / body | **Inter** | Highest legibility at 12-14 px in dense tables. |
 | Data / mono | **IBM Plex Mono** | Case numbers, ids, amounts, timestamps, confidences, code. Tabular figures are mandatory for scannable columns. |
 
 ### Scale (1.200 minor third, 14 px base)
@@ -107,10 +107,10 @@ letter-spacing. Never more than three type sizes in one panel. Display serif nev
 
 ## 4. Spacing, radius, elevation
 
-**Spacing** — 4 px base: `0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24` (× 4 px).
+**Spacing** - 4 px base: `0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24` (× 4 px).
 Component padding is drawn from `2 / 3 / 4` (8/12/16 px); section rhythm from `8 / 12 / 16`.
 
-**Radius** — deliberately tight; large radii read consumer.
+**Radius** - deliberately tight; large radii read consumer.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Component padding is drawn from `2 / 3 / 4` (8/12/16 px); section rhythm from `8
 | `--radius-lg` | 12 px | dialogs, popovers, drawers |
 | `--radius-xl` | 16 px | hero cards, feature surfaces |
 
-**Elevation** — a hierarchy of *four* levels, each a triple of (background step, border, shadow).
+**Elevation** - a hierarchy of *four* levels, each a triple of (background step, border, shadow).
 Shadows are near-black and low-spread; on dark backgrounds most of the elevation cue comes from
 the surface step and the border, not the shadow.
 
@@ -158,7 +158,7 @@ Every interactive element defines all seven:
 | --- | --- |
 | rest | surface + hairline |
 | hover | +1 surface step, border → `--line`, 120 ms |
-| active/pressed | −1 surface step, `scale(0.985)`, 80 ms |
+| active/pressed | -1 surface step, `scale(0.985)`, 80 ms |
 | focus-visible | `0 0 0 2px --bg-base, 0 0 0 4px --accent` (double ring, always visible on any surface) |
 | selected | accent left-bar (2 px) or accent border + `--accent-muted` tint |
 | disabled | `--text-disabled`, no hover, `cursor: not-allowed`, **and a reason on hover** |

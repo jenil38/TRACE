@@ -1,5 +1,5 @@
 /**
- * Domain types — the contract.
+ * Domain types - the contract.
  *
  * These shapes are the API response shapes from docs/08-api-spec.md. The mock
  * layer in src/data returns exactly these, so Phase 2 replaces function bodies
@@ -83,7 +83,7 @@ export interface CaseSummary {
   outcome?: CaseOutcome | null;
   tags: string[];
   counts: Partial<CaseCounts> & Record<string, number>;
-  /** case ids sharing >= 1 entity — the constellation edges */
+  /** case ids sharing >= 1 entity - the constellation edges */
   linkedCaseIds: string[];
   escalationReasons: EscalationReason[];
 }
@@ -146,7 +146,7 @@ export type DocClass =
   | "PHOTO"
   | "UNKNOWN";
 
-/** Ordered ingestion stages — these map 1:1 onto the pipeline visual. */
+/** Ordered ingestion stages - these map 1:1 onto the pipeline visual. */
 export const PIPELINE_STAGES = [
   "UPLOAD",
   "VALIDATION",
@@ -334,7 +334,7 @@ export interface CaseEntity {
   mentionCount: number;
   documentIds: string[];
   confidence: number;
-  /** entity appears in these other cases — drives the constellation links */
+  /** entity appears in these other cases - drives the constellation links */
   crossCaseIds: string[];
 }
 
@@ -497,7 +497,7 @@ export interface GraphNodeDatum {
   kind: GraphNodeKind;
   label: string;
   sublabel?: string;
-  /** 0..1 — drives node scale */
+  /** 0..1 - drives node scale */
   weight: number;
   status?: "ok" | "warn" | "critical" | "processing";
   position: [number, number, number];

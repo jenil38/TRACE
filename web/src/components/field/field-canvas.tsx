@@ -10,13 +10,13 @@ import { useFieldState } from "./field-store";
  * The single persistent WebGL layer behind the product.
  *
  * One context for the whole application. Before this existed, each `SceneWrapper`
- * created its own `<Canvas>` and the landing page mounted two at once — browsers
+ * created its own `<Canvas>` and the landing page mounted two at once - browsers
  * cap simultaneous contexts (~16) and evict the oldest, which shows up as a
  * scene silently going blank rather than as an error.
  *
  * Mounted once in the product shell and once on the landing page, at z-index 0.
  * Everything else composites above it. If WebGL is unavailable, the same visual
- * intent is carried by a CSS gradient — so no layout, contrast or workflow
+ * intent is carried by a CSS gradient - so no layout, contrast or workflow
  * depends on the canvas existing.
  */
 
@@ -36,7 +36,7 @@ export function FieldCanvas({
    *
    * Off inside the product. Browsers cap simultaneous contexts and evict the
    * oldest, so a full-bleed ambient canvas competing with the constellation
-   * meant one of them went blank — and the one that lost was the one carrying
+   * meant one of them went blank - and the one that lost was the one carrying
    * data. Ambient motion is worth a context on the landing page, where it is
    * the subject; it is not worth one behind a working dashboard, where the CSS
    * floor already carries the entire look.
@@ -59,7 +59,7 @@ export function FieldCanvas({
       {/* The CSS floor. Always painted, so the field has a defined look before
           the canvas loads, if it never loads, and behind it once it does. */}
       {/* Directional light, not a blob.
-          This was two large radial gradients — a soft coloured mass sitting in
+          This was two large radial gradients - a soft coloured mass sitting in
           the upper-left of every page, which is the "giant blurred colour blob"
           look the brief rules out and the single biggest reason the landing
           read as a generic AI startup. Replaced with a shallow linear wash from

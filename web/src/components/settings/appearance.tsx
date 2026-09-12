@@ -46,7 +46,7 @@ export function AppearanceSettings() {
                 {reduced ? "reduce" : "no-preference"}
               </span>
               . Ambient animation, camera easing and parallax are removed when set
-              to reduce — state changes still tint, they simply do not travel.
+              to reduce - state changes still tint, they simply do not travel.
             </p>
           </div>
         </div>

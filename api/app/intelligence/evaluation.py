@@ -1,7 +1,7 @@
 """Evaluation harness.
 
 Every number here is computed from rows in this database. Where a metric cannot
-be computed — because the required labels or provider telemetry do not exist —
+be computed - because the required labels or provider telemetry do not exist -
 it is returned with `available=False` and a stated reason. A metric is never
 defaulted to zero, because a zero reads as a measurement and "unavailable" does
 not.
@@ -138,7 +138,7 @@ def _normalise_config(config: dict) -> dict:
     """Canonicalise the config and refuse anything unrecognised.
 
     An unknown key used to be dropped in silence, so a run requested at k=3 was
-    executed and labelled at the default k=8 — a number that looks measured and
+    executed and labelled at the default k=8 - a number that looks measured and
     is not. Failing here means a mistyped knob is a loud error rather than a
     quietly wrong baseline.
     """
@@ -217,7 +217,7 @@ def run_experiment(
         # `settings.tau_retrieval` for the duration of the run and restore them
         # afterwards. `settings` is a single process-wide object, so while an
         # experiment was running *every concurrent user request* silently
-        # retrieved with the experiment's parameters — and a run that died
+        # retrieved with the experiment's parameters - and a run that died
         # between assignment and restore left the server permanently
         # misconfigured. Both legs now take these values as arguments.
         for item in eval_set.items:
@@ -326,7 +326,7 @@ def _run_item(
         cited = {c["documentName"] for c in answer.citations}
         result.citation_correct = bool(gold) and bool(cited & gold)
         # Faithfulness: every emitted sentence survived citation binding, which
-        # is a structural guarantee — verified here rather than assumed.
+        # is a structural guarantee - verified here rather than assumed.
         result.faithful = bool(answer.sections) and all(
             s.get("chunkId") for s in answer.sections
         )
@@ -479,7 +479,7 @@ def _percentile(values: list[float], p: float) -> float | None:
 # ------------------------------------------------- live system measurements --
 
 def document_metrics(db: Session, org_id: str) -> list[MetricValue]:
-    """Computed from the document table — always available once anything has
+    """Computed from the document table - always available once anything has
     been uploaded."""
     rows = db.execute(
         select(Document.status, func.count(Document.id))
@@ -545,7 +545,7 @@ def document_metrics(db: Session, org_id: str) -> list[MetricValue]:
 
 
 def system_metrics(db: Session, *, hours: int = 24) -> list[MetricValue]:
-    """Latency and error rate from `request_metric` — measured, not estimated."""
+    """Latency and error rate from `request_metric` - measured, not estimated."""
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     rows = db.execute(
         select(RequestMetric.duration_ms, RequestMetric.status_code, RequestMetric.kind)
@@ -575,7 +575,7 @@ def system_metrics(db: Session, *, hours: int = 24) -> list[MetricValue]:
                     description="Requests answered with a 5xx."),
         MetricValue("client_error_rate", "Client error rate", client_errors / len(rows),
                     True, sample_size=len(rows), higher_is_better=False,
-                    description="Requests answered with a 4xx — includes intentional 401/403."),
+                    description="Requests answered with a 4xx - includes intentional 401/403."),
     ]
 
     # These are *endpoint* timings, not internal operation timings: they include
@@ -610,7 +610,7 @@ def cost_metrics(db: Session, org_id: str, *, hours: int = 24) -> list[MetricVal
     """Token and call accounting.
 
     With the offline providers, tokens are counted exactly but there is no
-    price, so cost is reported unavailable rather than as 0.00 — which would
+    price, so cost is reported unavailable rather than as 0.00 - which would
     imply a measured zero spend.
     """
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
@@ -666,7 +666,7 @@ def cost_metrics(db: Session, org_id: str, *, hours: int = 24) -> list[MetricVal
 
 
 def rag_live_metrics(db: Session, org_id: str, *, hours: int = 24) -> list[MetricValue]:
-    """Ungraded production signals from real answers — distinct from the graded
+    """Ungraded production signals from real answers - distinct from the graded
     experiment metrics, which need a gold set."""
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     rows = db.execute(

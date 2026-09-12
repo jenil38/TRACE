@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  * Draws the line from a claim to the evidence it rests on.
  *
  * When a citation is hovered or focused, a curve connects the chip to the
- * document surface it points at. The relationship already exists in the data —
+ * document surface it points at. The relationship already exists in the data -
  * this makes it visible without requiring a click, so an analyst can sweep a
  * set of citations and see where each one lands.
  *
@@ -17,12 +17,12 @@ import { usePrefersReducedMotion } from "@/hooks";
  *
  * - Anchors register themselves by id; the overlay never queries the DOM by
  *   selector. A selector-based version breaks silently the moment a class name
- *   changes, and this is decoration for a correctness feature — it must fail
+ *   changes, and this is decoration for a correctness feature - it must fail
  *   invisibly rather than throw.
  * - Positions are read on demand, not stored. Rails resize and panes scroll;
  *   cached coordinates would draw lines to where things used to be.
  * - The overlay is `pointer-events: none` and `aria-hidden`. Nothing here is
- *   the only route to information — the citation chip is still a real link.
+ *   the only route to information - the citation chip is still a real link.
  */
 
 type Rect = { x: number; y: number; w: number; h: number };

@@ -132,8 +132,8 @@ async def upload_policy(
     """Upload a policy version.
 
     The document is attached to a hidden per-organisation policy case so it
-    reuses the entire ingestion pipeline — extraction, OCR, chunking, embedding
-    — rather than needing a parallel path that would inevitably drift.
+    reuses the entire ingestion pipeline - extraction, OCR, chunking, embedding
+    - rather than needing a parallel path that would inevitably drift.
     """
     data = await file.read()
     try:

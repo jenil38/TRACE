@@ -1,5 +1,5 @@
 /**
- * TRACE — brand constants.
+ * TRACE - brand constants.
  *
  * One source of truth for every user-facing name string. A rename that has to
  * be done with find-and-replace across forty files is a rename that will be
@@ -8,7 +8,7 @@
  *
  * Scope note: this is the *public* identity only. Database tables, API routes,
  * the `ECI_` environment prefix and the Python package names are deliberately
- * untouched — renaming internals for a marketing change would mean a migration,
+ * untouched - renaming internals for a marketing change would mean a migration,
  * a config break and a deployment risk in exchange for nothing a user sees.
  */
 
@@ -16,8 +16,8 @@ export const BRAND = {
   /** The product name. Set in caps at display sizes, never in body copy. */
   name: "TRACE",
 
-  /** Used where the name alone is ambiguous — page titles, meta, the login card. */
-  full: "TRACE — Evidence Intelligence Platform",
+  /** Used where the name alone is ambiguous - page titles, meta, the login card. */
+  full: "TRACE - Evidence Intelligence Platform",
 
   /** The positioning line. Sits under the mark, not in the hero. */
   tagline: "Evidence Intelligence for Human Decisions",
@@ -27,7 +27,7 @@ export const BRAND = {
 
   /** One line of what it actually does, for meta descriptions and the login card. */
   summary:
-    "Evidence-grounded investigation, retrieval and human review — every answer cites the page it came from.",
+    "Evidence-grounded investigation, retrieval and human review - every answer cites the page it came from.",
 
   /** Short descriptor set beneath the wordmark in the rail. */
   descriptor: "Evidence Intelligence",

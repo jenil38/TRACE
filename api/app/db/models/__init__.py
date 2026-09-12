@@ -1,4 +1,4 @@
-"""SQLAlchemy models — the schema from docs/07, made real.
+"""SQLAlchemy models - the schema from docs/07, made real.
 
 Import order matters only for relationship resolution; everything is re-exported
 here so `from app.db.models import X` always works.

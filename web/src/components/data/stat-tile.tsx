@@ -12,7 +12,7 @@ import { Tooltip } from "@/components/primitives/tooltip";
 /**
  * Number formatting is a named variant, not a callback. Server Components
  * render these tiles, and a function prop cannot cross the server/client
- * boundary — the union keeps the whole tile serialisable.
+ * boundary - the union keeps the whole tile serialisable.
  */
 export type StatFormat = "int" | "decimal1" | "decimal2" | "percent1";
 
@@ -112,7 +112,7 @@ export function StatTile({
   );
 }
 
-/** Custom SVG sparkline — Recharts is overkill for a 32px trace. */
+/** Custom SVG sparkline - Recharts is overkill for a 32px trace. */
 export function Sparkline({
   data,
   tone = "neutral",

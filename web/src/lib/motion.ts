@@ -3,7 +3,7 @@ import type { Transition, Variants } from "framer-motion";
 /**
  * Motion tokens (docs/14-motion-system.md).
  * Every animation in the product draws from this file. Ad-hoc durations are a
- * review failure — the vocabulary has to stay small to stay coherent.
+ * review failure - the vocabulary has to stay small to stay coherent.
  */
 
 export const DUR = {
@@ -42,7 +42,7 @@ export const SPRING_SOFT: Transition = {
  *
  * `DUR` above is tuned for utility: a table row appearing, a toast, a route
  * change. Those want to be over before you notice them. Cinematic beats want
- * the opposite — long enough to read as camera movement rather than as a
+ * the opposite - long enough to read as camera movement rather than as a
  * property changing. Using one vocabulary for both is why the landing page
  * felt like a dashboard: a 24ms stagger is invisible as choreography.
  *
@@ -55,7 +55,7 @@ export const SPATIAL = {
   drift: 1.4,
 } as const;
 
-/** Damped, never bouncy — an overshoot on a panel reads as a physics toy. */
+/** Damped, never bouncy - an overshoot on a panel reads as a physics toy. */
 export const SPRING_SPATIAL: Transition = {
   type: "spring",
   stiffness: 140,

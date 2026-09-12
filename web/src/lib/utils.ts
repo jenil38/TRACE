@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Deterministic pseudo-random from a string seed — mock data and 3D layouts
+/** Deterministic pseudo-random from a string seed - mock data and 3D layouts
  *  must be identical on server and client, and identical between sessions so
  *  spatial memory of the graph is preserved. */
 export function seeded(seed: string) {

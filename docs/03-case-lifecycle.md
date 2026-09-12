@@ -1,6 +1,6 @@
-# 03 — Case Lifecycle & State Machines
+# 03 - Case Lifecycle & State Machines
 
-The case is the central object. Everything else — documents, findings, entities, events — hangs
+The case is the central object. Everything else - documents, findings, entities, events - hangs
 off it. Three interlocking state machines govern the product: **case**, **document**, and
 **finding**.
 
@@ -44,13 +44,13 @@ off it. Three interlocking state machines govern the product: **case**, **docume
 
 | From | To | Trigger | Guard | Event emitted |
 | --- | --- | --- | --- | --- |
-| — | `DRAFT` | analyst creates case | `case:create` | `CASE.CREATED` |
-| `DRAFT` | `INTAKE` | first document `READY` | — | `CASE.STATE_CHANGED` |
+| - | `DRAFT` | analyst creates case | `case:create` | `CASE.CREATED` |
+| `DRAFT` | `INTAKE` | first document `READY` | - | `CASE.STATE_CHANGED` |
 | `INTAKE` | `ANALYSIS` | coverage satisfied **or** analyst override | `case:update` | `CASE.STATE_CHANGED` |
 | `ANALYSIS` | `BLOCKED` | evidence gap raised / info requested | `case:update` | `CASE.INFO_REQUESTED` |
-| `BLOCKED` | `ANALYSIS` | requested document reaches `READY` | — | `CASE.STATE_CHANGED` |
+| `BLOCKED` | `ANALYSIS` | requested document reaches `READY` | - | `CASE.STATE_CHANGED` |
 | `ANALYSIS` | `IN_REVIEW` | escalation rule fires **or** manual send | `case:escalate` | `CASE.ESCALATED` |
-| `ANALYSIS` | `READY_FOR_DECISION` | no open contradictions, confidence ≥ τ_auto | — | `CASE.STATE_CHANGED` |
+| `ANALYSIS` | `READY_FOR_DECISION` | no open contradictions, confidence ≥ τ_auto | - | `CASE.STATE_CHANGED` |
 | `IN_REVIEW` | `READY_FOR_DECISION` | reviewer approves findings | `review:approve` | `REVIEW.APPROVED` |
 | `IN_REVIEW` | `ANALYSIS` | reviewer rejects / returns | `review:reject` | `REVIEW.RETURNED` |
 | `READY_FOR_DECISION` | `DECIDED` | decision recorded with rationale | `case:decide` | `CASE.DECIDED` |
@@ -61,7 +61,7 @@ off it. Three interlocking state machines govern the product: **case**, **docume
 
 1. A case can never reach `DECIDED` with an unresolved contradiction of severity `HIGH`.
 2. A case can never reach `DECIDED` without at least one accepted finding carrying a citation.
-3. Backward transitions are always permitted to `ANALYSIS` and always emit an event — the ledger
+3. Backward transitions are always permitted to `ANALYSIS` and always emit an event - the ledger
    never rewrites, it appends.
 4. `CLOSED` is immutable. Reads and exports only.
 
@@ -137,7 +137,7 @@ templates its message from.
 
 ## 5. Risk scoring (deterministic in Phase 1)
 
-`riskScore` is a 0–100 integer computed from four weighted components, each independently
+`riskScore` is a 0-100 integer computed from four weighted components, each independently
 displayed so the number is never a black box:
 
 | Component | Weight | Signal |
@@ -147,7 +147,7 @@ displayed so the number is never a black box:
 | Financial exposure | 0.25 | claim value vs policy limit vs segment baseline |
 | Policy alignment | 0.20 | retrieved clause conflicts, exclusions triggered |
 
-Bands: `0–29 LOW`, `30–54 GUARDED`, `55–69 ELEVATED`, `70–84 HIGH`, `85–100 CRITICAL`.
+Bands: `0-29 LOW`, `30-54 GUARDED`, `55-69 ELEVATED`, `70-84 HIGH`, `85-100 CRITICAL`.
 
 The UI **always** shows the four components alongside the composite. A single risk number with no
 decomposition is exactly the kind of unexplainable output this product exists to eliminate.

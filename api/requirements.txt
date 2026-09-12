@@ -19,7 +19,7 @@ argon2-cffi==23.1.0
 # --- document processing ---
 PyMuPDF==1.25.1
 # pdfplumber pins pdfminer.six exactly; a newer pdfminer cannot be forced
-# without forking pdfplumber. Two advisories remain open here — recorded in
+# without forking pdfplumber. Two advisories remain open here - recorded in
 # the README rather than hidden.
 pdfplumber==0.11.7
 python-docx==1.1.2

@@ -45,7 +45,7 @@ export const Textarea = React.forwardRef<
 ));
 Textarea.displayName = "Textarea";
 
-/** Label is always visible — placeholder-as-label is banned (docs/16 §C5). */
+/** Label is always visible - placeholder-as-label is banned (docs/16 §C5). */
 export function Field({
   label,
   hint,

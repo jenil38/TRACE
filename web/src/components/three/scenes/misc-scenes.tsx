@@ -119,7 +119,7 @@ export function ProcessingPipelineScene({
         );
       })}
 
-      {/* flow particle between the active pair only — never all edges */}
+      {/* flow particle between the active pair only - never all edges */}
       {failedStage === undefined &&
         currentStage < positions.length - 1 &&
         caps.ambient && (
@@ -198,7 +198,7 @@ export function RiskFieldScene({ components }: { components: RiskComponents }) {
 /* ------------------------------------------------------- retrieval space -- */
 
 /**
- * Semantic neighbourhood the answer was drawn from — and, just as importantly,
+ * Semantic neighbourhood the answer was drawn from - and, just as importantly,
  * what was excluded below the relevance threshold.
  */
 export function RetrievalSpaceScene({

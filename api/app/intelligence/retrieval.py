@@ -1,7 +1,7 @@
 """Hybrid retrieval: dense + lexical, fused by reciprocal rank, then reranked.
 
-Dense-only retrieval fails on the exact tokens that decide these cases — policy
-numbers, VINs, invoice refs, clause references — so lexical is not optional
+Dense-only retrieval fails on the exact tokens that decide these cases - policy
+numbers, VINs, invoice refs, clause references - so lexical is not optional
 (docs/10 §1). Retrieval is always scoped to a case (plus its policy corpus);
 cross-case retrieval would leak evidence between claimants.
 """
@@ -52,7 +52,7 @@ QUESTION_PREFIX_RE = re.compile(
 
 
 def normalise_query(query: str) -> str:
-    """Reduce a question to its content terms. Never returns an empty string —
+    """Reduce a question to its content terms. Never returns an empty string -
     an over-eager strip must not silently turn a real query into nothing."""
     stripped = QUESTION_PREFIX_RE.sub("", query or "").strip(" ?.!,;:")
     return stripped if len(stripped) >= 3 else (query or "").strip()
@@ -133,7 +133,7 @@ def _candidate_query(db: Session, filters: RetrievalFilters, org_id: str):
     every other filter here narrows a result set for relevance, and mixing a
     security boundary in with them invites it being forgotten or overridden.
 
-    Before this, tenant scoping was implied by `filters.case_id` — so any search
+    Before this, tenant scoping was implied by `filters.case_id` - so any search
     that omitted a case (global search, policy search, an evaluation run) built
     its candidate pool from *every organisation's* chunks. `org_id` was accepted
     by `search()` but only ever written to the retrieval trace record, which
@@ -306,7 +306,7 @@ def search(
 
 
 def _fuse(scored: list[ScoredChunk]) -> list[ScoredChunk]:
-    """Reciprocal rank fusion — scale-free, so a dense cosine and a BM25 score
+    """Reciprocal rank fusion - scale-free, so a dense cosine and a BM25 score
     never have to be calibrated against each other."""
     by_dense = sorted(scored, key=lambda s: -s.dense)
     by_lex = sorted(scored, key=lambda s: -s.lexical)

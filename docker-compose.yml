@@ -23,7 +23,7 @@ services:
       ECI_JWT_SECRET: ${ECI_JWT_SECRET:-dev-secret-change-me-in-production}
       # This file is the local demo stack, so it declares itself development.
       # The API refuses to start with the default signing key under any other
-      # environment name — deploying it means supplying a real ECI_JWT_SECRET
+      # environment name - deploying it means supplying a real ECI_JWT_SECRET
       # and setting ECI_ENVIRONMENT to production, in that order.
       ECI_ENVIRONMENT: ${ECI_ENVIRONMENT:-development}
       ECI_STORAGE_DIR: /data/documents

@@ -103,7 +103,7 @@ export function EvaluationPanel({ metrics }: { metrics: EvaluationMetric[] }) {
   );
 }
 
-/** Custom SVG — a 7-bucket histogram does not need a charting library. */
+/** Custom SVG - a 7-bucket histogram does not need a charting library. */
 export function OcrHistogram({
   buckets,
 }: {
@@ -111,7 +111,7 @@ export function OcrHistogram({
 }) {
   const max = Math.max(...buckets.map((b) => b.count));
   const belowFloor = buckets
-    .filter((b) => Number(b.bucket.split("–")[0]) < 0.55)
+    .filter((b) => Number(b.bucket.split("-")[0]) < 0.55)
     .reduce((s, b) => s + b.count, 0);
 
   return (
@@ -122,7 +122,7 @@ export function OcrHistogram({
     >
       <ul className="space-y-1.5">
         {buckets.map((b) => {
-          const low = Number(b.bucket.split("–")[0]) < 0.55;
+          const low = Number(b.bucket.split("-")[0]) < 0.55;
           return (
             <li key={b.bucket} className="flex items-center gap-2">
               <span className="w-14 shrink-0 font-mono text-2xs tabular text-ink-tertiary">

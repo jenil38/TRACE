@@ -46,13 +46,13 @@ const INPUT_CLASS = cn(
  * Sign-in as a dark room with one lamp.
  *
  * The screen opens pure black: nothing is visible but a hanging dome lamp,
- * swaying, an ember glowing in its mouth. Switching it on — click the dome or
- * pull the chain — surges the bulb, a thunderstorm strikes twice across the
+ * swaying, an ember glowing in its mouth. Switching it on - click the dome or
+ * pull the chain - surges the bulb, a thunderstorm strikes twice across the
  * room behind it, and when the lightning fades the lamp holds a steady
  * moonlight beam and the sign-in card assembles in it, piece by piece.
  *
  * The dark is theatre, never a lock: the form stays in the tab order, and
- * focusing any field from the keyboard switches the light on by itself —
+ * focusing any field from the keyboard switches the light on by itself -
  * quietly, without the storm, since someone already typing wants the form,
  * not a show.
  */
@@ -362,7 +362,7 @@ function LoginForm() {
                     <li key={account}>
                       <button
                         type="button"
-                        title={`${account} — ${description}`}
+                        title={`${account} - ${description}`}
                         onClick={() => {
                           setMode("login");
                           setEmail(account);
@@ -411,7 +411,7 @@ function LoginForm() {
           )}
         >
           All seeded data is fictional. Documents are processed through the real
-          pipeline — extraction, OCR, chunking, embedding and entity recognition
+          pipeline - extraction, OCR, chunking, embedding and entity recognition
           all actually run.
         </p>
       </main>

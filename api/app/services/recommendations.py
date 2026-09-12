@@ -158,7 +158,7 @@ def build(db: Session, case: Case, *, review_item: ReviewItem | None = None) -> 
     score = sum(d.weight for d in drivers)
 
     # Action selection is a small, readable ladder rather than a threshold on a
-    # single opaque number — the reviewer can see which rung was hit and why.
+    # single opaque number - the reviewer can see which rung was hit and why.
     if failed or gaps:
         action = "REQUEST_EVIDENCE"
     elif high:
@@ -257,13 +257,13 @@ def _rationale(action: str, drivers: list[Driver], case: Case) -> str:
     parts = [f"Recommended action: {ACTIONS[action].lower()}."]
     if positive:
         parts.append(
-            "Escalating signals — "
+            "Escalating signals - "
             + "; ".join(f"{d.label.lower()} ({d.detail})" for d in positive)
             + "."
         )
     if negative:
         parts.append(
-            "Mitigating signals — "
+            "Mitigating signals - "
             + "; ".join(f"{d.label.lower()} ({d.detail})" for d in negative)
             + "."
         )

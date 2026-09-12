@@ -1,4 +1,4 @@
-"""Case service — numbering, coverage, risk recomputation, escalation."""
+"""Case service - numbering, coverage, risk recomputation, escalation."""
 
 from __future__ import annotations
 

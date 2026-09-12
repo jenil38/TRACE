@@ -1,4 +1,4 @@
-# 10 — AI / RAG Architecture
+# 10 - AI / RAG Architecture
 
 Phase 2 implementation target. Designed now because the UI's contract with the AI layer
 (confidence, citations, refusal) is already enforced in Phase 1 component props.
@@ -23,7 +23,7 @@ query
 ```
 
 **Scoped by default.** Retrieval is filtered to the current case, plus the policy corpus the case's
-policy schedule resolves to. Cross-case retrieval requires an explicit permission and is logged —
+policy schedule resolves to. Cross-case retrieval requires an explicit permission and is logged -
 leaking evidence between claimants is the worst incident this product could have.
 
 **Empty-result path is a product state.** If nothing clears the threshold, the answer type is
@@ -60,7 +60,7 @@ reduce -> case brief, sections: what happened / evidence status /
 citation binding pass: every sentence must map to >= 1 chunk id, or it is dropped
 ```
 
-The citation binding pass is not a prompt instruction — it is a **post-generation filter**. A
+The citation binding pass is not a prompt instruction - it is a **post-generation filter**. A
 sentence whose claim cannot be aligned to a retrieved chunk (via NLI entailment above threshold)
 is removed before the brief is stored. Prompt-level "please cite" is not a control.
 
@@ -81,7 +81,7 @@ Three complementary detectors, because they catch different things:
 | **Semantic** | pairwise NLI over assertion sentences from different documents | witness says "raining"; claim form says "clear and dry" |
 
 Each contradiction stores both sides with citations, a severity, and a `kind`. Severity is
-derived from whether the conflicting field is *material to the outcome* — an address typo is `LOW`,
+derived from whether the conflicting field is *material to the outcome* - an address typo is `LOW`,
 a date-of-loss conflict is `HIGH`.
 
 ## 5. Confidence model

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   OBSIDIAN — token layer
+   OBSIDIAN - token layer
    Colour truth lives here as HSL channel triplets so Tailwind utilities can
    compose alpha. Nothing below this block should hard-code a colour.
    ========================================================================== */
@@ -11,11 +11,11 @@
 @layer base {
   :root {
     /* --- neutral ramp (dark is primary) -------------------------------------
-       Graphite, not blue-grey and not green. Saturation is held at 6–8%: just
+       Graphite, not blue-grey and not green. Saturation is held at 6-8%: just
        enough to keep the greys from going flat and dead, low enough that the
        accent is the only colour on screen with any real chroma. The steps
        widen as they rise (4.5 → 7.5 → 10 → 14 → 18) because equal lightness
-       steps do not read as equal separation on a dark ground — the eye needs
+       steps do not read as equal separation on a dark ground - the eye needs
        more distance between the upper surfaces to see them as stacked. */
     --bg-base: 216 9% 4.5%;
     --bg-sunken: 216 10% 3%;
@@ -30,16 +30,16 @@
 
     --text-primary: 210 12% 95%;
     --text-secondary: 214 7% 70%;
-    /* 48% measured 4.46:1 against the field — just under the 4.5 AA floor for
+    /* 48% measured 4.46:1 against the field - just under the 4.5 AA floor for
        normal text, and this token carries metadata people actually read. */
     --text-tertiary: 220 9% 53%;
     --text-disabled: 220 8% 34%;
 
-    /* --- accent: mineral teal — attention, never semantics --------------------
+    /* --- accent: mineral teal - attention, never semantics --------------------
        Pulled down from 62% to 44% saturation. The brighter mint read as candy
        against near-black: high-chroma accents on a dark ground are what makes
        an interface look consumer rather than instrument-grade. This sits closer
-       to oxidised copper — still unmistakably the one interactive colour, but
+       to oxidised copper - still unmistakably the one interactive colour, but
        it no longer glows. */
     --accent: 174 44% 46%;
     --accent-hover: 174 46% 54%;
@@ -74,7 +74,7 @@
        surface-1 so a panel reads as lifted off it rather than drawn on it. */
     --field: 216 12% 3.2%;
     /* Was a 40%-saturation teal, which is what tinted every surface in the
-       product green — the bloom sits under the whole page, so its hue
+       product green - the bloom sits under the whole page, so its hue
        contaminates everything composited above it. A near-neutral cool light
        gives the same sense of an illuminated depth without staining the greys. */
     --field-bloom: 210 14% 42%;
@@ -83,7 +83,7 @@
        Shadows carry a blue-black tint rather than neutral black: an untinted
        shadow on a cool surface reads as a hole punched in it, a tinted one
        reads as the surface being lit from above. `edge` is the 1px inset
-       highlight that does most of the work — it is what makes a dark panel
+       highlight that does most of the work - it is what makes a dark panel
        look like a physical object catching light on its top edge. */
     --shadow-e1: 0 1px 2px hsl(220 40% 2% / 0.45);
     --shadow-e2: 0 4px 16px -4px hsl(220 40% 2% / 0.58);
@@ -188,7 +188,7 @@
     --shadow-e4: 0 32px 80px -16px rgb(16 20 28 / 0.18);
 
     /* Light mode is lit from above too, but a white highlight on a white
-       surface is invisible — the edge becomes a subtle dark underline instead. */
+       surface is invisible - the edge becomes a subtle dark underline instead. */
     --edge-luminous: inset 0 -1px 0 hsl(220 20% 40% / 0.06);
     --edge-luminous-strong: inset 0 -1px 0 hsl(220 20% 40% / 0.1);
 
@@ -283,7 +283,7 @@
      rectangle painted on the background. */
   .surface-e1 {
     @apply rounded-md border border-line-subtle shadow-lift-1;
-    /* Translucent so the field reads *through* the panel — that is what makes
+    /* Translucent so the field reads *through* the panel - that is what makes
        a surface look suspended rather than pasted on. No backdrop-blur here:
        a dense screen can hold twenty of these, and twenty blur passes is a
        real frame cost for an effect nobody would notice at this alpha.
@@ -291,7 +291,7 @@
     background-color: hsl(var(--surface-2) / var(--panel-translucency));
     /* A shallow top-down gradient over the flat fill.
        A single flat colour plus a border is what makes a dark panel read as a
-       rectangle rather than a surface — real materials are brighter where they
+       rectangle rather than a surface - real materials are brighter where they
        face the light. Two percent of lightness across the panel is invisible
        as a gradient and decisive as a cue: combined with the lit top edge it
        is the whole difference between "div" and "object". */

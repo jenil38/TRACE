@@ -22,7 +22,7 @@ import { EmptyState } from "@/components/feedback/states";
 type SortKey = "risk" | "sla" | "value" | "updated";
 
 /**
- * Dense case table. On mobile the same data renders as cards — a horizontally
+ * Dense case table. On mobile the same data renders as cards - a horizontally
  * scrolling table on a phone is a failure, not a responsive strategy.
  */
 export function CaseTable({
@@ -267,7 +267,7 @@ function CaseRow({ c }: { c: CaseSummary }) {
                 : "text-ink-tertiary",
           )}
         >
-          {sla?.label ?? "—"}
+          {sla?.label ?? "-"}
         </span>
       </td>
       <td className="px-3 py-2">
@@ -278,7 +278,7 @@ function CaseRow({ c }: { c: CaseSummary }) {
             </span>
           </Tooltip>
         ) : (
-          <span className="font-mono text-2xs text-ink-disabled">—</span>
+          <span className="font-mono text-2xs text-ink-disabled">-</span>
         )}
       </td>
     </tr>

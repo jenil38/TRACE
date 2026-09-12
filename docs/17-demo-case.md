@@ -1,4 +1,4 @@
-# 17 — Demo Case Structure
+# 17 - Demo Case Structure
 
 All data is **fictional**. Names, policy numbers, registrations, addresses and amounts are
 invented; any resemblance to real people, vehicles or policies is coincidental.
@@ -8,14 +8,14 @@ invented; any resemblance to real people, vehicles or policies is coincidental.
 | Field | Value |
 | --- | --- |
 | Case number | `CLM-2024-88431` |
-| Title | Vehicle total-loss claim — Whitfield |
+| Title | Vehicle total-loss claim - Whitfield |
 | Type | `AUTO_CLAIM` |
 | State | `ANALYSIS` |
 | Priority | `HIGH` |
 | Claim value | £18,400.00 |
 | Policy | `MV-771254` |
 | Incident date | 8 Nov 2024 |
-| Reported | 14 Nov 2024 (6 days later — triggers the §7.1 notification clause) |
+| Reported | 14 Nov 2024 (6 days later - triggers the §7.1 notification clause) |
 | Assignee | P. Raghavan (Senior Analyst) |
 | Risk | **78 / HIGH** |
 | Confidence (aggregate) | 0.81 |
@@ -31,7 +31,7 @@ invented; any resemblance to real people, vehicles or policies is coincidental.
 | Policy alignment | 88 | 0.20 | 17.6 |
 | **Composite** | | | **77.8 → 78** |
 
-## Evidence (8 documents — one failed, one processing, on purpose)
+## Evidence (8 documents - one failed, one processing, on purpose)
 
 | # | Document | Class | Status | Notes |
 | --- | --- | --- | --- | --- |
@@ -40,11 +40,11 @@ invented; any resemblance to real people, vehicles or policies is coincidental.
 | DOC-003 | `kestrel-autoworks-INV-20412.pdf` | `REPAIR_INVOICE` | `READY` | 3 pp |
 | DOC-004 | `policy-MV-771254-schedule.pdf` | `POLICY_SCHEDULE` | `READY` | 18 pp, the policy corpus for this case |
 | DOC-005 | `thread-r-whitfield.eml` | `EMAIL_THREAD` | `READY` | 9 messages, 2 attachments recursed |
-| DOC-006 | `witness-statement-a-okafor.pdf` | `WITNESS_STATEMENT` | `READY` | scanned, **OCR 0.74** — drags confidence down |
+| DOC-006 | `witness-statement-a-okafor.pdf` | `WITNESS_STATEMENT` | `READY` | scanned, **OCR 0.74** - drags confidence down |
 | DOC-007 | `towing-receipt-2231.jpg` | `RECEIPT` | **`FAILED`** | `OCR_LOW_QUALITY` at stage `ocr`, retryable |
 | DOC-008 | `assessor-report-vh-8821.pdf` | `ASSESSOR_REPORT` | **`INDEXING`** | live pipeline demo |
 
-**Evidence gap:** proof of ownership (`REGISTRATION` / V5C) — `OPEN`. This is what would block the
+**Evidence gap:** proof of ownership (`REGISTRATION` / V5C) - `OPEN`. This is what would block the
 case at decision time and what the "Request information" action templates from.
 
 ## Entities (23 total; the load-bearing ones)
@@ -77,35 +77,35 @@ case at decision time and what the "Request information" action templates from.
 | F-007 | `incident.location` | A419 near Cricklade | 0.79 | `PROPOSED` |
 | F-008 | `incident.location` | B4040 near Malmesbury | 0.86 | `DISPUTED` |
 | F-009 | `incident.conditions` | Road conditions: clear and dry | 0.72 | `DISPUTED` |
-| F-010 | `incident.conditions` | Heavy rain at time of incident | 0.64 | `DISPUTED` — **below τ_review** |
+| F-010 | `incident.conditions` | Heavy rain at time of incident | 0.64 | `DISPUTED` - **below τ_review** |
 | F-011 | `policy.notification` | Notified 6 days after loss; §7.1 requires 48 h | 0.91 | `PROPOSED` |
 | F-012 | `repair.total` | Repair estimate £16,880 + £1,520 recovery | 0.94 | `ACCEPTED` (auto) |
 | F-013 | `anomaly.prior_claims` | Third claim on this policy in 14 months | 0.83 | `PROPOSED` |
 | F-014 | `summary.brief` | Grounded case brief (5 sections) | 0.81 | `PROPOSED` |
 
-Every finding carries 1–3 citations pointing at `documentId + page + bbox + quote`.
+Every finding carries 1-3 citations pointing at `documentId + page + bbox + quote`.
 
 ## Contradictions (3)
 
 | Id | Kind | Severity | Sides |
 | --- | --- | --- | --- |
-| CTR-01 | `VALUE_MISMATCH` | **HIGH** | F-005 (41,200 mi, claim form p.2) vs F-006 (63,880 mi, assessor p.4) — 22,680 mi in 11 days |
-| CTR-02 | `IDENTITY_CONFLICT` | `MEDIUM` | F-007 (A419 Cricklade, claim form) vs F-008 (B4040 Malmesbury, police report) — 11 miles apart |
-| CTR-03 | `SEMANTIC` | `MEDIUM` | F-009 ("clear and dry") vs F-010 ("heavy rain") — witness statement contradicts the claim form |
+| CTR-01 | `VALUE_MISMATCH` | **HIGH** | F-005 (41,200 mi, claim form p.2) vs F-006 (63,880 mi, assessor p.4) - 22,680 mi in 11 days |
+| CTR-02 | `IDENTITY_CONFLICT` | `MEDIUM` | F-007 (A419 Cricklade, claim form) vs F-008 (B4040 Malmesbury, police report) - 11 miles apart |
+| CTR-03 | `SEMANTIC` | `MEDIUM` | F-009 ("clear and dry") vs F-010 ("heavy rain") - witness statement contradicts the claim form |
 
 ## Policy references (retrieved)
 
 | Clause | Title | Effect | Relevance |
 | --- | --- | --- | --- |
 | §3.4 | Total loss valuation basis | `LIMITS` | 0.91 |
-| §4.2 | Exclusions — undeclared modifications | `EXCLUDES` | 0.68 |
+| §4.2 | Exclusions - undeclared modifications | `EXCLUDES` | 0.68 |
 | §7.1 | Notification of loss (48 hours) | `REQUIRES` | 0.94 |
 
 ## Escalation
 
 Reason codes fired: `CONTRADICTION` (R2, CTR-01 HIGH), `HIGH_RISK` (R3, 78),
 `LOW_CONFIDENCE` (R1, F-010 at 0.64), `EVIDENCE_GAP` (R5, ownership),
-`INGESTION_FAILURE` (R7, DOC-007). Five of seven rules — this case is the worked example of the
+`INGESTION_FAILURE` (R7, DOC-007). Five of seven rules - this case is the worked example of the
 whole escalation model.
 
 ## Timeline (36 ledger events, abridged)
@@ -134,6 +134,6 @@ whole escalation model.
 A spread designed so every visual state is represented: two `CRITICAL`, three `HIGH`, four
 `ELEVATED`, three `GUARDED`, two `LOW`; six in `ANALYSIS`, three `IN_REVIEW`, two `INTAKE`, one
 `BLOCKED`, one `READY_FOR_DECISION`, one `DECIDED`. Three cases share entities with
-`CLM-2024-88431` (the repair vendor **Kestrel Autoworks** appears in three cases — the constellation
+`CLM-2024-88431` (the repair vendor **Kestrel Autoworks** appears in three cases - the constellation
 edge that makes the fraud-ring signal visible), and one case has an all-failed ingestion batch so
 the failure UI is exercised.

@@ -63,7 +63,7 @@ export function AppTopbar() {
   );
 }
 
-/** Breadcrumbs — the case segment is a switcher, not a link. */
+/** Breadcrumbs - the case segment is a switcher, not a link. */
 function Breadcrumbs() {
   const pathname = usePathname();
   const cases = useResource(() => api.listCases(), []);

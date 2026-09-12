@@ -7,10 +7,10 @@ import * as React from "react";
  * switched on: two forked bolts and the flash of light they throw.
  *
  * It renders *behind* the lamp, so each flash turns the lamp into a silhouette
- * against the lit room — the shot that makes it read as cinema.
+ * against the lit room - the shot that makes it read as cinema.
  *
  * Two strikes, deliberately: WCAG 2.3.1 caps general flashes at three per
- * second, and real lightning's flash–dark–flash reads as a storm at two. The
+ * second, and real lightning's flash-dark-flash reads as a storm at two. The
  * parent does not trigger this at all under prefers-reduced-motion.
  */
 
@@ -30,7 +30,7 @@ const SEQUENCE: { at: number; intensity: number }[] = [
 
 /**
  * Brightness over a strike's life: the leader, a dip, the return stroke, then
- * the fade — lightning flickers along one fixed channel rather than fading.
+ * the fade - lightning flickers along one fixed channel rather than fading.
  */
 const ENVELOPE: [t: number, v: number][] = [
   [0, 0], [30, 1], [80, 0.28], [130, 0.9], [190, 0.55], [STRIKE_MS, 0],

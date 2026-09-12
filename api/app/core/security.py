@@ -42,7 +42,7 @@ def create_access_token(
     *, user_id: str, org_id: str, role: str, permissions: list[str]
 ) -> str:
     """Access token carries a flattened permission list so the UI can gate
-    affordances without a round trip. It is a UX optimisation only — the server
+    affordances without a round trip. It is a UX optimisation only - the server
     re-checks every permission on every request."""
     return _encode(
         {
@@ -60,7 +60,7 @@ def create_stream_token(*, user_id: str, org_id: str, case_id: str) -> str:
     """A short-lived credential for one SSE connection.
 
     `EventSource` cannot set request headers, so whatever authenticates a stream
-    has to travel in the URL — where it lands in access logs, browser history
+    has to travel in the URL - where it lands in access logs, browser history
     and `Referer`. Putting the *access* token there published a
     fully-privileged, minutes-long API credential in all three.
 

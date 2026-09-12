@@ -102,7 +102,7 @@ export function AppRail() {
         <Link
           href="/"
           className="min-w-0 rounded-sm"
-          aria-label={`${BRAND.name} — home`}
+          aria-label={`${BRAND.name} - home`}
         >
           {collapsed ? <Mark className="size-[22px] shrink-0" /> : <Wordmark descriptor />}
         </Link>

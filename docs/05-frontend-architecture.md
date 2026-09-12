@@ -1,4 +1,4 @@
-# 05 — Frontend Architecture
+# 05 - Frontend Architecture
 
 ## 1. Stack and why
 
@@ -9,7 +9,7 @@
 | **Tailwind 3.4 + CSS variables** | Tokens live in CSS custom properties so theming is a variable swap, not a class rewrite. Tailwind is the *application* layer for those tokens, never the source of truth for colour. |
 | **Framer Motion 11** | Layout animation (`layoutId`) is what makes tab and panel transitions feel physical. Declarative variants keep motion in the component tree rather than in imperative side effects. |
 | **React Three Fiber 9 + drei** | 3D as React components means the graph is data-driven and shares the same selection state as the 2D list. |
-| **Radix primitives** | Accessibility of dialog/menu/tooltip/tabs is genuinely hard. Radix is used *headless* — every visual is ours. shadcn/ui is used as a pattern reference, not installed wholesale. |
+| **Radix primitives** | Accessibility of dialog/menu/tooltip/tabs is genuinely hard. Radix is used *headless* - every visual is ours. shadcn/ui is used as a pattern reference, not installed wholesale. |
 | **Recharts** | Adequate for the four dashboard chart shapes needed; custom SVG is used wherever the visual is bespoke (sparklines, risk decomposition, confidence bands, OCR histogram). |
 | **next-themes** | Correct SSR-safe class toggling with no flash. |
 | **No GSAP** | Evaluated and rejected. Every motion requirement is met by Framer Motion + CSS; adding a second animation runtime would cost ~30 kB and split the timing vocabulary across two systems. |
@@ -128,7 +128,7 @@ RootLayout
    `primitives -> state -> data -> case -> app`.
 2. No component reads mock data directly except page-level Server Components; everything below
    receives props. This is what makes the Phase 2 API swap mechanical.
-3. Any component that renders AI output must accept `confidence` and `citations` — enforced by the
+3. Any component that renders AI output must accept `confidence` and `citations` - enforced by the
    `AiOutput` base prop type. It is impossible to render an ungrounded assertion by accident.
 
 ## 5. Data flow
@@ -157,8 +157,8 @@ animated rather than a static mock.
 | Landing first-load JS | ≤ 220 kB | **207 kB** |
 | Command Center first-load JS | ≤ 220 kB | **212 kB** |
 | Heaviest workspace route | ≤ 220 kB | **196 kB** (findings) |
-| three.js / R3F in any initial payload | **0 kB** | **0 kB** — lazy only |
-| recharts in any initial payload | **0 kB** | **0 kB** — lazy only |
+| three.js / R3F in any initial payload | **0 kB** | **0 kB** - lazy only |
+| recharts in any initial payload | **0 kB** | **0 kB** - lazy only |
 | LCP (landing, desktop) | ≤ 1.8 s | to be measured on deploy |
 | INP | ≤ 200 ms | to be measured on deploy |
 | Constellation frame time (300 nodes) | ≤ 8 ms/frame | to be measured |
@@ -166,8 +166,8 @@ animated rather than a static mock.
 Two modules exist purely to hold the heavy static imports so `next/dynamic` has
 something to split on:
 
-- `components/three/canvas-host.tsx` — the only module importing `@react-three/fiber`
-- `components/data/charts.tsx` — the only module importing `recharts`
+- `components/three/canvas-host.tsx` - the only module importing `@react-three/fiber`
+- `components/data/charts.tsx` - the only module importing `recharts`
 
 Importing `Canvas` directly inside `SceneWrapper` pulled ~230 kB into every route
 that merely *referenced* a scene (landing measured 434 kB before the split). The

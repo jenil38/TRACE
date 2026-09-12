@@ -1,7 +1,7 @@
 """Dialect-portable column types.
 
 PostgreSQL + pgvector is the production target. SQLite is supported so the whole
-stack runs, seeds and tests without a database server — the embedding column
+stack runs, seeds and tests without a database server - the embedding column
 degrades to JSON text and similarity is computed in Python (db/vector_search.py).
 The application code above this layer never branches on dialect.
 """
@@ -92,7 +92,7 @@ class Embedding(TypeDecorator):
 
 
 def new_id() -> str:
-    """UUIDv7 — time-ordered, so primary keys sort by creation and index well.
+    """UUIDv7 - time-ordered, so primary keys sort by creation and index well.
 
     Python 3.12 has no uuid7(), so it is assembled by hand: 48-bit millisecond
     timestamp, version nibble, then random bits with the RFC 4122 variant.

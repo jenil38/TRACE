@@ -2,7 +2,7 @@
 
 OCR is conditional, never universal: running it over a born-digital PDF discards
 exact text and reintroduces character errors (docs/09 §2). The engine is also
-optional — when no OCR backend is installed the document reports a specific,
+optional - when no OCR backend is installed the document reports a specific,
 actionable failure code rather than silently producing empty text.
 """
 

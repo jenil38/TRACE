@@ -65,7 +65,7 @@ export default function ReviewPage() {
               icon={Inbox}
               title="Queue clear"
               description="No case currently satisfies any escalation rule."
-              coverage="Rules R1–R7 are evaluated after every evidence change"
+              coverage="Rules R1-R7 are evaluated after every evidence change"
             />
           </Panel>
         ) : (
@@ -207,7 +207,7 @@ function ReviewRow({ item, onChanged }: { item: ReviewItemDto; onChanged: () => 
               </Button>
             </div>
           ) : (
-            <Tooltip content="Requires review:act — reviewers and admins only">
+            <Tooltip content="Requires review:act - reviewers and admins only">
               <span className="font-mono text-2xs text-ink-disabled">read only</span>
             </Tooltip>
           )}

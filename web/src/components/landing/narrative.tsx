@@ -25,7 +25,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  * This replaces five identical card grids. The argument for the product is the
  * pipeline itself, so the page performs the pipeline rather than describing it.
  *
- * Every figure shown here comes from the seeded demo case — the odometer
+ * Every figure shown here comes from the seeded demo case - the odometer
  * readings, the risk composite, the contradiction count are all values the real
  * pipeline produced, and the page says so. Nothing is invented for effect, and
  * there are no performance claims, because none have been measured at a scale
@@ -35,7 +35,7 @@ import { usePrefersReducedMotion } from "@/hooks";
 /**
  * `Beat` always injects `progress`, but the child's own type cannot express
  * that. A stable zero MotionValue stands in so the hooks below are called
- * unconditionally rather than guarded — a conditional hook here would break the
+ * unconditionally rather than guarded - a conditional hook here would break the
  * moment a beat was rendered outside a scene.
  */
 function useProgress(progress?: MotionValue<number>) {
@@ -46,7 +46,7 @@ function useProgress(progress?: MotionValue<number>) {
 /**
  * Idle drift: the object hovers in place, independent of scroll.
  *
- * Each index gets its own period and phase so neighbours never bob in unison —
+ * Each index gets its own period and phase so neighbours never bob in unison -
  * lockstep motion reads as one sheet moving rather than objects floating. This
  * is a separate wrapper, not motion props on the object itself, because an
  * inline transform would override positioning utilities like -translate-x-1/2.
@@ -209,7 +209,7 @@ function DocSurface({
       {meta && (
         <p className="mt-1.5 font-mono text-[10px] tabular text-ink">{meta}</p>
       )}
-      {/* implied text lines — never lorem, just rules */}
+      {/* implied text lines - never lorem, just rules */}
       <div className="mt-2 space-y-1" aria-hidden>
         <span className="block h-px w-full bg-line" />
         <span className="block h-px w-4/5 bg-line" />
@@ -221,7 +221,7 @@ function DocSurface({
 
 /* ------------------------------------------------------------- beat 1 ---- */
 
-/** A loose pile — unrelated files, no shared structure — laid out so every card
+/** A loose pile - unrelated files, no shared structure - laid out so every card
  *  sits fully inside the stage without overlapping its neighbours. */
 const SCATTER = [
   { x: 5, y: 10, r: -6, name: "FNOL-88431-claim-form.pdf" },
@@ -480,7 +480,7 @@ function BeatRisk() {
       <div className="mt-5 flex items-start gap-2 rounded-sm border border-status-elevated/30 bg-status-elevated/[0.06] px-2.5 py-2">
         <ShieldQuestion className="mt-px size-3.5 shrink-0 text-status-elevated" />
         <p className="text-[11px] leading-relaxed text-ink-secondary">
-          Proof of ownership (V5C) is outstanding — no document classified as
+          Proof of ownership (V5C) is outstanding - no document classified as
           registration has been indexed for this case.
         </p>
       </div>
@@ -599,7 +599,7 @@ export function Narrative() {
             icon={FileText}
             eyebrow="Ingest"
             title="A case arrives as a pile of unrelated files."
-            body="Claim forms, scanned police reports, repair invoices, an email thread, a photograph of a receipt. Different formats, different quality, no shared structure. Type is decided from the file header — never the extension."
+            body="Claim forms, scanned police reports, repair invoices, an email thread, a photograph of a receipt. Different formats, different quality, no shared structure. Type is decided from the file header - never the extension."
           />
         }
       >
@@ -614,7 +614,7 @@ export function Narrative() {
             icon={Network}
             eyebrow="Extract"
             title="Facts surface, and start referring to each other."
-            body="Twelve entity types are extracted with per-hit confidence — capped by the OCR confidence of the region they were read from, so a confident extractor cannot launder a bad scan into a trusted fact."
+            body="Twelve entity types are extracted with per-hit confidence - capped by the OCR confidence of the region they were read from, so a confident extractor cannot launder a bad scan into a trusted fact."
           />
         }
       >
@@ -644,7 +644,7 @@ export function Narrative() {
             icon={AlertTriangle}
             eyebrow="Cross-check"
             title="Two documents disagree about the same fact."
-            body="Not two documents mentioning different numbers — the same field, in conflict. That distinction is what separates a real finding from noise, and it is why this case reports two contradictions rather than nine."
+            body="Not two documents mentioning different numbers - the same field, in conflict. That distinction is what separates a real finding from noise, and it is why this case reports two contradictions rather than nine."
           />
         }
       >
@@ -672,7 +672,7 @@ export function Narrative() {
             icon={Gavel}
             eyebrow="Decide"
             title="A person decides. The system records whether they agreed."
-            body="The recommendation carries signed, evidence-linked drivers instead of an opaque score. Agreement is derived server-side by comparing the final action against the recommended one — which is what makes an override rate worth measuring."
+            body="The recommendation carries signed, evidence-linked drivers instead of an opaque score. Agreement is derived server-side by comparing the final action against the recommended one - which is what makes an override rate worth measuring."
           />
         }
       >

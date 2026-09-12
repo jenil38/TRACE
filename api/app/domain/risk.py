@@ -1,4 +1,4 @@
-"""Risk scoring and escalation rules — pure, deterministic (docs/03 §5, §"Escalation")."""
+"""Risk scoring and escalation rules - pure, deterministic (docs/03 §5, §"Escalation")."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ class RiskSignals:
     claim_value: float = 0.0
     authority_limit: float = 25000.0
     policy_conflicts: int = 0
-    #: retrieval that returned nothing above threshold — the case has
+    #: retrieval that returned nothing above threshold - the case has
     #: questions the evidence cannot currently answer
     unresolved_questions: int = 0
     #: mean relevance of retrieved evidence across this case's answers
@@ -184,7 +184,7 @@ class EscalationResult:
 def evaluate_escalation(
     signals: RiskSignals, risk_score: int, *, tau_review: float = 0.70
 ) -> EscalationResult:
-    """Rules R1-R7. The reason code is what the review queue renders — an
+    """Rules R1-R7. The reason code is what the review queue renders - an
     analyst never has to guess why a case landed there."""
     reasons: list[str] = []
     headlines: list[str] = []

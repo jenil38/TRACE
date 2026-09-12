@@ -131,7 +131,7 @@ function CreateCaseDialog({
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Vehicle total-loss claim — Whitfield"
+              placeholder="Vehicle total-loss claim - Whitfield"
               required
               data-cursor-native="true"
             />

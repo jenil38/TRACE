@@ -181,7 +181,7 @@ export default function ObservabilityPage() {
                 <Panel
                   eyebrow="Background work"
                   title="Queue"
-                  description="Liveness is inferred from the last job claim — there is no heartbeat table, and an invented UP badge would be a lie."
+                  description="Liveness is inferred from the last job claim - there is no heartbeat table, and an invented UP badge would be a lie."
                 >
                   <div className="grid grid-cols-3 gap-2.5">
                     <QueueStat label="Queued" value={d.queue.queued} tone="neutral" />
@@ -230,7 +230,7 @@ export default function ObservabilityPage() {
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-mono text-2xl font-medium tracking-[-0.02em] text-ink">
                         {d.embeddings.coverage === null
-                          ? "—"
+                          ? "-"
                           : formatPercent(d.embeddings.coverage, 1)}
                       </span>
                       <span className="font-mono text-2xs text-ink-tertiary">

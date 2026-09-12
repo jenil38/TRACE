@@ -45,7 +45,7 @@ export const tokenStore = {
       window.localStorage.setItem(ACCESS_KEY, access);
       window.localStorage.setItem(REFRESH_KEY, refresh);
     } catch {
-      /* private mode — the session simply won't survive a reload */
+      /* private mode - the session simply won't survive a reload */
     }
   },
   clear() {
@@ -303,14 +303,14 @@ export const api = {
    *
    * The viewer previously pointed `<iframe>` and `<img>` straight at this path.
    * Browsers do not attach Authorization headers to subresource requests, so
-   * those loads arrived unauthenticated and the endpoint — correctly — answered
+   * those loads arrived unauthenticated and the endpoint - correctly - answered
    * 401: the original never rendered at all. The obvious "fix" of putting the
    * access token in the URL would have made it a 401 no longer, at the cost of
    * leaking a bearer credential into history, referrers and access logs.
    *
    * Fetching here keeps the token in a header, where it belongs, and hands the
    * caller a `blob:` URL that the browser will render. Callers must revoke that
-   * URL — see `useDocumentBlob`, which owns the lifecycle.
+   * URL - see `useDocumentBlob`, which owns the lifecycle.
    */
   documentBlob: (id: string) => requestBlob(`/documents/${id}/content`),
 
@@ -393,7 +393,7 @@ export const api = {
    * `EventSource` cannot set headers, so something has to travel in the URL.
    * This used to be the access token, which put a fully-privileged API
    * credential into browser history, `Referer` and every proxy log on the path.
-   * Instead we exchange it — over a normal authenticated POST — for a ticket
+   * Instead we exchange it - over a normal authenticated POST - for a ticket
    * that is valid for 60 seconds, scoped to this one case, and rejected by
    * every other endpoint.
    */
@@ -918,7 +918,7 @@ export interface RecommendationDto {
 
 export type DecisionKind = "APPROVE" | "MODIFY" | "REJECT" | "REQUEST_EVIDENCE";
 
-/** Derived server-side from the recommendation and the decision — never sent
+/** Derived server-side from the recommendation and the decision - never sent
  *  by the client, because an override rate is only meaningful if it cannot be
  *  self-reported. */
 export type Agreement = "ACCEPTED" | "MODIFIED" | "OVERTURNED";
@@ -1076,8 +1076,8 @@ export interface ExperimentComparisonDto {
     higherIsBetter: boolean;
     /** experiment id -> value */
     values: Record<string, number | null>;
-    /** present only when the runs disagree on the metric's own label — e.g.
-     *  Recall@8 against Recall@3 — so a column is never printed under a
+    /** present only when the runs disagree on the metric's own label - e.g.
+     *  Recall@8 against Recall@3 - so a column is never printed under a
      *  parameter it did not measure at */
     labels: Record<string, string> | null;
   }[];
@@ -1238,7 +1238,7 @@ export interface RetentionPreviewDto {
   eligibleCaseCount: number;
   documentCount: number;
   policy: string;
-  /** literal false — this endpoint previews, it never deletes */
+  /** literal false - this endpoint previews, it never deletes */
   executed: false;
 }
 

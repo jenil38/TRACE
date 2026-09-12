@@ -133,7 +133,7 @@ class TestRankingQuality:
     def test_hybrid_beats_dense_alone_on_identifiers(self, db, corpus):
         """The reason retrieval is hybrid: dense alone is weak on exact tokens.
 
-        The identifier must be one that actually appears in this corpus —
+        The identifier must be one that actually appears in this corpus -
         querying an absent token would compare two junk results and prove nothing.
         """
         identifier = "MV-771254"

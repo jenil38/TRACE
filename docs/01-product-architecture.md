@@ -1,8 +1,8 @@
-# 01 — Product Architecture
+# 01 - Product Architecture
 
 ## 1. What the product is
 
-**TRACE — Evidence Intelligence Platform** is an evidence-processing and decision-support
+**TRACE - Evidence Intelligence Platform** is an evidence-processing and decision-support
 system for organisations that must reach a *defensible* conclusion about a *bundle of messy
 documents*.
 
@@ -16,10 +16,10 @@ review, incident post-mortem.
 
 ## 2. The problem
 
-An investigator receives 8–40 heterogeneous artefacts per case: PDFs, scanned images, email
+An investigator receives 8-40 heterogeneous artefacts per case: PDFs, scanned images, email
 threads, forms, invoices, statements. Today they:
 
-1. Read everything manually (2–6 hours per case).
+1. Read everything manually (2-6 hours per case).
 2. Re-key facts into a claims system.
 3. Try to remember which policy clause applies.
 4. Notice contradictions only if they happen to hold two documents in memory at once.
@@ -41,7 +41,7 @@ Three non-negotiable properties:
 | **Calibrated** | The system states how sure it is | `confidence` on every extraction/finding + routing thresholds |
 | **Accountable** | Every state change has an actor and a reason | Append-only `case_events` ledger; no silent AI writes |
 
-If the model is not confident, the product does not guess — it **escalates to human review**.
+If the model is not confident, the product does not guess - it **escalates to human review**.
 That escalation is a first-class product surface, not an error path.
 
 ## 4. System decomposition
@@ -75,7 +75,7 @@ That escalation is a first-class product surface, not an error path.
 |  PERSISTENCE                                                          |
 |  PostgreSQL (cases, documents, chunks, findings, events)              |
 |  pgvector (embeddings)  |  filesystem store (originals)                |
-|  (design-time diagram — see the note below)                            |
+|  (design-time diagram - see the note below)                            |
 +-----------------------------------------------------------------------+
 ```
 
@@ -87,14 +87,14 @@ That escalation is a first-class product surface, not an error path.
 ### Why a modular monolith, not microservices
 
 One FastAPI deployable, four internal packages with enforced import boundaries. A case
-investigation is a *transactional* workflow — document state and case state must move together.
+investigation is a *transactional* workflow - document state and case state must move together.
 Distributed transactions across four services would buy nothing but operational cost. The
 boundaries exist so the ingestion worker pool can be extracted later; it is the only component
 with a genuinely different scaling profile (CPU/GPU-bound, bursty, retry-heavy).
 
 ## 5. Processing is asynchronous, the UI is not
 
-Ingestion takes 4–90 s per document. The UI never blocks on it.
+Ingestion takes 4-90 s per document. The UI never blocks on it.
 
 ```
 POST /documents  -->  202 Accepted + documentId (status = QUEUED)

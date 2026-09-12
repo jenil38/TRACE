@@ -24,7 +24,7 @@ import { useResource } from "@/hooks/use-resource";
 /**
  * The case brief.
  *
- * One page a reviewer could hand to someone else — or defend in a complaint —
+ * One page a reviewer could hand to someone else - or defend in a complaint -
  * assembled entirely from stored rows. Nothing here is model-generated, which
  * is why every fact renders with the citation it came from and why an empty
  * section prints its reason instead of disappearing: "no conflict was detected"
@@ -85,12 +85,12 @@ export function CaseBrief() {
 
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
               <Meta label="State" value={o.state} />
-              <Meta label="Claimant" value={o.claimant ?? "—"} />
+              <Meta label="Claimant" value={o.claimant ?? "-"} />
               <Meta
                 label="Claimed"
-                value={o.claimValue !== null ? formatMoneyExact(o.claimValue) : "—"}
+                value={o.claimValue !== null ? formatMoneyExact(o.claimValue) : "-"}
               />
-              <Meta label="Policy" value={o.policyNumber ?? "—"} mono />
+              <Meta label="Policy" value={o.policyNumber ?? "-"} mono />
               <Meta
                 label="Evidence"
                 value={`${o.documentsReady}/${o.documentsTotal} processed`}
@@ -178,7 +178,7 @@ function Section({ section }: { section: BriefSectionDto }) {
 }
 
 /** One row per section shape. Deliberately explicit rather than a generic
- *  key/value renderer — each of these means something different, and a uniform
+ *  key/value renderer - each of these means something different, and a uniform
  *  table would flatten a contradiction into the same weight as a filename. */
 function Row({ sectionKey, item }: { sectionKey: string; item: Record<string, unknown> }) {
   const s = (k: string) => (item[k] as string) ?? "";
@@ -205,7 +205,7 @@ function Row({ sectionKey, item }: { sectionKey: string; item: Record<string, un
               <span className="font-mono">
                 {c.documentName} · p{c.page}
               </span>{" "}
-              — “{c.quote.slice(0, 160)}”
+              - “{c.quote.slice(0, 160)}”
             </p>
           ))}
         </>
@@ -224,12 +224,12 @@ function Row({ sectionKey, item }: { sectionKey: string; item: Record<string, un
           ) : null}
           {item.ocrUsed ? (
             <span className="font-mono text-2xs text-ink-tertiary">
-              OCR {n("ocrConfidence") ?? "—"}
+              OCR {n("ocrConfidence") ?? "-"}
             </span>
           ) : null}
           {item.failureMessage ? (
             <p className="w-full text-2xs leading-relaxed text-signal-warm">
-              {s("failureCode")} — {s("failureMessage")}
+              {s("failureCode")} - {s("failureMessage")}
             </p>
           ) : null}
         </div>
@@ -293,7 +293,7 @@ function Row({ sectionKey, item }: { sectionKey: string; item: Record<string, un
             />
           </div>
           <span className="w-10 shrink-0 text-right font-mono text-xs tabular text-ink">
-            {n("score") ?? "—"}
+            {n("score") ?? "-"}
           </span>
         </div>
       );

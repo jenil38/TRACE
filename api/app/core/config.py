@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     )
 
     # --- app ---
-    app_name: str = "TRACE — Evidence Intelligence Platform"
+    app_name: str = "TRACE - Evidence Intelligence Platform"
     environment: str = "development"
     debug: bool = True
     api_prefix: str = "/api/v1"
@@ -71,9 +71,9 @@ class Settings(BaseSettings):
     # A relevance threshold is only meaningful against the scorer it was
     # calibrated for. Phase 1 specified 0.35 for a trained dense model; measured
     # against the local hashing embedder with union scoring, relevant passages
-    # score 0.38–0.79 and irrelevant ones 0.03–0.12, so 0.25 sits between the two
+    # score 0.38-0.79 and irrelevant ones 0.03-0.12, so 0.25 sits between the two
     # populations with margin on both sides.
-    # **Re-measure this if you change embedding_provider** — the separation test
+    # **Re-measure this if you change embedding_provider** - the separation test
     # in tests/api/test_retrieval_quality.py is what proves it still holds.
     tau_retrieval: float = 0.25
     retrieval_top_k: int = 8

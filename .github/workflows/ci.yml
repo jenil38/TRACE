@@ -6,7 +6,7 @@ name: CI
 #
 # Not verified on GitHub Actions. Every step is reproduced locally except the
 # PostgreSQL migration run and the Docker builds, which need services this was
-# developed without — see README "Known limitations".
+# developed without - see README "Known limitations".
 on:
   push:
     branches: [main]
@@ -39,7 +39,7 @@ jobs:
 
       - name: Run tests
         working-directory: api
-        # The suite runs against file-backed SQLite and the real pipeline —
+        # The suite runs against file-backed SQLite and the real pipeline -
         # no mocks, no service containers. A pass means the code path works.
         run: python -m pytest -q
 

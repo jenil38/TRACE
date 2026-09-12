@@ -59,7 +59,7 @@ const GROUPS = [
     key: "cost" as const,
     title: "Cost",
     description:
-      "Token counts are recorded per call. Money is reported only when the provider publishes a price — a local model has no per-token cost to report.",
+      "Token counts are recorded per call. Money is reported only when the provider publishes a price - a local model has no per-token cost to report.",
   },
 ];
 
@@ -320,7 +320,7 @@ function ExperimentRow({
                 formatMetric(m.value, m.unit)
               ) : (
                 <Tooltip content={m.reason ?? "Not measured"}>
-                  <span className="text-ink-disabled">—</span>
+                  <span className="text-ink-disabled">-</span>
                 </Tooltip>
               )}
             </dd>
@@ -334,7 +334,7 @@ function ExperimentRow({
 /**
  * The override rate: how often a human reached a different conclusion from the
  * recommendation. It belongs in the Lab because it is a quality metric about
- * the model, not a workload metric about the queue — and it is the only one
+ * the model, not a workload metric about the queue - and it is the only one
  * here that no amount of retrieval tuning can move.
  */
 function AgreementPanel({
@@ -384,7 +384,7 @@ function AgreementPanel({
                 {stats.medianReviewSeconds !== null &&
                 stats.medianReviewSeconds !== undefined
                   ? `${stats.medianReviewSeconds}s`
-                  : "—"}
+                  : "-"}
               </p>
               <p className="mt-2 font-mono text-2xs text-ink-tertiary">
                 n={formatNumber(stats.total)}
@@ -406,7 +406,7 @@ function AgreementPanel({
           )}
 
           <p className="text-2xs leading-relaxed text-ink-tertiary">
-            A high override rate is not automatically bad — it can mean reviewers
+            A high override rate is not automatically bad - it can mean reviewers
             are engaging rather than rubber-stamping. It is bad when it moves
             without the recommendation changing.
           </p>
@@ -470,7 +470,7 @@ function EvalSetPanel({
           compact
           icon={ListChecks}
           title="No labelled set"
-          description="Without gold labels there is no Recall@K to report — which is why the retrieval group above marks those metrics unavailable rather than guessing."
+          description="Without gold labels there is no Recall@K to report - which is why the retrieval group above marks those metrics unavailable rather than guessing."
         />
       ) : (
         <ul className="divide-y divide-line-subtle">

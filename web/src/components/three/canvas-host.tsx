@@ -42,7 +42,7 @@ export default function CanvasHost({
       // box to size the drawing buffer; a Tailwind `!absolute` overrode the
       // inline position, the wrapper measured zero at creation, and the
       // renderer fell back to its default 300x150 canvas. The parent already
-      // supplies the box — let R3F fill it.
+      // supplies the box - let R3F fill it.
       aria-label={label}
     >
       {children}

@@ -1,7 +1,7 @@
-# 18 — Phase 2 Implementation Notes
+# 18 - Phase 2 Implementation Notes
 
 What was actually built, what it does, and where it departs from the Phase 1
-design — including the places the design turned out to be wrong.
+design - including the places the design turned out to be wrong.
 
 ---
 
@@ -26,7 +26,7 @@ second migration that no-ops on SQLite (`alembic/versions/b100_*`).
 **Honest limitation:** on SQLite, similarity is computed in Python over every
 candidate chunk. That is correct but O(n); it is fine for a case-scoped corpus
 (hundreds of chunks) and wrong for a corpus-wide scan. Retrieval is always
-case-scoped, so this holds — but it is a reason to run Postgres for anything
+case-scoped, so this holds - but it is a reason to run Postgres for anything
 real.
 
 ## 2. Ingestion pipeline
@@ -61,10 +61,10 @@ Failure codes are stable and surfaced verbatim in the UI:
 
 Two configurable strategies (`ECI_CHUNK_STRATEGY`):
 
-- **`structure`** (default) — headings and numbered clauses are hard
+- **`structure`** (default) - headings and numbered clauses are hard
   boundaries; table rows are never split; each chunk keeps its page number,
   section path and the bbox union of its source blocks.
-- **`fixed`** — sliding window with overlap, retained as a baseline.
+- **`fixed`** - sliding window with overlap, retained as a baseline.
 
 A bug the tests caught: the clause regex did not match the extremely common
 `1. HEADING` form (trailing dot). Numbered sections in policy documents were
@@ -84,7 +84,7 @@ domain:
 
 - Identifier formatting is normalised into a shared feature, so `MV-771254` and
   `MV771254` cosine at **0.87** while a different identifier sits at **0.32**.
-  The first attempt at this made things *worse* — boosting the raw token
+  The first attempt at this made things *worse* - boosting the raw token
   amplified the difference between the two spellings rather than collapsing it.
 - Identifier tokens are weighted 3× ordinary prose, because in this domain the
   policy number is the decisive token.
@@ -92,32 +92,32 @@ domain:
 `ECI_EMBEDDING_PROVIDER=openai` swaps in a hosted model; nothing above the
 module changes.
 
-## 5. Retrieval — and a correction to the Phase 1 design
+## 5. Retrieval - and a correction to the Phase 1 design
 
 Hybrid: dense cosine + BM25-lite lexical, fused by reciprocal rank, reranked by
 query-term coverage. Two design errors surfaced during implementation:
 
 **(a) RRF cannot produce the score.** Phase 1 assumed a single fused score.
 Normalising RRF by the pool maximum hands the best-of-a-bad-pool candidate ~0.65
-regardless of absolute quality, which makes `tau_retrieval` meaningless — a case
+regardless of absolute quality, which makes `tau_retrieval` meaningless - a case
 with no relevant evidence would still produce a confident answer. RRF now decides
 the **order**; the emitted **score** is absolute and calibrated independently of
 the pool, and the threshold applies to that.
 
 **(b) A weighted average is the wrong combiner.** `0.6·dense + 0.4·lexical` means
-hybrid can never score above dense alone whenever lexical is the weaker channel —
+hybrid can never score above dense alone whenever lexical is the weaker channel -
 the opposite of what hybrid retrieval is for. The channels now combine as a
-probabilistic union, `1 − (1−dense)(1−lexical)`, so two independent signals
+probabilistic union, `1 - (1-dense)(1-lexical)`, so two independent signals
 reinforce. Measured: hybrid **0.466** vs dense **0.274** on an identifier query.
 
 **(c) The threshold had to be recalibrated.** `tau_retrieval = 0.35` was
 specified for a trained dense model. Measured against this scorer, relevant
-passages land at 0.38–0.79 and irrelevant ones at 0.03–0.12, so the default is
+passages land at 0.38-0.79 and irrelevant ones at 0.03-0.12, so the default is
 now **0.25**. `tests/api/test_retrieval_quality.py` asserts the separation
 property rather than the constant, so it survives recalibration.
 
 **(d) Query rewriting.** Natural-language questions carry interrogative framing
-that dilutes both channels — a question is phrased nothing like the passage that
+that dilutes both channels - a question is phrased nothing like the passage that
 answers it. Stripping it is standard practice and matters more here than with a
 trained model, which learns query/passage asymmetry during training.
 
@@ -154,7 +154,7 @@ penalised for truncated context and injection flags.
 
 - Document text is wrapped in `<evidence source='S1'>` delimiters and never
   concatenated into the instruction block.
-- Instruction-like spans inside evidence are **neutralised, not deleted** —
+- Instruction-like spans inside evidence are **neutralised, not deleted** -
   rewritten as `[quoted-from-document: …]` so an investigator can still see that
   a document tried it, and flagged on the response.
 - Hard injection patterns in the *user's own question* are refused with 422.
@@ -170,7 +170,7 @@ status='QUEUED'`, so two workers can never take the same job; stale locks are
 reclaimed after 300 s.
 
 Live updates reach the UI over **SSE**, with a polling fallback while any
-document is in flight — a dropped stream must not leave the pipeline visual
+document is in flight - a dropped stream must not leave the pipeline visual
 silently stalled.
 
 ## 9. Frontend integration
@@ -184,7 +184,7 @@ has the same function names and return shapes. Notable changes:
 - One `CaseDataProvider` fetches the case aggregate once and shares it across
   the shell and all six tabs; SSE patches the same state.
 - Capability gating (`useCan`, `<Can>`) hides or disables actions the role lacks
-  — and **disabled controls state their reason**.
+  - and **disabled controls state their reason**.
 - The document viewer renders the *real stored file* (browser PDF viewer for
   PDFs, `<img>` for images, extracted text otherwise), with chunks, layout
   regions and extraction telemetry alongside.
@@ -204,6 +204,6 @@ login page had been reporting "could not reach the API", which was a plausible
 | SQLite similarity is O(n) in Python | Fine case-scoped, wrong corpus-wide | Run PostgreSQL + pgvector |
 | No virus scanning | `QUARANTINED` state exists but nothing sets it | ClamAV in the ingestion path |
 | DOCX pagination is approximated at ~3000 chars | Citation page numbers are indicative for DOCX | Render via LibreOffice → PDF |
-| Person/org extraction is heuristic | Lower recall than a trained NER model; reported at 0.62–0.70 confidence | spaCy or a transformer NER |
+| Person/org extraction is heuristic | Lower recall than a trained NER model; reported at 0.62-0.70 confidence | spaCy or a transformer NER |
 | No refresh-token revocation list | A stolen access token is valid until expiry (15 min) | Redis denylist keyed by `jti` |
 | Docker Compose is written but unverified | No Docker daemon was available in the build environment | `docker compose up` on a host with Docker |

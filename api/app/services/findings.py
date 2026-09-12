@@ -1,4 +1,4 @@
-"""Findings — AI proposals derived from extracted entities and structure.
+"""Findings - AI proposals derived from extracted entities and structure.
 
 Every finding carries a confidence and at least one citation. Extraction
 confidence is capped by the OCR confidence of its source region, which prevents
@@ -55,7 +55,7 @@ def derive_from_document(db: Session, document: Document, extraction) -> int:
     for c in chunks:
         chunk_by_page.setdefault(c.page_number or 1, []).append(c)
 
-    # source quality cap — an extraction can never be more trustworthy than the
+    # source quality cap - an extraction can never be more trustworthy than the
     # page it was read from
     quality_cap = 1.0
     if document.ocr_used and document.ocr_confidence is not None:

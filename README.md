@@ -1,9 +1,9 @@
-# TRACE — Evidence Intelligence Platform
+# TRACE - Evidence Intelligence Platform
 
 > Turn fragmented evidence into **explainable** intelligence.
 
 An evidence-processing and decision-support system for regulated investigation
-workflows — insurance claims, fraud referrals, compliance reviews. An investigator
+workflows - insurance claims, fraud referrals, compliance reviews. An investigator
 opens a case, uploads PDFs, scans and email exports; the platform extracts the
 facts, detects contradictions between documents, retrieves the governing policy
 clauses, scores risk from measured signals, proposes an action with its reasons,
@@ -50,7 +50,7 @@ humans actually disagreed with it.
 | **Answer** | Seven bounded copilot modes. Every sentence is bound to a citation after generation, or it is dropped. |
 | **Cross-check** | Contradiction detection across documents on shared facts, with both sides and their sources. |
 | **Score** | A four-component risk composite from real case signals, with configurable weights and a visible decomposition. |
-| **Recommend** | An action (approve / approve in part / deny / request evidence / refer) with signed drivers and inspectable evidence — never a bare number. |
+| **Recommend** | An action (approve / approve in part / deny / request evidence / refer) with signed drivers and inspectable evidence - never a bare number. |
 | **Decide** | A reviewer agrees, modifies, rejects or requests evidence. Agreement is derived server-side, which is what makes the override rate meaningful. |
 | **Prove** | Append-only case ledger plus a security log, merged into one filterable audit trail. |
 | **Measure** | Live telemetry, plus graded experiments over a labelled evaluation set with A/B comparison. |
@@ -72,10 +72,10 @@ docker compose exec api python -m app.scripts.seed
 Web on `http://localhost:3000`, API docs on `http://localhost:8000/docs`.
 
 > The compose file declares itself a **development** stack. The API refuses to
-> start with the repo's default signing key under any other environment name —
+> start with the repo's default signing key under any other environment name -
 > deploying means supplying a real `ECI_JWT_SECRET` first.
 
-### Local — no Docker, no Postgres, no API keys
+### Local - no Docker, no Postgres, no API keys
 
 The whole system runs offline. Persistence falls back to SQLite, embeddings to a
 deterministic local model, generation to an extractive generator.
@@ -124,9 +124,9 @@ navigation rail only shows destinations the signed-in role can open.
 cd api && ../.venv/Scripts/python -m app.scripts.demo
 ```
 
-This runs the whole investigation against the real system — seventeen steps,
-from opening the case to grading the retrieval configuration — and prints what
-actually happened at each one — real extraction, real OCR, real embeddings,
+This runs the whole investigation against the real system - seventeen steps,
+from opening the case to grading the retrieval configuration - and prints what
+actually happened at each one - real extraction, real OCR, real embeddings,
 real retrieval, real review, real grading. Nothing in its output is hard-coded.
 
 The seed generates eight documents at seed time and processes them through the
@@ -202,7 +202,7 @@ A model can propose a finding; it cannot accept one.
 
 **Dual-dialect persistence.** Three `TypeDecorator`s (GUID, JSONDict, Embedding)
 let the same models run on PostgreSQL with pgvector and on SQLite. That is what
-makes the offline path real rather than a stub — the tests and the local demo run
+makes the offline path real rather than a stub - the tests and the local demo run
 the same code as production, and CI proves both dialects accept the migrations.
 
 ---
@@ -234,7 +234,7 @@ Two decisions worth defending:
 
 **Hybrid.** Dense cosine over feature-hashed embeddings plus a BM25-lite lexical
 score. Reciprocal-rank fusion decides *order*; an absolute probabilistic-union
-score `1 − (1 − dense)(1 − lexical)` decides the *threshold*. Those are separate
+score `1 - (1 - dense)(1 - lexical)` decides the *threshold*. Those are separate
 jobs, and an early version that used RRF for both made the threshold meaningless.
 
 **Grounding is structural, not promised.** After generation, every sentence must
@@ -247,7 +247,7 @@ the answer becomes an explicit `insufficient_evidence` refusal. This is why
 compare documents, find contradictions, find missing evidence, summarise
 timeline. Each has its own retrieval shape and answer contract.
 
-**Prompt injection** in a document is neutralised, not deleted — the analyst
+**Prompt injection** in a document is neutralised, not deleted - the analyst
 still sees the text, flagged. An override attempt in the *question* is refused
 outright.
 
@@ -261,9 +261,9 @@ threshold, and what was dropped at citation binding.
 
 The review screen puts the AI recommendation and the human decision side by side.
 
-The recommendation is never a bare verdict. It carries **signed drivers** — an
+The recommendation is never a bare verdict. It carries **signed drivers** - an
 unresolved high-severity contradiction at +0.45, an outstanding evidence
-requirement at +0.30, corroboration at −0.25 — and an explicit action ladder
+requirement at +0.30, corroboration at -0.25 - and an explicit action ladder
 rather than a threshold on an opaque score. Each driver names the signal it came
 from, and the evidence panel lists the citations behind it.
 
@@ -271,7 +271,7 @@ Ticking a citation records that it was **opened** during the review. That is
 stored with the decision, so an audit can distinguish a checked approval from a
 rubber stamp.
 
-`agreement` — `ACCEPTED`, `MODIFIED` or `OVERTURNED` — is derived on the server
+`agreement` - `ACCEPTED`, `MODIFIED` or `OVERTURNED` - is derived on the server
 by comparing the final action against the recommended one. The client cannot
 assert it. An override rate is only worth reporting if it cannot be
 self-reported.
@@ -292,7 +292,7 @@ correctness, faithfulness, answer relevance, unsupported answer rate and refusal
 correctness.
 
 Gold labels reference **documents, not chunks**, so the same set stays valid when
-the chunking strategy changes — which is the entire point of being able to
+the chunking strategy changes - which is the entire point of being able to
 compare strategies.
 
 **A metric that cannot be computed is reported as unavailable with its reason.**
@@ -320,10 +320,10 @@ each column carries the parameter it was actually measured at.
 
 | Control | Implementation |
 | --- | --- |
-| **Passwords** | argon2id. Login failures are uniform — a wrong password and an unknown address are indistinguishable. |
+| **Passwords** | argon2id. Login failures are uniform - a wrong password and an unknown address are indistinguishable. |
 | **Tokens** | Short-lived JWT access tokens; refresh tokens rotate, and reuse of a rotated token revokes the family. |
 | **Authorisation** | Three layers: repository-level tenant scoping, route guards from a single `ROLE_PERMISSIONS` table, and resource rules (assignment ownership, authority limits, closed-case immutability). The admin UI renders that same table, so documentation cannot drift from enforcement. |
-| **Tenant isolation** | A case in another organisation returns **404, not 403** — a 403 confirms the record exists. |
+| **Tenant isolation** | A case in another organisation returns **404, not 403** - a 403 confirms the record exists. |
 | **Uploads** | Type from magic bytes. Formats with a mandatory header cannot be claimed by extension, executables and archives are refused outright, and a blocked-extension list is enforced before sniffing. |
 | **Rate limiting** | Fixed window per route class: login 10/60s, register 5/300s, search 60/60s, `/ask` 30/60s. |
 | **Headers** | CSP `default-src 'none'`, `X-Frame-Options: DENY`, `nosniff`, `no-referrer`, on error responses too. |
@@ -340,7 +340,7 @@ cd api && ../.venv/Scripts/python -m pytest
 ```
 
 **409 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
-real pipeline — no mocks. A pass means the actual code path works.
+real pipeline - no mocks. A pass means the actual code path works.
 
 | File | Tests | What it pins down |
 | --- | --: | --- |
@@ -358,7 +358,7 @@ real pipeline — no mocks. A pass means the actual code path works.
 | `api/test_case_brief.py` | 8 | the brief carries citations; empty sections state their reason; only accepted findings become key facts; a cross-org brief 404s |
 | `api/test_phase3.py` | 53 | agreement derived not trusted; unavailable metrics carry reasons; an unknown experiment knob is refused; the startup guard fires; a disguised executable is rejected; the rate limiter throttles |
 
-Several tests assert a *property* rather than a constant — retrieval quality
+Several tests assert a *property* rather than a constant - retrieval quality
 asserts the separation between relevant and irrelevant populations, so it
 survives recalibration instead of pinning a magic number.
 
@@ -380,7 +380,7 @@ check and build; and both Docker images.
 ## Deployment
 
 `docker-compose.yml` brings up Postgres with pgvector, the API, a separate worker
-process, and the web app. Alembic owns the schema — the API never creates tables
+process, and the web app. Alembic owns the schema - the API never creates tables
 in a real deployment.
 
 The worker is a separate process so CPU-bound ingestion never competes with
@@ -422,7 +422,7 @@ Stated plainly, because a portfolio project that claims none is not being honest
 - **The default embedder is feature hashing, not a neural model.** It is
   deterministic, dependency-free and good enough to demonstrate hybrid retrieval
   and the evaluation harness. A hosted embedder is one setting away, and the
-  retrieval threshold must be recalibrated when you switch — the code says so in
+  retrieval threshold must be recalibrated when you switch - the code says so in
   the place it matters.
 - **The default generator is extractive.** It selects and orders evidence
   sentences rather than composing prose. That makes grounding trivially
@@ -439,14 +439,14 @@ Stated plainly, because a portfolio project that claims none is not being honest
 - **The evaluation set is ten questions over one case.** Enough to demonstrate
   the harness and produce a real A/B; not enough to make a claim about
   production quality.
-- **PostgreSQL and Docker paths are unverified in this environment** — see the CI
+- **PostgreSQL and Docker paths are unverified in this environment** - see the CI
   note above.
 - **Single-region, single-tenant-per-org.** No sharding, no read replicas, no
   cross-region replication.
 
 - **Two open dependency advisories remain.** `pip-audit` reports 2 findings in
   `pdfminer-six`, reached transitively through `pdfplumber`, which pins it
-  exactly — a newer pdfminer cannot be installed without forking pdfplumber.
+  exactly - a newer pdfminer cannot be installed without forking pdfplumber.
   This is on the untrusted-input path (PDF parsing), so it is a real exposure,
   not a formality. A dependency-scanning job runs in CI and reports rather than
   gates, so the finding stays visible. Down from 54 findings across 6 packages
@@ -459,7 +459,7 @@ Ordered by what would matter most, not by what is easiest.
 1. A larger, multi-case evaluation set with inter-annotator agreement, so quality
    claims have error bars.
 2. A trained NER model, evaluated against the rule-based baseline on the same set
-   — the harness for that comparison already exists.
+   - the harness for that comparison already exists.
 3. Semantic contradiction detection over claim triples rather than typed fields.
 4. Shared-store rate limiting and idempotency keys on mutating routes.
 5. Object storage plus per-tenant encryption keys for documents at rest.
@@ -470,9 +470,9 @@ Ordered by what would matter most, not by what is easiest.
 ## Repository layout
 
 ```
-docs/          architecture (01–17), Phase 2 implementation (18),
+docs/          architecture (01-17), Phase 2 implementation (18),
                engineering decisions (19), deployment (21)
-api/           FastAPI backend — 14,000 lines
+api/           FastAPI backend - 14,000 lines
   app/core/          config, security, permissions, middleware
   app/db/            34 tables, dialect-portable types, session
   app/domain/        pure logic: state machines, risk, escalation
@@ -486,7 +486,7 @@ api/           FastAPI backend — 14,000 lines
   app/scripts/       seed, demo
   alembic/           migrations
   tests/             409 tests
-web/           Next.js 15 frontend — 19,000 lines
+web/           Next.js 15 frontend - 19,000 lines
   src/lib/api.ts     typed client
   src/app/           landing · command center · cases · review · lab ·
                      observability · audit · admin · policies
@@ -502,9 +502,9 @@ docker-compose.yml
 
 | | |
 | --- | --- |
-| [`docs/01`–`docs/17`](docs/) | Product and technical architecture, data model, API spec, RBAC, design/motion/3D systems, demo case |
+| [`docs/01`-`docs/17`](docs/) | Product and technical architecture, data model, API spec, RBAC, design/motion/3D systems, demo case |
 | [`docs/18`](docs/18-phase2-implementation.md) | Phase 2 implementation, including where the Phase 1 design was wrong |
-| [`docs/19`](docs/19-engineering-decisions.md) | Engineering decision log — what was chosen, what was rejected, and what a measurement changed |
+| [`docs/19`](docs/19-engineering-decisions.md) | Engineering decision log - what was chosen, what was rejected, and what a measurement changed |
 | [`docs/21`](docs/21-deployment.md) | Deployment: topology, what changes for production, configuration reference, release checklist |
 
 ---
@@ -528,10 +528,10 @@ it does here.
 | Property | Mechanism |
 | --- | --- |
 | **Grounded** | Every finding and answer carries `citations[] → {documentId, page, bbox, quote}`. A post-generation filter drops any sentence not traceable to its cited chunk. |
-| **Calibrated** | Confidence is composed from retrieval support, corroboration and source quality — and capped by the OCR confidence of the source region. |
+| **Calibrated** | Confidence is composed from retrieval support, corroboration and source quality - and capped by the OCR confidence of the source region. |
 | **Accountable** | Append-only ledger with denormalised actor labels; `UPDATE`/`DELETE` revoked at the database level. The AI layer has no write access to case state. |
 
 If the AI were removed, this would still be a working case-management system with
 document processing, search and an audit trail. If the animation were removed, the
 UX would still be good. If the 3D were removed, every workflow would still be
-reachable — the evidence map has a list view that carries the same information.
+reachable - the evidence map has a list view that carries the same information.

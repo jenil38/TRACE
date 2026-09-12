@@ -1,7 +1,7 @@
 """Seed a demonstrable environment.
 
 Generates *real* PDF/TXT/image files with PyMuPDF and pushes them through the
-actual ingestion pipeline — extraction, chunking, embedding, entity extraction,
+actual ingestion pipeline - extraction, chunking, embedding, entity extraction,
 findings and contradiction detection all run for real. Nothing here is mocked.
 
     python -m app.scripts.seed [--reset]
@@ -196,7 +196,7 @@ def make_pdf(lines: list[tuple[str, int, bool]], title: str) -> bytes:
 
 
 def make_scanned_pdf(lines: list[tuple[str, int, bool]], title: str) -> bytes:
-    """A page rendered to an image and re-wrapped — no text layer at all.
+    """A page rendered to an image and re-wrapped - no text layer at all.
 
     This is the scanned-document path: extraction finds ~0 text coverage and the
     pipeline either OCRs it or fails with OCR_UNAVAILABLE. Both are correct and
@@ -217,7 +217,7 @@ def make_scanned_pdf(lines: list[tuple[str, int, bool]], title: str) -> bytes:
 
 
 def make_low_quality_image() -> bytes:
-    """A deliberately unreadable receipt — exercises the failure path."""
+    """A deliberately unreadable receipt - exercises the failure path."""
     from PIL import Image, ImageDraw
 
     img = Image.new("L", (280, 150), color=210)
@@ -308,7 +308,7 @@ def seed(reset: bool = False, quiet: bool = False) -> None:
         case = Case(
             org_id=org.id,
             case_number=next_case_number(db, org.id),
-            title="Vehicle total-loss claim — Whitfield",
+            title="Vehicle total-loss claim - Whitfield",
             description="Single-vehicle total loss reported six days after the incident.",
             case_type="AUTO_CLAIM",
             state="DRAFT",
@@ -399,7 +399,7 @@ def seed(reset: bool = False, quiet: bool = False) -> None:
 
 
 #: The gold set. Labels reference *documents*, not chunks, so the same set
-#: stays valid when the chunking strategy changes — which is the entire point
+#: stays valid when the chunking strategy changes - which is the entire point
 #: of being able to compare strategies.
 GOLD_QUESTIONS: list[tuple[str, list[str], list[str], bool, str]] = [
     (
@@ -561,7 +561,7 @@ def _seed_teams(db, org_id: str, users: dict) -> None:
 POLICY_V1 = [
     ("NORTHGATE ASSURANCE", 16, True),
     ("MOTOR POLICY SCHEDULE AND WORDING", 14, True),
-    ("Edition 2023.1 — superseded", 11, False),
+    ("Edition 2023.1 - superseded", 11, False),
     ("", 11, False),
     ("3. SETTLEMENT", 13, True),
     ("3.4 Total loss valuation basis", 12, True),
@@ -667,7 +667,7 @@ def _seed_policy_library(db, org_id: str, admin_id: str) -> None:
 
 #: A portfolio around the flagship case.
 #:
-#: A command centre showing one case is indistinguishable from a prototype —
+#: A command centre showing one case is indistinguishable from a prototype -
 #: the constellation has nothing to relate, the risk tiles have no spread, and
 #: the workload table is a single row. These give the dashboards a realistic
 #: population to render.
@@ -678,19 +678,19 @@ def _seed_policy_library(db, org_id: str, admin_id: str) -> None:
 #:
 #: (title, type, claimant, value, policy, state, priority, opened_days_ago, doc_keys)
 PORTFOLIO: list[tuple] = [
-    ("Rear-end collision — Osei", "AUTO_CLAIM", "Daniel Osei", 4850, "MV-882301",
+    ("Rear-end collision - Osei", "AUTO_CLAIM", "Daniel Osei", 4850, "MV-882301",
      "ANALYSIS", "MEDIUM", 3, ("claim", "invoice")),
-    ("Windscreen replacement — Lindqvist", "AUTO_CLAIM", "Marta Lindqvist", 680,
+    ("Windscreen replacement - Lindqvist", "AUTO_CLAIM", "Marta Lindqvist", 680,
      "MV-771902", "DECIDED", "LOW", 26, ("claim",)),
-    ("Escape of water — Ferreira", "PROPERTY_CLAIM", "Inês Ferreira", 12750,
+    ("Escape of water - Ferreira", "PROPERTY_CLAIM", "Inês Ferreira", 12750,
      "HH-440118", "IN_REVIEW", "HIGH", 9, ("claim", "assessor", "witness")),
-    ("Theft from vehicle — Bakshi", "AUTO_CLAIM", "Arjun Bakshi", 2300, "MV-903477",
+    ("Theft from vehicle - Bakshi", "AUTO_CLAIM", "Arjun Bakshi", 2300, "MV-903477",
      "BLOCKED", "MEDIUM", 14, ("claim", "police")),
-    ("Storm damage — Coventry depot", "PROPERTY_CLAIM", "Northgate Logistics Ltd",
+    ("Storm damage - Coventry depot", "PROPERTY_CLAIM", "Northgate Logistics Ltd",
      46200, "CM-201884", "ANALYSIS", "URGENT", 5, ("claim", "assessor", "invoice")),
-    ("Liability enquiry — Whelan", "LIABILITY", "Sean Whelan", 8900, "GL-556210",
+    ("Liability enquiry - Whelan", "LIABILITY", "Sean Whelan", 8900, "GL-556210",
      "TRIAGE", "MEDIUM", 1, ("claim",)),
-    ("Total loss — Adeyemi", "AUTO_CLAIM", "Folake Adeyemi", 21400, "MV-664019",
+    ("Total loss - Adeyemi", "AUTO_CLAIM", "Folake Adeyemi", 21400, "MV-664019",
      "CLOSED", "LOW", 41, ("claim", "invoice", "assessor")),
 ]
 
@@ -731,7 +731,7 @@ def _seed_portfolio(db, org, users, analyst) -> int:
             org_id=org.id,
             case_number=next_case_number(db, org.id),
             title=title,
-            description=f"{ctype.replace('_', ' ').title()} — seeded portfolio case.",
+            description=f"{ctype.replace('_', ' ').title()} - seeded portfolio case.",
             case_type=ctype,
             state="DRAFT",
             priority=priority,

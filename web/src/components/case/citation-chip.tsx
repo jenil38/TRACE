@@ -14,7 +14,7 @@ import { TraceAnchor, useTrace } from "@/components/spatial/trace-line";
  *   /cases/{id}/documents?doc=DOC-004&page=11&cite=C-114
  * The URL carries the document, page and citation id, so following it reopens
  * the source at the right page with the cited chunk highlighted in the
- * extraction panel — and, because it is all in the URL, the link is shareable
+ * extraction panel - and, because it is all in the URL, the link is shareable
  * (docs/04 §7). The chunk keeps its page and bounding-box provenance; the
  * viewer highlights at the page and chunk level rather than compositing an
  * overlay on the PDF itself.

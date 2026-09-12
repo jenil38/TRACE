@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { RiskPill } from "@/components/state/indicators";
 
 /**
- * Lossless 2D equivalents. These are not degraded views — they carry every
+ * Lossless 2D equivalents. These are not degraded views - they carry every
  * variable the 3D scene encodes, which is the rule that makes the 3D layer
  * optional rather than load-bearing (docs/15 §1).
  */
@@ -97,7 +97,7 @@ export function ConstellationFallback({
                     {linkCount.get(n.id)}
                   </span>
                 ) : (
-                  <span className="text-xs text-ink-disabled">—</span>
+                  <span className="text-xs text-ink-disabled">-</span>
                 )}
               </td>
             </tr>

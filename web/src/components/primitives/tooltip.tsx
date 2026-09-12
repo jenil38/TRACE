@@ -37,7 +37,7 @@ export const TooltipContent = React.forwardRef<
 ));
 TooltipContent.displayName = "TooltipContent";
 
-/** Convenience wrapper — the shape used almost everywhere in the product. */
+/** Convenience wrapper - the shape used almost everywhere in the product. */
 export function Tooltip({
   content,
   children,

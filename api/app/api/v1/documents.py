@@ -30,7 +30,7 @@ from app.services.cases import recompute_case_intelligence
 
 router = APIRouter(tags=["documents"])
 
-#: 64 KiB — large enough that the loop is not the bottleneck, small enough that
+#: 64 KiB - large enough that the loop is not the bottleneck, small enough that
 #: an oversized upload is refused after reading a trivial amount of it.
 _READ_CHUNK = 64 * 1024
 
@@ -39,7 +39,7 @@ async def _read_capped(upload, max_bytes: int, filename: str) -> bytes:
     """Read an upload, refusing it the moment it exceeds the limit.
 
     The previous `await upload.read()` buffered the **entire** body first and
-    only then asked `validate_upload` whether it was too big — so the size limit
+    only then asked `validate_upload` whether it was too big - so the size limit
     was enforced after the damage it exists to prevent. A handful of concurrent
     multi-gigabyte posts could exhaust memory before a single one was rejected.
 
@@ -109,7 +109,7 @@ async def upload_documents(
 ):
     """Accepts the bytes, stores them, enqueues ingestion and returns 202.
 
-    The UI never blocks on processing — it renders named pipeline stages driven
+    The UI never blocks on processing - it renders named pipeline stages driven
     by the document's status.
     """
     case = get_case_or_404(db, principal, case_id)
@@ -403,7 +403,7 @@ def delete_document(
         db.delete(chunk)
 
     # Derived intelligence has to go with it. Removing only the chunks left the
-    # entities and findings this document produced standing — so the sidebar
+    # entities and findings this document produced standing - so the sidebar
     # kept showing a claimant extracted from a document that is no longer in the
     # case, with a citation pointing at nothing. In a product whose entire claim
     # is provenance, a fact that outlives its evidence is the worst kind of bug.

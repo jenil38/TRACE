@@ -51,7 +51,7 @@ def _revoke_refresh_family(user: User) -> None:
     Rotates the family to a fresh random value rather than clearing it to NULL.
     That distinction is the whole fix: the reuse check reads
     `if user.refresh_family and claims["fam"] != user.refresh_family`, so a NULL
-    family made the condition falsy and **skipped verification entirely** — a
+    family made the condition falsy and **skipped verification entirely** - a
     refresh token presented after logout was accepted and minted a brand new
     session. Logout and reuse-detection both used NULL, so both "revocations"
     actually re-enabled every token they were meant to kill.
@@ -87,7 +87,7 @@ def register(payload: RegisterRequest, db: DbSession, request: Request):
 
     1. **The requested role is ignored.** Previously `Role(payload.role)` was
        honoured for anyone who was not the first user, and only ADMIN was
-       downgraded — so any stranger could self-register as REVIEWER and obtain
+       downgraded - so any stranger could self-register as REVIEWER and obtain
        `review:act`, `case:decide` and `audit:read`. A public endpoint cannot be
        a source of privilege. Whoever creates an organisation is its ADMIN
        (there is nobody else to grant it); everyone else joins at the minimum
@@ -129,7 +129,7 @@ def register(payload: RegisterRequest, db: DbSession, request: Request):
 
     # Global, not org-scoped. Login resolves an account by email alone, so two
     # accounts sharing an address in different tenants made authentication
-    # non-deterministic — `scalar()` returns whichever row the planner produced
+    # non-deterministic - `scalar()` returns whichever row the planner produced
     # first, so you could be refused with the correct password, or matched
     # against the wrong tenant's record entirely.
     duplicate = db.scalar(select(User).where(User.email == payload.email))
@@ -224,7 +224,7 @@ def refresh(payload: RefreshRequest, db: DbSession):
         raise HTTPException(status_code=401, detail="Account is not active")
 
     # Rotation with reuse detection: a replayed token revokes the whole family.
-    # A user with no family has been logged out (or never issued one) — that is
+    # A user with no family has been logged out (or never issued one) - that is
     # a rejection, not a bypass.
     if not user.refresh_family or claims.get("fam") != user.refresh_family:
         _revoke_refresh_family(user)

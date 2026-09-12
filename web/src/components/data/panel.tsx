@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Panel — the single container primitive. Everything in the product that has a
+ * Panel - the single container primitive. Everything in the product that has a
  * header and a body uses this, which is what keeps surface elevation and
  * heading rhythm consistent across otherwise unrelated screens.
  */

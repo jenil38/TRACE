@@ -242,7 +242,7 @@ class TestEvaluationLab:
         assert row.input_tokens > 0
         assert row.calls == 1
         # The offline generator has no tokenizer, so the count is derived from
-        # characters — and the row has to say so.
+        # characters - and the row has to say so.
         assert row.estimated is True
         assert row.cost_usd is None
 
@@ -363,7 +363,7 @@ class TestExperiments:
 
     def test_an_unknown_config_key_is_refused(self, db, gold_set, ingested, admin):
         """A dropped key used to mean a run requested at k=3 executed at k=8 and
-        was labelled Recall@8 — a number that looks measured and is not."""
+        was labelled Recall@8 - a number that looks measured and is not."""
         from sqlalchemy import func, select
 
         from app.db.models import Case, EvalSet, Experiment

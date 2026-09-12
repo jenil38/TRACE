@@ -180,7 +180,7 @@ export default function HealthPage() {
                               />
                             </div>
                             <span className="shrink-0 font-mono text-2xs text-ink-tertiary">
-                              {j.stage ?? "—"} · {j.attempts}/{j.maxAttempts}
+                              {j.stage ?? "-"} · {j.attempts}/{j.maxAttempts}
                             </span>
                           </div>
                           {j.error && (
@@ -237,7 +237,7 @@ export default function HealthPage() {
                           ...h.ocrConfidenceBuckets.map((x) => x.count),
                           1,
                         );
-                        const low = Number(b.bucket.split("–")[0]) < 0.55;
+                        const low = Number(b.bucket.split("-")[0]) < 0.55;
                         return (
                           <li key={b.bucket} className="flex items-center gap-2">
                             <span className="w-16 shrink-0 font-mono text-2xs tabular text-ink-tertiary">

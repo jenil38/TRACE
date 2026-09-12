@@ -1,4 +1,4 @@
-# 06 — Backend Architecture (original design)
+# 06 - Backend Architecture (original design)
 
 > ## ⚠ This document is the original design, not the built system
 >
@@ -7,7 +7,7 @@
 >
 > | This document says | What was built |
 > | --- | --- |
-> | Redis job queue, `arq` worker, four named queues | **One database-backed queue** — a `job` table claimed with a conditional `UPDATE`. Rationale in [`docs/19`](19-engineering-decisions.md#d1--one-database-no-message-broker) |
+> | Redis job queue, `arq` worker, four named queues | **One database-backed queue** - a `job` table claimed with a conditional `UPDATE`. Rationale in [`docs/19`](19-engineering-decisions.md#d1--one-database-no-message-broker) |
 > | Redis pub/sub per case for SSE | SSE reads directly from the database |
 > | S3-compatible object store for originals | Local filesystem via `ECI_STORAGE_DIR` |
 > | `maintenance` queue assembling export bundles | No export bundle exists |
@@ -120,11 +120,11 @@ ingestion bursts (a 40-document case dropped at once) want a real broker.
 | `maintenance` | 2 | retention, re-index, export bundle assembly |
 
 Retries: exponential backoff, max 3, then `FAILED` with the stage recorded. Idempotency by
-`(document_id, stage)` — a re-run never duplicates chunks.
+`(document_id, stage)` - a re-run never duplicates chunks.
 
 ## 5. Realtime
 
-`GET /api/v1/cases/{id}/stream` — SSE, one Redis pub/sub channel per case.
+`GET /api/v1/cases/{id}/stream` - SSE, one Redis pub/sub channel per case.
 Event frames reuse the `CaseEvent` schema, so the client's timeline reducer and its live-update
 reducer are the same code path. WebSockets were rejected: the traffic is strictly server→client,
 and SSE survives proxies and reconnects for free.
@@ -146,7 +146,7 @@ Coverage gate 85% on `domain/` and `services/`, 70% overall.
 - **Migrations**: Alembic, forward-only, every migration reversible in staging.
 - **Config**: 12-factor, `pydantic-settings`, secrets from env/secret manager only.
 - **Observability**: structlog JSON logs with `request_id` + `case_id`, OpenTelemetry traces,
-  Prometheus counters for pipeline stage duration and failure rate — the same series that back the
+  Prometheus counters for pipeline stage duration and failure rate - the same series that back the
   in-product System Health page.
 - **Rate limits**: per-principal token bucket; upload endpoints additionally limited by bytes/min.
 - **Data residency**: object store bucket per region; `Case.region` pins all derivatives.

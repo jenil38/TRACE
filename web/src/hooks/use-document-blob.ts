@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
  *
  * The viewer used to point `<iframe src>` and `<img src>` directly at the API.
  * Browsers do not send Authorization headers on subresource loads, so those
- * requests were anonymous and the endpoint answered 401 — the original never
+ * requests were anonymous and the endpoint answered 401 - the original never
  * appeared. Appending the access token to the URL would have "fixed" that by
  * publishing a bearer credential into browser history, `Referer` headers and
  * every proxy log between here and the server.
@@ -56,7 +56,7 @@ export function useDocumentBlob(documentId: string | null | undefined) {
 
     return () => {
       cancelled = true;
-      // Release even if the fetch resolved after teardown — `objectUrl` is
+      // Release even if the fetch resolved after teardown - `objectUrl` is
       // assigned inside the promise, so this closure sees it either way.
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       setUrl(null);

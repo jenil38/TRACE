@@ -184,7 +184,7 @@ def run_experiment(
 
     Runs synchronously: an evaluation set is small (tens of questions) and a
     caller comparing two configurations wants the answer now, not a job id.
-    Re-chunking is *not* triggered here — changing `chunkStrategy` requires a
+    Re-chunking is *not* triggered here - changing `chunkStrategy` requires a
     reindex, so the endpoint reports that rather than silently evaluating the
     existing index under a label it does not match.
     """

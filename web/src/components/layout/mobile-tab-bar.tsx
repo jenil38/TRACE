@@ -44,8 +44,8 @@ const SECONDARY = [
  * Mobile is not a shrunk desktop: primary navigation moves to a thumb-reachable
  * bottom bar, and the rail is not rendered at all below 768px.
  *
- * Every destination the desktop rail offers is reachable here — through More
- * when it does not fit — because a screen that exists only on desktop is a
+ * Every destination the desktop rail offers is reachable here - through More
+ * when it does not fit - because a screen that exists only on desktop is a
  * screen mobile users are told about and cannot open.
  */
 export function MobileTabBar() {
@@ -63,7 +63,7 @@ export function MobileTabBar() {
   const primary = PRIMARY.filter((i) => allowed(i.permission));
   const secondary = SECONDARY.filter((i) => allowed(i.permission));
 
-  // Close the sheet on navigation — otherwise it stays over the page it opened.
+  // Close the sheet on navigation - otherwise it stays over the page it opened.
   React.useEffect(() => setMore(false), [pathname]);
 
   return (

@@ -1,7 +1,7 @@
 """Test fixtures.
 
 Every test runs against a real database (file-backed SQLite in a tmp dir) and a
-real ingestion pipeline. Nothing in the stack is mocked out — a passing test
+real ingestion pipeline. Nothing in the stack is mocked out - a passing test
 means the actual code path works.
 """
 
@@ -152,7 +152,7 @@ def case(client, analyst_headers) -> dict:
         "/api/v1/cases",
         headers=analyst_headers,
         json={
-            "title": "Vehicle total-loss claim — test",
+            "title": "Vehicle total-loss claim - test",
             "caseType": "AUTO_CLAIM",
             "claimValue": 18400,
             "policyNumber": "MV-771254",
@@ -178,7 +178,7 @@ def pdf_bytes():
 
 @pytest.fixture
 def scanned_pdf_bytes():
-    """A PDF with no text layer at all — forces the OCR decision."""
+    """A PDF with no text layer at all - forces the OCR decision."""
     from app.scripts.seed import POLICE_REPORT, make_scanned_pdf
 
     return make_scanned_pdf(POLICE_REPORT, "Police report")
@@ -202,7 +202,7 @@ def upload(client, headers, case_id: str, files: list[tuple[str, bytes, str]]) -
 
 
 def process_all(db, case_id: str) -> None:
-    """Run the pipeline synchronously — the worker does the same thing."""
+    """Run the pipeline synchronously - the worker does the same thing."""
     from sqlalchemy import select
 
     from app.db.models import Document

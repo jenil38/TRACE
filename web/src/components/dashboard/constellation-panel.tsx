@@ -92,7 +92,7 @@ export function ConstellationPanel({ cases }: { cases: CaseSummary[] }) {
         <EmptyState
           icon={Boxes}
           title="No cases yet"
-          description="Create a case and upload evidence — the constellation plots every case by age, risk and confidence."
+          description="Create a case and upload evidence - the constellation plots every case by age, risk and confidence."
           action={
             <Button asChild size="sm" variant="primary">
               <Link href="/cases">Create a case</Link>

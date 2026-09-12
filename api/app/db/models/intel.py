@@ -243,7 +243,7 @@ class PolicyReference(Base, TimestampMixin):
 
 
 class RetrievalRecord(Base):
-    """One retrieval execution — the audit trail behind 'Why this answer?'."""
+    """One retrieval execution - the audit trail behind 'Why this answer?'."""
 
     __tablename__ = "retrieval_record"
 

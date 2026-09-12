@@ -3,7 +3,7 @@ import type { ConstellationLink, ConstellationNode } from "@/types";
 /**
  * Illustrative data for the public landing page only.
  *
- * The landing page is unauthenticated, so it cannot call the API — and it
+ * The landing page is unauthenticated, so it cannot call the API - and it
  * should not: showing a real customer's portfolio on a marketing page would be
  * a data leak. This is a small, obviously fictional portfolio whose only job is
  * to demonstrate what the constellation encodes.
@@ -17,7 +17,7 @@ const SAMPLE: Array<[string, string, number, number, number, number, boolean]> =
   ["CLM-2024-88102", "Repeat repair billing", 22, 91, 0.88, 19, true],
   ["CLM-2024-87994", "Windscreen dispute", 15, 63, 0.86, 5, false],
   ["CLM-2024-88510", "Escape of water", 9, 74, 0.77, 12, true],
-  ["CLM-2024-88604", "Storm damage — warehouse", 1, 41, 0.72, 4, false],
+  ["CLM-2024-88604", "Storm damage - warehouse", 1, 41, 0.72, 4, false],
   ["CLM-2024-88377", "Third-party liability", 12, 57, 0.84, 7, false],
   ["CLM-2024-88221", "Medical expenses", 18, 66, 0.69, 9, true],
   ["CLM-2024-86550", "Salvage valuation review", 51, 87, 0.9, 31, true],
@@ -57,7 +57,7 @@ export const LANDING_NODES: ConstellationNode[] = SAMPLE.map(
   }),
 );
 
-/** Three cases sharing a repair vendor — the cross-case signal the edges show. */
+/** Three cases sharing a repair vendor - the cross-case signal the edges show. */
 export const LANDING_LINKS: ConstellationLink[] = [
   {
     id: "L-1",

@@ -1,4 +1,4 @@
-# 07 — Database Entities & Schema
+# 07 - Database Entities & Schema
 
 PostgreSQL 16 + `pgvector`. All ids are UUIDv7 (time-ordered) except human-facing case numbers.
 All timestamps are `timestamptz`. All tables carry `created_at`; mutable tables carry `updated_at`.
@@ -55,7 +55,7 @@ Roles are named bundles of permissions; see doc 11. `user_role(user_id, role_id,
 | case_type | enum | `AUTO_CLAIM, PROPERTY_CLAIM, LIABILITY, FRAUD_REFERRAL, ...` |
 | state | enum | doc 03 case states |
 | priority | enum | `LOW, NORMAL, HIGH, URGENT` |
-| risk_score | smallint | 0–100, nullable until first scoring |
+| risk_score | smallint | 0-100, nullable until first scoring |
 | risk_band | enum | derived, stored for index efficiency |
 | risk_components | jsonb | `{evidenceIntegrity, behavioural, financial, policyAlignment}` |
 | confidence | numeric(4,3) | aggregate AI confidence for the case |
@@ -97,12 +97,12 @@ Indexes: `(org_id, state)`, `(org_id, assignee_id, state)`, `(org_id, risk_band)
 | uploaded_by | uuid fk | |
 | ingested_at | timestamptz null | |
 
-Unique: `(case_id, sha256)` — re-uploading the same bytes is a no-op, not a duplicate.
+Unique: `(case_id, sha256)` - re-uploading the same bytes is a no-op, not a duplicate.
 
 ### `page`
 `id, document_id, page_number, width_pt, height_pt, ocr_confidence, thumbnail_key`.
 
-### `chunk` — the retrieval unit
+### `chunk` - the retrieval unit
 | column | type | notes |
 | --- | --- | --- |
 | id | uuid pk | |
@@ -111,7 +111,7 @@ Unique: `(case_id, sha256)` — re-uploading the same bytes is a no-op, not a du
 | ordinal | int | order within the document |
 | content | text | normalised text |
 | token_count | int | |
-| bbox | jsonb null | `{x, y, w, h}` in page points — **this is what makes citations clickable** |
+| bbox | jsonb null | `{x, y, w, h}` in page points - **this is what makes citations clickable** |
 | section_path | text null | `"4.2 > Exclusions > Flood"` from layout analysis |
 | embedding | vector(1024) | |
 | checksum | char(64) | idempotent re-chunking |
@@ -130,7 +130,7 @@ merge with a stored `merge_reason` so a wrong merge is explainable and reversibl
 ### `entity_mention`
 `id, entity_id, chunk_id, span_start, span_end, surface_form, confidence`.
 
-### `finding` — an AI proposal
+### `finding` - an AI proposal
 | column | type | notes |
 | --- | --- | --- |
 | id | uuid pk | |
@@ -149,7 +149,7 @@ merge with a stored `merge_reason` so a wrong merge is explainable and reversibl
 
 ### `citation`
 `id, finding_id, chunk_id, quote text, relevance numeric(4,3)`.
-A `finding` of type `EXTRACTION`, `SUMMARY` or `POLICY_MATCH` **must** have ≥ 1 citation —
+A `finding` of type `EXTRACTION`, `SUMMARY` or `POLICY_MATCH` **must** have ≥ 1 citation -
 enforced by a deferred constraint trigger, not by application convention.
 
 ### `contradiction`
@@ -172,7 +172,7 @@ document/page/bbox so a human note has the same provenance shape as an AI citati
 `id, case_id, reason_codes text[], opened_at, opened_by, assigned_to, status
 (PENDING|IN_PROGRESS|APPROVED|RETURNED), decision_note, decided_by, decided_at, sla_due_at`.
 
-### `case_event` — the ledger
+### `case_event` - the ledger
 | column | type | notes |
 | --- | --- | --- |
 | id | uuid pk | |
@@ -193,14 +193,14 @@ protected at the database level, not by trusting the ORM.
 
 ## 3. Derived/materialised
 
-- `case_summary_mv` — per-case counts (documents by status, open contradictions, gaps, pending
+- `case_summary_mv` - per-case counts (documents by status, open contradictions, gaps, pending
   findings) refreshed on event write. Backs the case index table and the command centre without
   N+1 aggregation.
-- `org_daily_metrics` — throughput, cycle time, escalation rate, extraction failure rate. Backs
+- `org_daily_metrics` - throughput, cycle time, escalation rate, extraction failure rate. Backs
   System Health and the evaluation preview.
 
 ## 4. Retention & deletion
 
 `case.retention_until` set at `CLOSED`. A maintenance job hard-deletes object-store originals and
-chunk content at expiry while **retaining** `case_event` rows with content fields nulled — so the
+chunk content at expiry while **retaining** `case_event` rows with content fields nulled - so the
 fact that a decision happened survives even after the evidence is legally required to be gone.

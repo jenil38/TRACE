@@ -150,7 +150,7 @@ export function StaggerItem({
 
 /* ------------------------------------------------------------- transitions -- */
 
-/** Route-level transition. Short, vertical — never a viewport slide. */
+/** Route-level transition. Short, vertical - never a viewport slide. */
 export function PageTransition({
   children,
   className,

@@ -5,7 +5,7 @@
 
 Each stage advances `document.status` and `document.stage_index` and writes a
 DOCUMENT.STAGE_COMPLETED event, which is exactly what the frontend pipeline
-visual renders. There is no generic "processing" state — every stage is named,
+visual renders. There is no generic "processing" state - every stage is named,
 because a named stage is diagnosable and a spinner is not.
 """
 
@@ -246,7 +246,7 @@ def _mark_failed(db: Session, document: Document, failure: StageFailure) -> None
             db,
             case=document.case,
             event_type="DOCUMENT.FAILED",
-            summary=f"{document.filename} failed at {failure.stage} — {failure.code}",
+            summary=f"{document.filename} failed at {failure.stage} - {failure.code}",
             detail=str(failure),
             subject_type="document",
             subject_id=document.id,
@@ -367,7 +367,7 @@ def _extract_entities(db: Session, document: Document, extraction) -> int:
 
             # `mention_count` is *not* incremented here. This function deletes
             # the document's mentions and rebuilds them, so incrementing added
-            # to a total that still included the rows just removed — every
+            # to a total that still included the rows just removed - every
             # reprocess inflated the count. It is recalculated from the stored
             # mentions below instead.
             entity.last_seen_at = now
@@ -407,7 +407,7 @@ def _reconcile_entity_counts(db: Session, case_id: str) -> None:
     Counts were incremented per hit while the document's own mentions had just
     been deleted, so the total drifted upward on every reprocess. And an entity
     whose *only* evidence came from a document that no longer mentions it
-    survived as an orphan — a name in the sidebar with nothing behind it, which
+    survived as an orphan - a name in the sidebar with nothing behind it, which
     is worse than useless in a product whose whole claim is provenance.
 
     Recalculating from `entity_mention` and dropping entities with none left

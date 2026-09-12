@@ -1,4 +1,4 @@
-"""The case brief — one assembled view of where an investigation stands.
+"""The case brief - one assembled view of where an investigation stands.
 
 Every line is derived from stored rows. Nothing here calls a generator, and
 nothing is phrased as a conclusion the data does not support: the brief reports
@@ -12,7 +12,7 @@ behind any line. Sections that are counts rather than claims (evidence
 collected, review status) carry the rows they counted instead.
 
 This is deliberately *not* an LLM summary. A generated paragraph would read
-better and would be unciteable — and the one document a reviewer must be able
+better and would be unciteable - and the one document a reviewer must be able
 to defend line by line is the one summarising why a decision was made.
 """
 
@@ -81,7 +81,7 @@ class BriefSection:
     key: str
     title: str
     #: Rendered when the section has nothing in it. An empty section still
-    #: carries information — "no conflicts were detected" is a finding.
+    #: carries information - "no conflicts were detected" is a finding.
     empty: str
     items: list = field(default_factory=list)
 

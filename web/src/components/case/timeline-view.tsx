@@ -19,7 +19,7 @@ const ACTOR = {
 
 /**
  * The audit ledger. Human and model actions are distinguished by icon, border
- * treatment and label — the single most important affordance in the whole audit
+ * treatment and label - the single most important affordance in the whole audit
  * surface (docs/12 §4). SYSTEM noise is one toggle away.
  */
 export function TimelineView() {
@@ -173,7 +173,7 @@ export function TimelineView() {
         )}
 
         <p className="border-t border-line-subtle px-3.5 py-2.5 font-mono text-2xs text-ink-tertiary">
-          {events.length} event(s) · sequence contiguous 1–{events.length} ·
+          {events.length} event(s) · sequence contiguous 1-{events.length} ·
           UPDATE and DELETE are revoked on this table at the database level
         </p>
       </Panel>

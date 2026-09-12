@@ -366,7 +366,7 @@ def create_prompt(
             status_code=409,
             detail=(
                 f"Version '{payload.version}' of '{payload.key}' already exists. "
-                "Prompt versions are immutable — publish a new version instead."
+                "Prompt versions are immutable - publish a new version instead."
             ),
         )
 
@@ -513,7 +513,7 @@ def retention_preview(
     principal: Principal = Depends(require(Permission.ORG_MANAGE_SETTINGS)),
     days: int = Query(default=2555, ge=30, le=3650),
 ):
-    """What a retention run would delete — always previewed, never surprised.
+    """What a retention run would delete - always previewed, never surprised.
 
     Ledger rows survive: the fact that a decision happened must outlive the
     evidence the law requires you to destroy.

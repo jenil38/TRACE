@@ -5,7 +5,7 @@ import { BRAND } from "@/lib/brand";
  * The TRACE mark.
  *
  * Three stacked evidence planes with a single line descending through them to
- * one anchored node — the trace itself. The glyph draws the product's central
+ * one anchored node - the trace itself. The glyph draws the product's central
  * claim rather than decorating it: a conclusion at the bottom, connected
  * upward through every layer it rests on, back to the source.
  *
@@ -61,7 +61,7 @@ export function Mark({ className }: { className?: string }) {
  * Mark plus wordmark.
  *
  * `descriptor` adds the second line ("Evidence Intelligence") for places where
- * a four-letter name alone would not say what the product is — the rail, the
+ * a four-letter name alone would not say what the product is - the rail, the
  * login card. Omit it in dense contexts where the surrounding UI already
  * establishes that.
  */

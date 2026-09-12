@@ -63,7 +63,7 @@ export function EmptyState({
 }
 
 /**
- * Every error carries a trace id with a copy button — the first thing support
+ * Every error carries a trace id with a copy button - the first thing support
  * asks for.
  */
 export function ErrorState({

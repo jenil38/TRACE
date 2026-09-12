@@ -1,7 +1,7 @@
 """Answer generation, behind one interface.
 
 Default is `extractive`: an answer composed strictly from retrieved spans, with
-no LLM in the loop. That is a deliberate choice, not a placeholder — it makes
+no LLM in the loop. That is a deliberate choice, not a placeholder - it makes
 the product runnable with zero API keys, makes tests deterministic, and makes
 the grounding guarantee structural rather than promised. An LLM provider can be
 enabled with a key; it passes through the identical citation-binding filter, so

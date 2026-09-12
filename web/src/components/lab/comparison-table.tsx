@@ -11,14 +11,14 @@ import { formatMetric } from "@/components/lab/metric-tile";
  * Aligns two or more runs on the metrics they all measured.
  *
  * A metric missing from any run appears in the "not comparable" list rather
- * than in the table — comparing a measured 0.71 against an unmeasured blank
+ * than in the table - comparing a measured 0.71 against an unmeasured blank
  * would invent a regression.
  */
 export function ComparisonTable({ comparison }: { comparison: ExperimentComparisonDto }) {
   const { experiments, comparable, incomparable } = comparison;
 
-  // Where the runs disagree on a metric's own parameter — Recall@8 against
-  // Recall@3 — the shared row header is generalised to @K and the real
+  // Where the runs disagree on a metric's own parameter - Recall@8 against
+  // Recall@3 - the shared row header is generalised to @K and the real
   // parameter is printed under the column it belongs to, so a value is never
   // shown beneath a heading it was not measured at.
   const perRunLabels = React.useMemo(() => {

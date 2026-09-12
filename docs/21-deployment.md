@@ -1,10 +1,10 @@
-# 21 — Deployment
+# 21 - Deployment
 
 What it takes to run this outside a laptop, what changes from the demo stack, and
 what has and has not been executed.
 
 > **Verification status.** Everything in this document is written against the
-> real configuration surface of the application — the environment variables
+> real configuration surface of the application - the environment variables
 > exist, the startup guard is enforced, the migrations run. But **Docker is not
 > available in the environment this project was built in**, so the container
 > builds and the compose stack have not been executed here, and the GitHub
@@ -25,14 +25,14 @@ Four processes and two stateful dependencies.
 | **db** | PostgreSQL 16 with the `vector` extension | vertically; read replicas would need routing work that is not written |
 | **documents** | a filesystem path (`ECI_STORAGE_DIR`) | must be shared storage if api and worker are on different hosts |
 
-The worker is a separate process specifically so CPU-bound ingestion — PDF
-parsing, OCR, embedding — never competes with request handling for the GIL. Two
+The worker is a separate process specifically so CPU-bound ingestion - PDF
+parsing, OCR, embedding - never competes with request handling for the GIL. Two
 web processes and four workers is a reasonable starting shape; the queue is a
 table, so adding workers needs no coordination.
 
 **The one hard constraint:** `api` and `worker` must see the same document
 storage. In compose that is a shared volume. Anywhere else it is either a shared
-filesystem or, better, object storage — see §6.
+filesystem or, better, object storage - see §6.
 
 ---
 
@@ -75,7 +75,7 @@ behaviour. Do not work around it by setting the environment back to
 `development`.
 
 Rotating `ECI_JWT_SECRET` invalidates every issued token. That is a forced
-logout, not an outage — but schedule it.
+logout, not an outage - but schedule it.
 
 ### 3.2 Database
 
@@ -108,7 +108,7 @@ ECI_CORS_ORIGINS=["https://cases.example.com"]
 NEXT_PUBLIC_API_URL=https://api.example.com/api/v1
 ```
 
-`NEXT_PUBLIC_API_URL` is baked in at **build** time — it is a build arg in
+`NEXT_PUBLIC_API_URL` is baked in at **build** time - it is a build arg in
 `web/Dockerfile`, not a runtime variable. A web image built for one environment
 cannot be promoted to another; build per environment.
 
@@ -121,7 +121,7 @@ that looks like an API outage.
 Terminate TLS at the load balancer. The application already sends
 `Content-Security-Policy: default-src 'none'`, `X-Frame-Options: DENY`,
 `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`, on error
-responses as well as successful ones. Add HSTS at the edge — it is a transport
+responses as well as successful ones. Add HSTS at the edge - it is a transport
 concern and belongs with the TLS terminator.
 
 ### 3.5 Rate limiting
@@ -138,8 +138,8 @@ list and is not written.
 
 | Endpoint | Use |
 | --- | --- |
-| `GET /api/v1/health` | liveness — cheap, no database round trip |
-| `GET /api/v1/health/detail` | readiness and dashboards — checks the database, reports queue depth and the configured model stack |
+| `GET /api/v1/health` | liveness - cheap, no database round trip |
+| `GET /api/v1/health/detail` | readiness and dashboards - checks the database, reports queue depth and the configured model stack |
 
 The worker has no HTTP surface. Its liveness is inferred from the most recent job
 claim, shown on the observability page. There is no heartbeat table, and the UI
@@ -158,12 +158,12 @@ Everything is `ECI_`-prefixed. Defaults run offline with no API keys.
 | `ECI_JWT_SECRET` | dev default | always, in production |
 | `ECI_STORAGE_DIR` | `api/storage/documents` | when using shared or mounted storage |
 | `ECI_CORS_ORIGINS` | localhost variants | always, in production |
-| `ECI_EMBEDDING_PROVIDER` | `local` | switching to a hosted embedder — **requires a reindex and threshold recalibration** |
+| `ECI_EMBEDDING_PROVIDER` | `local` | switching to a hosted embedder - **requires a reindex and threshold recalibration** |
 | `ECI_GENERATOR_PROVIDER` | `extractive` | switching to a hosted generator |
 | `ECI_ANTHROPIC_API_KEY` / `ECI_OPENAI_API_KEY` | empty | with the matching provider |
-| `ECI_TAU_RETRIEVAL` | `0.25` | after changing the embedder — see below |
+| `ECI_TAU_RETRIEVAL` | `0.25` | after changing the embedder - see below |
 | `ECI_TAU_AUTO` / `ECI_TAU_REVIEW` | `0.92` / `0.70` | tuning auto-accept and escalation |
-| `ECI_CHUNK_STRATEGY` | `structure` | evaluating `fixed` — **requires a reindex** |
+| `ECI_CHUNK_STRATEGY` | `structure` | evaluating `fixed` - **requires a reindex** |
 | `ECI_OCR_ENGINE` | `auto` | pinning Tesseract or RapidOCR |
 | `ECI_RATE_LIMIT_ENABLED` | `true` | never, in production |
 | `ECI_WORKER_POLL_SECONDS` | `1.0` | trading queue latency against database load |
@@ -172,7 +172,7 @@ Everything is `ECI_`-prefixed. Defaults run offline with no API keys.
 
 `ECI_TAU_RETRIEVAL` is calibrated against the current embedder's score
 distribution. A different model produces a different distribution, so the same
-threshold means something different — usually "accept everything" or "accept
+threshold means something different - usually "accept everything" or "accept
 nothing". Switching embedders means:
 
 1. change the provider and dimension,
@@ -190,10 +190,10 @@ Stated rather than papered over.
 
 - **Documents are on a filesystem.** Fine for one host or a shared volume; wrong
   for a multi-AZ deployment. The storage layer is accessed through one module,
-  so an S3/Blob adapter is a contained change — it is not written.
+  so an S3/Blob adapter is a contained change - it is not written.
 - **No object-level encryption at rest** beyond what the volume or bucket
   provides. Per-tenant keys are on the future-work list.
-- **In-process rate limiting** — see §3.5.
+- **In-process rate limiting** - see §3.5.
 - **No read replicas or connection-pool routing.** Every query goes to the
   primary.
 - **No backup or restore procedure is committed.** Managed PostgreSQL snapshots
@@ -209,7 +209,7 @@ trustworthy, not more.
 ## 7 · Release checklist
 
 1. `alembic upgrade head` against the target database, as a release step.
-2. Confirm `ECI_ENVIRONMENT=production` and a real `ECI_JWT_SECRET` — the API
+2. Confirm `ECI_ENVIRONMENT=production` and a real `ECI_JWT_SECRET` - the API
    will refuse to start otherwise, which is the intended check.
 3. Build the web image with the correct `NEXT_PUBLIC_API_URL` for that
    environment.
@@ -218,5 +218,5 @@ trustworthy, not more.
    embedding model is what you expect.
 6. Open the observability page and confirm the dialect reads `postgresql` and
    the vector index reads `ivfflat`. If it says brute-force, the extension is
-   missing and search will be slow rather than broken — which is exactly the
+   missing and search will be slow rather than broken - which is exactly the
    failure that is easy to miss without the display.

@@ -8,7 +8,7 @@ import { BRAND } from "@/lib/brand";
  * Type system: one sans across display and UI, plus a technical mono.
  *
  * Display was a high-contrast Didone serif, chosen to read "legal". It did not
- * — a Didone is a *fashion* letterform, and at hero size it made the page look
+ * - a Didone is a *fashion* letterform, and at hero size it made the page look
  * like a magazine cover rather than an instrument. Premium-technical products
  * carry display weight with a tight, low-contrast grotesque instead, and the
  * hierarchy comes from size, tracking and colour rather than from a second
@@ -37,7 +37,7 @@ const display = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${BRAND.name} — ${BRAND.tagline}`,
+    default: `${BRAND.name} - ${BRAND.tagline}`,
     template: `%s · ${BRAND.name}`,
   },
   description: `${BRAND.promise} ${BRAND.summary}`,

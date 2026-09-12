@@ -214,7 +214,7 @@ function RiskDecomposition({
 
       {score !== null && (
         <p className="mt-2.5 text-2xs leading-relaxed text-ink-tertiary">
-          Composite {score} — dominated by{" "}
+          Composite {score} - dominated by{" "}
           <span className="text-ink-secondary">{dominant.label.toLowerCase()}</span> (
           {dominant.contribution.toFixed(1)} of {total.toFixed(1)}).
         </p>
@@ -254,7 +254,7 @@ function ReviewStatus({ reasons }: { reasons: EscalationReason[] }) {
         ))}
       </ul>
       <p className="mt-2 text-2xs leading-relaxed text-ink-tertiary">
-        The queue shows the reviewer exactly why this case escalated — never a
+        The queue shows the reviewer exactly why this case escalated - never a
         bare flag.
       </p>
     </section>

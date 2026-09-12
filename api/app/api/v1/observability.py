@@ -43,8 +43,8 @@ def audit_trail(
 ):
     """One immutable trail across the case ledger and the security log.
 
-    The two tables stay separate at rest — different readers, volumes and
-    retention — but compliance asks a single question ("who did what to this
+    The two tables stay separate at rest - different readers, volumes and
+    retention - but compliance asks a single question ("who did what to this
     case"), so they are merged here, tagged by origin, and sorted on one axis.
     """
     entries: list[dict] = []

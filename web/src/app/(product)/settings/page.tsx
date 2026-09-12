@@ -71,7 +71,7 @@ export default function SettingsPage() {
             <p className="mt-2 text-2xs leading-relaxed text-ink-tertiary">
               The token carries a flattened permission list so the UI can gate
               affordances without an extra round trip. It is a UX optimisation
-              only — the server re-checks every permission on every request.
+              only - the server re-checks every permission on every request.
             </p>
           </div>
         </Panel>

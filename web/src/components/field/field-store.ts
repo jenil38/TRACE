@@ -6,7 +6,7 @@ import * as React from "react";
  * The Evidence Intelligence Field's state channel.
  *
  * The field is an ambient layer, not a view of the data. It must never read the
- * application's models directly — if it did, every schema change would drag the
+ * application's models directly - if it did, every schema change would drag the
  * renderer with it, and the field would break in ways that look like graphics
  * bugs. Instead the app *announces* what just happened through this store, and
  * the field decides what that looks like.
@@ -31,18 +31,18 @@ export type FieldEvent =
   | { kind: "settled" };
 
 export interface FieldState {
-  /** 0..1 — overall energy. Drives drift speed and particle brightness. */
+  /** 0..1 - overall energy. Drives drift speed and particle brightness. */
   energy: number;
-  /** 0..1 — how visible relationship filaments are. */
+  /** 0..1 - how visible relationship filaments are. */
   coherence: number;
   /** Set briefly when a retrieval runs; the renderer consumes and clears it. */
   pulse: { origin: [number, number]; at: number } | null;
   /** Set briefly on a contradiction. */
   conflict: { severity: number; at: number } | null;
-  /** Dim the whole field — used by focus mode so the work reads louder. */
+  /** Dim the whole field - used by focus mode so the work reads louder. */
   dimmed: boolean;
   /** How many data-bearing 3D scenes are currently mounted. While this is
-   *  above zero the field releases its WebGL context — see `acquireScene`. */
+   *  above zero the field releases its WebGL context - see `acquireScene`. */
   scenes: number;
 }
 
@@ -115,7 +115,7 @@ export const field = {
    * Claim the GPU for a data scene.
    *
    * Browsers cap simultaneous WebGL contexts and evict the oldest when the cap
-   * is hit — which surfaces as a scene going silently blank, not as an error.
+   * is hit - which surfaces as a scene going silently blank, not as an error.
    * The constellation was losing its context to the full-bleed field for
    * exactly this reason.
    *

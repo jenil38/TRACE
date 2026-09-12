@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
 /**
- * OBSIDIAN design system — Tailwind is the *application* layer for tokens.
+ * OBSIDIAN design system - Tailwind is the *application* layer for tokens.
  * Colour truth lives in CSS custom properties (see globals.css) as HSL channel
  * triplets, so every utility can compose with alpha: bg-surface-2/60.
  */

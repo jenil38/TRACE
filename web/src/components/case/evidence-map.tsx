@@ -24,7 +24,7 @@ const KINDS = [
 
 /**
  * Positions come from a seeded layout over the *server's* node list. The seed is
- * the case id, so the same case always lays out identically — non-determinism
+ * the case id, so the same case always lays out identically - non-determinism
  * would destroy the spatial memory an analyst builds between sessions.
  */
 function layout(caseId: string, nodes: { id: string; kind: string }[]): CaseGraph["nodes"] {

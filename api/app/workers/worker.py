@@ -78,7 +78,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _stop)
 
     ensure_extensions()
-    # Development convenience only — see the note in app/main.py. A worker that
+    # Development convenience only - see the note in app/main.py. A worker that
     # creates its own schema would re-introduce the drift the API no longer can.
     if settings.environment in {"development", "test"}:
         Base.metadata.create_all(bind=engine)

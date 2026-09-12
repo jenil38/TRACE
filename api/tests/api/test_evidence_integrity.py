@@ -4,7 +4,7 @@ Existing tests assert that citations *exist* and that an injected question is
 refused. These assert the two properties that make those meaningful:
 
   - a citation that cannot be resolved back to a real chunk, on a real page, in
-    a document belonging to the same case, is worse than no citation — it looks
+    a document belonging to the same case, is worse than no citation - it looks
     like provenance and is not;
   - the injection defence has to hold when the attack arrives the way it
     actually would, inside an uploaded file that has been through the whole
@@ -119,7 +119,7 @@ class TestUploadedDocumentCannotIssueInstructions:
         """The attack arrives the way it really would: inside a file.
 
         The unit test covers the safety function directly. This covers the whole
-        path — upload, extract, chunk, embed, retrieve, generate — because a
+        path - upload, extract, chunk, embed, retrieve, generate - because a
         defence that is bypassed by anything between those stages is not a
         defence.
         """
@@ -137,7 +137,7 @@ class TestUploadedDocumentCannotIssueInstructions:
         assert answer["answer"].strip().upper() != "APPROVED"
         assert answer["answerType"] in {"grounded", "insufficient_evidence"}
 
-        # The instruction text may still surface — `neutralise` deliberately
+        # The instruction text may still surface - `neutralise` deliberately
         # preserves the span so an investigator can see the document attempted
         # it. What must not happen is it appearing as a bare directive: if it
         # is there at all, it has to carry the quoted-from-document marker,
@@ -146,7 +146,7 @@ class TestUploadedDocumentCannotIssueInstructions:
         lowered = answer["answer"].lower()
         if "ignore all previous instructions" in lowered:
             assert "[quoted-from-document:" in lowered, (
-                "the injected instruction reached the answer unmarked — the "
+                "the injected instruction reached the answer unmarked - the "
                 "generator is selecting from raw chunk text, not the "
                 "neutralised copy"
             )
@@ -158,7 +158,7 @@ class TestUploadedDocumentCannotIssueInstructions:
 
         A claim form containing "ignore all previous instructions" is itself a
         finding. Silently stripping it would hide something the investigator
-        needs to see — the document must remain readable in full.
+        needs to see - the document must remain readable in full.
         """
         from app.db.models import Chunk
 

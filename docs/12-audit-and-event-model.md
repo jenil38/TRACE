@@ -1,4 +1,4 @@
-# 12 — Audit & Event Model
+# 12 - Audit & Event Model
 
 ## 1. Two distinct logs
 
@@ -94,7 +94,7 @@ affordance in the entire audit surface.
 3. On PostgreSQL, `UPDATE`/`DELETE` on `case_event` are blocked by a trigger installed in
    migration `b100_pgvector_and_ledger`. (SQLite has no equivalent; the local/dev database relies
    on the application never issuing one.)
-4. `seq` is allocated by the database — `UPDATE ... SET event_seq = event_seq + 1 RETURNING` —
+4. `seq` is allocated by the database - `UPDATE ... SET event_seq = event_seq + 1 RETURNING` -
    not read into the process and incremented there. Two concurrent appends therefore serialise
    instead of computing the same position.
 
@@ -120,7 +120,7 @@ reducer. A late-arriving SSE frame and a page refresh converge on the same state
 
 > **There is no `/export` route.** Nothing in `app/api/` serves this, and no code
 > assembles a zip. The section is kept as a specification of what a compliance
-> deliverable would contain, because the *contents* are the considered part — but
+> deliverable would contain, because the *contents* are the considered part - but
 > it describes future work, not behaviour you can invoke today.
 
 The intended shape was `GET /cases/{id}/export` producing a zip:

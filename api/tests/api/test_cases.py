@@ -10,7 +10,7 @@ class TestCaseCrud:
         response = client.post(
             "/api/v1/cases",
             headers=analyst_headers,
-            json={"title": "Escape of water — Bellhaven", "caseType": "PROPERTY_CLAIM",
+            json={"title": "Escape of water - Bellhaven", "caseType": "PROPERTY_CLAIM",
                   "claimValue": 61200, "priority": "HIGH", "tags": ["property"]},
         )
         assert response.status_code == 201
@@ -165,7 +165,7 @@ class TestCasePermissions:
         ).status_code == 404
 
     def test_analyst_cannot_mutate_another_analysts_case(self, client, analyst_headers, case, admin):
-        # Colleagues are provisioned by an admin now — public registration
+        # Colleagues are provisioned by an admin now - public registration
         # cannot join an existing organisation.
         other = _provision(
             client, admin, "second@test.example", "S Econd", "ANALYST"
@@ -220,7 +220,7 @@ class TestStateMachine:
         assert "citation" in response.json()["detail"].lower()
 
     def test_authority_limit_blocks_decision(self, client, admin, analyst, case):
-        """Analyst limit is 25,000; the fixture case is worth 18,400 — raise it."""
+        """Analyst limit is 25,000; the fixture case is worth 18,400 - raise it."""
         client.patch(
             f"/api/v1/cases/{case['id']}", headers=auth(analyst), json={"claimValue": 500000}
         )

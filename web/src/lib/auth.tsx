@@ -28,7 +28,7 @@ export function useAuth() {
   return ctx;
 }
 
-/** Capability gate. Client-side only — the server re-checks every request. */
+/** Capability gate. Client-side only - the server re-checks every request. */
 export function useCan() {
   const { can } = useAuth();
   return can;
@@ -124,7 +124,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Disabled actions must explain themselves — a greyed button with no reason is
+ * Disabled actions must explain themselves - a greyed button with no reason is
  * a support ticket waiting to happen (docs/11 §5).
  */
 export function Can({

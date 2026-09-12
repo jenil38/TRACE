@@ -22,7 +22,7 @@ const MODES = ["hybrid", "semantic", "lexical"] as const;
 
 /**
  * Runs one configuration of the retrieval + answer stack against a labelled
- * evaluation set. The set is fixed and the config varies — the opposite would
+ * evaluation set. The set is fixed and the config varies - the opposite would
  * measure nothing.
  */
 export function ExperimentRunner({
@@ -105,7 +105,7 @@ export function ExperimentRunner({
               label="Run name"
               htmlFor="exp-name"
               required
-              hint="Name the variable you changed, not the date — the timestamp is stored anyway."
+              hint="Name the variable you changed, not the date - the timestamp is stored anyway."
               error={name.length > 0 && nameInvalid ? "At least two characters." : undefined}
             >
               <Input

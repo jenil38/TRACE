@@ -40,8 +40,8 @@ PATTERNS: dict[str, re.Pattern] = {
     ),
     "INVOICE_NUMBER": re.compile(
         # Two guards, each fixing a real false positive seen in the seed corpus:
-        #   closing \b on the keyword — "involved" was matching as inv + "olved"
-        #   lookahead for a digit    — "Invoice date" was capturing "date"
+        #   closing \b on the keyword - "involved" was matching as inv + "olved"
+        #   lookahead for a digit    - "Invoice date" was capturing "date"
         r"\b(?:invoice|inv|bill)\b(?:\s+(?:no|number|ref))?\.?\s*[:#]?\s*"
         r"((?=[A-Za-z0-9\-/]*\d)[A-Z0-9][A-Z0-9\-/]{3,20})\b",
         re.IGNORECASE,

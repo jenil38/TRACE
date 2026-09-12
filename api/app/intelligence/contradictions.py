@@ -1,9 +1,9 @@
 """Contradiction detection.
 
 Three complementary detectors, because they catch different failures:
-  structured  — the same extracted field disagrees across documents
-  temporal    — the ordering of dated events is impossible
-  semantic    — two assertions about the same attribute conflict lexically
+  structured  - the same extracted field disagrees across documents
+  temporal    - the ordering of dated events is impossible
+  semantic    - two assertions about the same attribute conflict lexically
 
 Each contradiction stores both sides with their own citation. The product never
 decides which side is right; it makes the disagreement legible so a human can.
@@ -119,7 +119,7 @@ def _signature(category: str, values: list[str]) -> str:
 
     Keyed on the *field*, not on the set of conflicting values. Detection re-runs
     after every document, so a value-based key would mint a brand-new
-    contradiction the moment a third document added a third location — leaving
+    contradiction the moment a third document added a third location - leaving
     the reviewer with two rows describing one disagreement. One field in
     conflict is one issue; the sides are updated in place as evidence arrives.
     """
@@ -136,7 +136,7 @@ def _pair_signature(category: str, values: list[str]) -> str:
 #: A contradiction asserts two extractions genuinely disagree. Below this, the
 #: honest reading is "the extractor is unsure", not "the documents conflict".
 #: Set at the review threshold rather than higher: the incident-location
-#: extraction is a heuristic that scores ~0.58, and it is a *real* conflict —
+#: extraction is a heuristic that scores ~0.58, and it is a *real* conflict -
 #: a stricter gate suppressed exactly the finding the feature exists to catch.
 MIN_SIDE_CONFIDENCE = 0.55
 
@@ -307,7 +307,7 @@ def _temporal(findings: list[Finding], doc_names: dict[str, str]) -> list[Detect
                 description=(
                     f"{MATERIAL_FIELDS[category][1]} is recorded as "
                     f"{earliest[0].isoformat()} in one document and "
-                    f"{latest[0].isoformat()} in another — a {gap}-day discrepancy."
+                    f"{latest[0].isoformat()} in another - a {gap}-day discrepancy."
                 ),
                 category=category,
                 signature=_signature(category, [earliest[0].isoformat(), latest[0].isoformat()]),

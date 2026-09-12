@@ -1,4 +1,4 @@
-# 14 — Motion System
+# 14 - Motion System
 
 ## 1. Principle
 
@@ -29,7 +29,7 @@ If an animation answers none of these, it is deleted. This is enforced at review
 
 | Easing | Curve | Use |
 | --- | --- | --- |
-| `--ease-out` | `cubic-bezier(.22,1,.36,1)` | **default** — things entering or settling |
+| `--ease-out` | `cubic-bezier(.22,1,.36,1)` | **default** - things entering or settling |
 | `--ease-in-out` | `cubic-bezier(.65,0,.35,1)` | things moving between two known positions |
 | `--ease-in` | `cubic-bezier(.55,0,1,.45)` | things leaving |
 | `--ease-spring` | spring `{ stiffness: 320, damping: 34, mass: 0.9 }` | layout, drag release, card lift |
@@ -42,7 +42,7 @@ sluggish.
 
 ### Page transitions
 Route change: outgoing `opacity 1→0, y 0→-6px, 130 ms ease-in`; incoming
-`opacity 0→1, y 8px→0, 260 ms ease-out`, 40 ms overlap. Never a slide across the whole viewport —
+`opacity 0→1, y 8px→0, 260 ms ease-out`, 40 ms overlap. Never a slide across the whole viewport -
 in a dense tool that reads as disorientation.
 
 ### Layered panel transitions
@@ -55,13 +55,13 @@ When a dialog or command palette opens, the layer beneath receives `scale(0.994)
 than *on top of*.
 
 ### Card lift
-`hover: y -2px, surface +1 step, shadow E1→E2, 140 ms ease-out`. Selected cards do **not** lift —
+`hover: y -2px, surface +1 step, shadow E1→E2, 140 ms ease-out`. Selected cards do **not** lift -
 they gain an accent bar. Lift means "you could act on this"; the accent bar means "this is active".
 
 ### Number interpolation
 `AnimatedNumber` interpolates on value change with `--ease-precise`, duration scaled by magnitude
-of change (140–520 ms), tabular figures so width never jitters. Only for values that *changed
-while visible* — mount-time count-ups are theatre and are disabled by default.
+of change (140-520 ms), tabular figures so width never jitters. Only for values that *changed
+while visible* - mount-time count-ups are theatre and are disabled by default.
 
 ### Tab indicator
 Framer `layoutId="tab-indicator"` on a 2 px accent underline; spring easing. The label colour
@@ -69,18 +69,18 @@ crossfades over 140 ms.
 
 ### Command palette
 Scrim 0 → 0.55 over 180 ms; panel `y 12px→0, scale .98→1, opacity 0→1` over 220 ms ease-out;
-result rows stagger 14 ms each, capped at 8 rows animated (beyond that they appear instantly —
+result rows stagger 14 ms each, capped at 8 rows animated (beyond that they appear instantly -
 staggering 40 rows is slower than useful).
 
 ### Drag & drop (evidence upload)
 Dropzone activates on `dragenter` with an accent hairline + `--accent-muted` tint at 8% and a
 1.5 px inset dashed ring; the rail's list items push apart by 6 px with spring easing to show the
 insertion point. On drop, the new item enters at `scale .96 → 1` with the pipeline visual already
-at stage 1 — the optimistic animation begins before the network call resolves.
+at stage 1 - the optimistic animation begins before the network call resolves.
 
 ### Processing / pipeline
 Stage chips fill left-to-right with `--ease-precise`; the active stage carries a 2.4 s ambient
-shimmer at 6% opacity. Completed stages snap (no easing) to a filled state — completion should feel
+shimmer at 6% opacity. Completed stages snap (no easing) to a filled state - completion should feel
 discrete, progress should feel continuous.
 
 ### Streaming AI output
@@ -94,7 +94,7 @@ value + provenance, so they earn their existence.
 
 ### Skeletons
 Never a pulsing block grid. Skeletons mirror the **real layout** (correct row heights, correct
-column widths) with a 1.6 s linear shimmer at 4% opacity travelling −20% → 120%. Skeleton → content
+column widths) with a 1.6 s linear shimmer at 4% opacity travelling -20% → 120%. Skeleton → content
 crossfades over 180 ms with no layout shift, because the skeleton had the true dimensions.
 
 ### Micro-interactions (the complete permitted list)
@@ -110,7 +110,7 @@ Anything not on this list requires justification against §1.
 - **Stagger** 24 ms between siblings, cap 10 items, cap total 320 ms.
 - **Never animate more than two properties** on a single element simultaneously (transform +
   opacity is the norm; colour counts as one).
-- **Layout animation is opt-in**, never global — `layout` on a list of 200 rows is a frame-rate fire.
+- **Layout animation is opt-in**, never global - `layout` on a list of 200 rows is a frame-rate fire.
 - **`will-change`** is applied only during an interaction, removed on completion.
 - All transform/opacity, no animated `width`/`height`/`top`/`left` except the two rail collapses,
   which are width-animated deliberately and are the only reflowing animations in the product.
@@ -130,7 +130,7 @@ A `MotionConfigProvider` wraps the app with Framer's `MotionConfig reducedMotion
 | Skeleton shimmer | static block |
 | Toasts | fade only |
 
-Reduced motion never removes *information* — a state change still tints, a stage still fills,
+Reduced motion never removes *information* - a state change still tints, a stage still fills,
 it simply does so without travel.
 
 ## 6. Performance rules

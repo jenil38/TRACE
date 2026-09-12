@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  * The trace: a sequence of recorded facts on a single spine.
  *
  * This is the shape the product is named after. An audit list answers "what
- * happened"; a spine answers "in what order, and how far apart" — which is the
+ * happened"; a spine answers "in what order, and how far apart" - which is the
  * question a reviewer actually asks when reconstructing a case. Time sits in
  * its own column so the eye can scan intervals without reading any prose, and
  * the spine is continuous so a gap in activity is visible as a gap.
@@ -24,17 +24,17 @@ export interface TraceEntry {
   id: string;
   /** ISO timestamp. */
   at: string;
-  /** Short, scannable — the action. */
+  /** Short, scannable - the action. */
   title: React.ReactNode;
   /** Who or what caused it. */
   actor?: React.ReactNode;
   /** One line of detail. */
   detail?: React.ReactNode;
-  /** Anything the row wants to append — badges, disclosure, links. */
+  /** Anything the row wants to append - badges, disclosure, links. */
   children?: React.ReactNode;
   /** Drives the node's colour. Semantic, not decorative. */
   tone?: "neutral" | "accent" | "warm" | "critical" | "stable";
-  /** Renders the node hollow — used for a pending or expected-but-absent step. */
+  /** Renders the node hollow - used for a pending or expected-but-absent step. */
   pending?: boolean;
 }
 

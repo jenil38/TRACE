@@ -8,7 +8,7 @@ import { useIsDesktop, usePrefersReducedMotion } from "@/hooks";
 /**
  * Spatial depth primitive.
  *
- * Wraps content — usually a `Panel` — in a plane of the depth field. It does
+ * Wraps content - usually a `Panel` - in a plane of the depth field. It does
  * *not* replace `Panel`: composition rather than a parallel container, so every
  * existing surface keeps one definition of header rhythm and padding.
  *
@@ -46,7 +46,7 @@ export interface SpatialPanelProps {
   /** Which depth plane this surface occupies. Default: foreground. */
   plane?: DepthPlane;
   /** Pointer parallax. Ignored on touch, under reduced-motion, and whenever
-   *  `interactive` content is present — see `containsInput`. */
+   *  `interactive` content is present - see `containsInput`. */
   tilt?: boolean;
   /** Translucent material with a lit top edge. Turn off for surfaces that sit
    *  flush against another (a rail against the viewport edge). */
@@ -55,7 +55,7 @@ export interface SpatialPanelProps {
   focused?: boolean;
   /** Draws the warm rim. Reserved for contradictions. */
   conflict?: boolean;
-  /** Set when the panel holds inputs — suppresses tilt so a cursor never
+  /** Set when the panel holds inputs - suppresses tilt so a cursor never
    *  chases a moving text field. */
   containsInput?: boolean;
   className?: string;

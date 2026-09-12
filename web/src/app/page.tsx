@@ -83,7 +83,7 @@ export default function LandingPage() {
             <p className="max-w-2xl text-2xs leading-relaxed text-ink-tertiary">
               Portfolio project. All case data, names, policies, registrations
               and amounts are fictional. Figures shown are values the real
-              pipeline produced on the seeded demo case — no performance claim
+              pipeline produced on the seeded demo case - no performance claim
               is made, because none has been measured at a scale that would
               support one.
             </p>

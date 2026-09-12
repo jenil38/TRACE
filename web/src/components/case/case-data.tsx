@@ -96,7 +96,7 @@ export function CaseDataProvider({
         if (!cancelled) setStreamUrl(api.streamUrl(caseId, ticket));
       })
       .catch(() => {
-        // Live updates are an enhancement — the polling fallback below keeps
+        // Live updates are an enhancement - the polling fallback below keeps
         // the pipeline visual moving, so a failed ticket is not an error state.
         if (!cancelled) setStreamUrl(null);
       });

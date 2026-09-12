@@ -304,7 +304,7 @@ function AnswerBlock({ answer, caseId }: { answer: AskResponseDto; caseId: strin
       ) : (
         <ProgressiveReveal stages={3} className="space-y-2">
           {/* Evidence first, then the claim that rests on it. The order the
-              reader meets them in is the order they were derived in — showing
+              reader meets them in is the order they were derived in - showing
               the answer first invites trusting it and checking afterwards,
               which is the habit this product exists to break. */}
           <Stage step={0} className="flex flex-wrap gap-1">

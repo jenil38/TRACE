@@ -37,7 +37,7 @@ import { useResource } from "@/hooks/use-resource";
  * Save a stored original.
  *
  * Fetches with credentials, then hands the browser a short-lived object URL to
- * download. The URL is revoked immediately afterwards — the click has already
+ * download. The URL is revoked immediately afterwards - the click has already
  * been dispatched by then, so the download is unaffected and the blob is not
  * pinned in memory for the lifetime of the tab.
  */
@@ -501,12 +501,12 @@ function ExtractedPanel({
         <h3 className="label-micro mb-2">Extraction quality</h3>
         <dl className="space-y-1">
           {[
-            ["Method", doc.extractionMethod ?? "—"],
+            ["Method", doc.extractionMethod ?? "-"],
             ["Text-layer coverage", formatPercent(doc.textLayerCoverage ?? 0, 0)],
             ["OCR", doc.ocrUsed ? `yes · ${doc.ocrConfidence?.toFixed(2)}` : "not required"],
             ["Characters", String(doc.charCount)],
             ["Entities in document", String(entityCount)],
-            ["Chunk strategy", doc.chunkStrategy ?? "—"],
+            ["Chunk strategy", doc.chunkStrategy ?? "-"],
           ].map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-2">
               <dt className="text-2xs text-ink-tertiary">{k}</dt>

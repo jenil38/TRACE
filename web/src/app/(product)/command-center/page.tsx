@@ -102,7 +102,7 @@ export default function CommandCenterPage() {
                 value={metrics.pendingReview}
                 tone="elevated"
                 href="/review"
-                hint="Escalated by rules R1–R7"
+                hint="Escalated by rules R1-R7"
               />
               <StatTile
                 label="Processing"

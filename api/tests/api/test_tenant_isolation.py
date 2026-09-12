@@ -2,8 +2,8 @@
 
 These are regression tests for a real cross-organisation data leak, not
 defensive boilerplate. `_candidate_query` filtered by `case_id` and nothing
-else, so any retrieval that omitted a case — global search, policy search, an
-evaluation run — built its candidate pool from **every** organisation's chunks
+else, so any retrieval that omitted a case - global search, policy search, an
+evaluation run - built its candidate pool from **every** organisation's chunks
 and returned their document text. `org_id` was accepted by `search()` but only
 written to the retrieval trace record, which made the leak look scoped in logs
 while it was wide open in results.
@@ -38,7 +38,7 @@ def org_b(client, db, policy_pdf_bytes):
     """A second, entirely separate organisation with its own indexed document.
 
     Created through public registration, which is the only way to open a new
-    tenant — and, since the registration fix, cannot be used to join an
+    tenant - and, since the registration fix, cannot be used to join an
     existing one.
     """
     founder = client.post(
@@ -80,7 +80,7 @@ class TestRetrievalIsolation:
         assert all(not n.startswith("org-b") for n in names), names
 
     def test_org_b_cannot_see_org_a(self, client, org_a, org_b):
-        """Isolation is symmetric — the fix is not a one-way filter."""
+        """Isolation is symmetric - the fix is not a one-way filter."""
         response = client.post(
             "/api/v1/search",
             headers=auth(org_b["token"]),
@@ -123,7 +123,7 @@ class TestRetrievalIsolation:
         assert response.json()["results"] == []
 
     def test_copilot_answers_only_from_the_callers_org(self, client, org_a, org_b):
-        """The copilot retrieves through the same path, so it inherits the fix —
+        """The copilot retrieves through the same path, so it inherits the fix -
         and must, since it quotes the text it retrieves back to the user."""
         response = client.post(
             f"/api/v1/cases/{org_a['case']['id']}/ask",
@@ -207,7 +207,7 @@ class TestRegistrationBoundary:
 class TestStreamCredentials:
     """SSE authorisation.
 
-    The access token used to be passed as `?token=` — a fully-privileged,
+    The access token used to be passed as `?token=` - a fully-privileged,
     minutes-long API credential written into browser history, `Referer` headers
     and every proxy log between the browser and the server.
     """
@@ -309,7 +309,7 @@ class TestOperationalDataIsolation:
     """Operational surfaces must not report another tenant's volumes.
 
     A queue depth or document count that silently aggregates every tenant is a
-    business-information leak even though it exposes no document text — it
+    business-information leak even though it exposes no document text - it
     reveals how much work a competitor is doing.
     """
 
@@ -352,7 +352,7 @@ class TestOperationalDataIsolation:
 
         total = body.json()["documents"]["total"]
         assert total == 1, (
-            f"document total is {total}; expected 1 for this tenant alone — "
+            f"document total is {total}; expected 1 for this tenant alone - "
             "the metric is counting every organisation"
         )
 

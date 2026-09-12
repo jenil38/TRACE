@@ -26,7 +26,7 @@ import { useAction } from "@/hooks/use-resource";
 
 /**
  * Conflict inspector. Both sides carry equal visual weight and their own
- * citation — the product never decides which side is right, it makes the
+ * citation - the product never decides which side is right, it makes the
  * disagreement legible so a human can.
  */
 export function ContradictionsView() {
@@ -51,7 +51,7 @@ export function ContradictionsView() {
   // Opening this view announces the worst unresolved conflict to the field,
   // which links two nodes with a warm filament for a couple of seconds. The
   // severity carries through, so a HIGH conflict is visibly warmer than a LOW
-  // one — the environment reflects the case rather than decorating it.
+  // one - the environment reflects the case rather than decorating it.
   const worst = open.some((c) => c.severity === "HIGH")
     ? "HIGH"
     : open.some((c) => c.severity === "MEDIUM")
@@ -215,7 +215,7 @@ function ContradictionCard({
       </p>
 
       {/* Both sides, equal weight, with the conflict drawn between them. The
-          hairlines only render at lg — below that the sides stack and a
+          hairlines only render at lg - below that the sides stack and a
           horizontal connector would point at nothing. */}
       <div className="relative mt-3 grid gap-2 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <span

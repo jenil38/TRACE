@@ -65,7 +65,7 @@ export default function PoliciesPage() {
           level={1}
           eyebrow="Knowledge base"
           title="Policy library"
-          description="Policy documents run through the same ingestion pipeline as case evidence — extraction, OCR, chunking, embedding — so a clause is retrievable in exactly the same way a claim form is."
+          description="Policy documents run through the same ingestion pipeline as case evidence - extraction, OCR, chunking, embedding - so a clause is retrievable in exactly the same way a claim form is."
           actions={
             can("org:manage_settings") ? (
               <UploadPolicyDialog onUploaded={policies.reload} />
@@ -125,7 +125,7 @@ export default function PoliciesPage() {
               {results.results.length === 0 ? (
                 <p className="rounded-sm border border-dashed border-line px-3 py-3 text-xs text-ink-tertiary">
                   Nothing in the library scored above the retrieval threshold. That is
-                  a refusal to guess, not an empty library — {rows.length} policy
+                  a refusal to guess, not an empty library - {rows.length} policy
                   document{rows.length === 1 ? " is" : "s are"} indexed.
                 </p>
               ) : (
@@ -161,7 +161,7 @@ export default function PoliciesPage() {
               <option value="">Select a case…</option>
               {(cases.data ?? []).map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.caseNumber} — {c.title}
+                  {c.caseNumber} - {c.title}
                 </option>
               ))}
             </select>
@@ -337,7 +337,7 @@ function ClauseCard({ clause }: { clause: PolicyClauseDto }) {
           {clause.sectionPath && ` · ${clause.sectionPath}`}
         </span>
         {/* Which edition a clause came from is the whole reason the library is
-            versioned — a match in a superseded wording is not the current rule. */}
+            versioned - a match in a superseded wording is not the current rule. */}
         {clause.version && (
           <Badge tone={clause.isActive === false ? "elevated" : "outline"}>
             v{clause.version}

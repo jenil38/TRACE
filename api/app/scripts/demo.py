@@ -1,7 +1,7 @@
 """The scripted demonstration.
 
-Runs the investigation end to end against the real system — real
-extraction, real OCR, real embeddings, real retrieval, real review — and prints
+Runs the investigation end to end against the real system - real
+extraction, real OCR, real embeddings, real retrieval, real review - and prints
 what actually happened at each step. Nothing is simulated: if a step reports a
 result, that result came back from the same code paths the UI calls.
 
@@ -74,13 +74,13 @@ def run(reset: bool = False) -> int:
         org_id = case.org_id
 
         print("\n" + "=" * 74)
-        print("  ENTERPRISE CASE INTELLIGENCE — SCRIPTED DEMONSTRATION")
+        print("  ENTERPRISE CASE INTELLIGENCE - SCRIPTED DEMONSTRATION")
         print("  Every figure below is read back from the database after a real run.")
         print("=" * 74)
 
         # 1 ------------------------------------------------------------------
         step("Analyst opens the claim")
-        line("case", f"{case.case_number} — {case.title}")
+        line("case", f"{case.case_number} - {case.title}")
         line("analyst", analyst.display_name if analyst else "unassigned")
         line("state", case.state)
         line("claim value", f"{float(case.claim_value):,.2f} {case.currency}")
@@ -107,7 +107,7 @@ def run(reset: bool = False) -> int:
         else:
             line("ocr", "no document required OCR")
         for d in failed:
-            line(f"failed: {d.filename[:26]}", f"{d.failure_code} — {d.failure_message[:60]}")
+            line(f"failed: {d.filename[:26]}", f"{d.failure_code} - {d.failure_message[:60]}")
 
         # 4 ------------------------------------------------------------------
         step("Entities are extracted")
@@ -216,7 +216,7 @@ def run(reset: bool = False) -> int:
         # 12 -----------------------------------------------------------------
         step("The reviewer inspects the supporting citations")
         for e in (rec.evidence or [])[:3]:
-            line("  evidence", f"{e['documentName'][:30]} p.{e['page']} — {e['quote'][:36]}")
+            line("  evidence", f"{e['documentName'][:30]} p.{e['page']} - {e['quote'][:36]}")
         inspected = [e["citationId"] for e in (rec.evidence or [])[:3]]
         line("citations opened", len(inspected))
 
@@ -296,7 +296,7 @@ def run(reset: bool = False) -> int:
         step("The retrieval configuration is graded against a labelled set")
         eval_set = db.scalar(select(EvalSet).where(EvalSet.org_id == org_id))
         if eval_set is None:
-            line("evaluation set", "none — run the seed script to create one")
+            line("evaluation set", "none - run the seed script to create one")
         else:
             from app.intelligence.evaluation import run_experiment
 
@@ -337,7 +337,7 @@ def run(reset: bool = False) -> int:
                     )
                     line(f"  {name}", f"{m.label}: {shown} (n={m.sample_size})")
                 else:
-                    line(f"  {name}", f"{m.label}: UNAVAILABLE — {m.reason[:52]}")
+                    line(f"  {name}", f"{m.label}: UNAVAILABLE - {m.reason[:52]}")
 
         print("\n" + "-" * 74)
         print("  Demonstration complete. Everything above was measured, not staged.")

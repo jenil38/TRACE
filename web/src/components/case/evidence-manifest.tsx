@@ -10,7 +10,7 @@ import { Tooltip } from "@/components/primitives/tooltip";
 import { usePrefersReducedMotion } from "@/hooks";
 
 /**
- * The evidence manifest — what this case type requires, and what has arrived.
+ * The evidence manifest - what this case type requires, and what has arrived.
  *
  * Showing only the *missing* items, as a warning box, was the wrong shape. A
  * gap is only legible as a gap next to the things that are present: three ticks
@@ -19,7 +19,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  *
  * The hollow node is the whole idea. A satisfied requirement is a solid node in
  * the evidence network; a missing one is drawn as the outline of a node that
- * should exist — the same object, unfilled.
+ * should exist - the same object, unfilled.
  */
 export function EvidenceManifest({
   gaps,
@@ -115,7 +115,7 @@ export function EvidenceManifest({
                   satisfied
                     ? "A document of this type has been indexed for the case."
                     : waived
-                      ? "Waived by a reviewer — recorded in the ledger."
+                      ? "Waived by a reviewer - recorded in the ledger."
                       : "Required by this case type's evidence manifest; nothing matching has been indexed."
                 }
               >

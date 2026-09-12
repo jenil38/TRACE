@@ -131,7 +131,7 @@ def ask(db: Session, request: CopilotRequest, *, user_id: str | None, org_id: st
     # Attach the neutralised copy to each snippet. Generators must select from
     # this; `text` remains the true chunk content so a citation quote still
     # shows the reviewer what the document really says. Without it the
-    # extractive generator — the default — read raw text and would quote an
+    # extractive generator - the default - read raw text and would quote an
     # embedded "ignore all previous instructions" straight back as an answer.
     for snippet in snippets:
         neutralised, _flags = safety.neutralise(snippet["text"])
@@ -302,7 +302,7 @@ def _bind_citations(
 ) -> tuple[list[dict], set[int]]:
     """Drop any sentence that cannot be traced to a retrieved chunk.
 
-    This is a post-generation filter, not a prompt instruction — a prompt is a
+    This is a post-generation filter, not a prompt instruction - a prompt is a
     request, this is a control (docs/10 §3).
     """
     by_label = {s["label"]: (i, s) for i, s in enumerate(snippets)}

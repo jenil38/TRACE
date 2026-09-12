@@ -11,7 +11,7 @@ import { Tooltip } from "@/components/primitives/tooltip";
  * Renders one measurement.
  *
  * The unavailable branch is the point of this component. A metric with no
- * sample is drawn as an explicit absence with the reason attached — never as
+ * sample is drawn as an explicit absence with the reason attached - never as
  * 0.00, which would read as a catastrophic score rather than as silence.
  */
 export function MetricTile({ metric }: { metric: MetricDto }) {
@@ -20,7 +20,7 @@ export function MetricTile({ metric }: { metric: MetricDto }) {
       <div className="relative overflow-hidden rounded-md border border-dashed border-line bg-surface-2/60 p-3">
         <div className="flex items-start justify-between gap-2">
           <p className="label-micro">{metric.label}</p>
-          <Tooltip content="Not measurable yet — see the reason below">
+          <Tooltip content="Not measurable yet - see the reason below">
             <CircleHelp className="size-3.5 shrink-0 text-ink-tertiary" />
           </Tooltip>
         </div>

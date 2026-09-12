@@ -185,7 +185,7 @@ export default function AuditPage() {
               title={filtered ? "No entry matches these filters" : "The trail is empty"}
               description={
                 filtered
-                  ? "The trail itself is not empty — these filters exclude everything in it."
+                  ? "The trail itself is not empty - these filters exclude everything in it."
                   : "Entries appear as soon as anything happens: a login, an upload, a finding decision, a review."
               }
               action={
@@ -220,7 +220,7 @@ export default function AuditPage() {
             {d!.total > PAGE_SIZE && (
               <div className="flex items-center justify-between gap-3 border-t border-line-subtle px-3.5 py-2.5">
                 <span className="font-mono text-2xs text-ink-tertiary">
-                  {page * PAGE_SIZE + 1}–{page * PAGE_SIZE + d!.entries.length} of{" "}
+                  {page * PAGE_SIZE + 1}-{page * PAGE_SIZE + d!.entries.length} of{" "}
                   {d!.total}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -286,7 +286,7 @@ function toTraceEntry(entry: AuditEntryDto): TraceEntry {
 
 /**
  * The parts of an entry the timeline does not own: origin, case link, and the
- * before/after disclosure. Kept collapsed by default — a diff is the thing you
+ * before/after disclosure. Kept collapsed by default - a diff is the thing you
  * open when a row looks wrong, not something to scan past on every entry.
  */
 function AuditRowExtras({ entry }: { entry: AuditEntryDto }) {

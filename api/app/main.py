@@ -46,7 +46,7 @@ async def lifespan(_app: FastAPI):
     #
     # `create_all` is confined to development and test. Running it in a deployed
     # environment silently creates whatever the models describe, which means a
-    # model change that nobody wrote a migration for *works on boot* — and the
+    # model change that nobody wrote a migration for *works on boot* - and the
     # drift is then invisible until a fresh database is built from migrations
     # alone and comes up missing tables. Failing to start is the correct
     # behaviour there; the deploy runs `alembic upgrade head` first.
@@ -88,7 +88,7 @@ app.add_middleware(RateLimitMiddleware)
 
 
 def _problem(request: Request, status_code: int, title: str, detail: str, type_: str):
-    """RFC 9457 problem+json — every error carries a traceable request id."""
+    """RFC 9457 problem+json - every error carries a traceable request id."""
     return JSONResponse(
         status_code=status_code,
         content={

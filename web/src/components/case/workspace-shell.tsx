@@ -212,13 +212,13 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
             <div className="flex-1" />
 
-            {/* live connection state — a stalled pipeline must be visible */}
+            {/* live connection state - a stalled pipeline must be visible */}
             {(streaming || processingCount > 0) && (
               <Tooltip
                 content={
                   streaming
                     ? `Live updates connected${processingCount ? ` · ${processingCount} document(s) processing` : ""}`
-                    : "Live stream unavailable — polling for updates instead"
+                    : "Live stream unavailable - polling for updates instead"
                 }
               >
                 <span
@@ -235,7 +235,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               </Tooltip>
             )}
 
-            <Tooltip content={focus ? "Leave focus mode (F)" : "Focus mode — hide both rails (F)"}>
+            <Tooltip content={focus ? "Leave focus mode (F)" : "Focus mode - hide both rails (F)"}>
               <Button
                 variant="ghost"
                 size="icon-sm"

@@ -1,6 +1,6 @@
 """File type detection and upload validation.
 
-Type is decided from magic bytes, never from the filename extension — an
+Type is decided from magic bytes, never from the filename extension - an
 attacker controls the extension, not the header. The extension is consulted
 only for formats that have no mandatory signature (plain text, CSV, email),
 because for every other accepted format a missing header means the file is
@@ -27,7 +27,7 @@ SUPPORTED = {
 }
 
 #: Formats whose header is mandatory. If the magic check above did not fire,
-#: the file is not one of these — so these extensions are never a fallback.
+#: the file is not one of these - so these extensions are never a fallback.
 _SIGNED_EXTENSIONS = {
     ".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp", ".docx",
 }
@@ -104,7 +104,7 @@ def sniff(data: bytes, filename: str = "") -> DetectedType:
     if head.startswith(b"RIFF") and data[8:12] == b"WEBP":
         return DetectedType("image/webp", "image", "magic")
     if head.startswith(b"PK\x03\x04"):
-        # zip container — docx is the only one we accept, and the marker has to
+        # zip container - docx is the only one we accept, and the marker has to
         # be in the archive itself; the extension alone is not enough, because
         # any zip can be renamed .docx.
         if b"word/document.xml" in data[:8192] or b"word/" in data[:8192]:

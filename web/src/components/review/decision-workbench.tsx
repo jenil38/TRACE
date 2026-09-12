@@ -87,7 +87,7 @@ const AGREEMENT_META: Record<
 };
 
 /** The evidence a reviewer can ask for. Free text would make the request
- *  unanalysable — the gap engine matches on these codes. */
+ *  unanalysable - the gap engine matches on these codes. */
 const EVIDENCE_OPTIONS = [
   { code: "PROOF_OF_OWNERSHIP", label: "Proof of ownership" },
   { code: "REPAIR_INVOICE", label: "Repair invoice" },
@@ -501,7 +501,7 @@ function DecisionSide({
         toast({
           tone: result.agreement === "ACCEPTED" ? "success" : "info",
           title: `Decision recorded · ${AGREEMENT_META[result.agreement].label}`,
-          description: `${ACTION_LABEL[result.finalAction]} — written to the case ledger.`,
+          description: `${ACTION_LABEL[result.finalAction]} - written to the case ledger.`,
         });
         setNote("");
         setFinalValue("");
@@ -668,7 +668,7 @@ function DecisionSide({
             valueInvalid
               ? "Enter a positive amount."
               : overAuthority
-                ? "Above your authority limit — the server will refuse this."
+                ? "Above your authority limit - the server will refuse this."
                 : undefined
           }
         >
@@ -689,7 +689,7 @@ function DecisionSide({
         hint="Recorded verbatim in the audit trail and shown to the analyst."
         error={
           note.length > 0 && noteTooShort
-            ? "At least 10 characters — the server rejects shorter notes."
+            ? "At least 10 characters - the server rejects shorter notes."
             : undefined
         }
       >
@@ -712,7 +712,7 @@ function DecisionSide({
         </div>
         <p className="mt-1.5 text-2xs leading-relaxed text-ink-tertiary">
           Agreement is derived on the server by comparing your action against the
-          recommended one — it is not something the client can assert. It is what
+          recommended one - it is not something the client can assert. It is what
           the override rate is computed from.
         </p>
         {inspected.length === 0 && rec.evidence.length > 0 && (

@@ -459,7 +459,7 @@ function RolesSection() {
 
       <p className="text-xs leading-relaxed text-ink-tertiary">
         Roles are fixed in code rather than editable at runtime. A permission set an
-        administrator can widen at will is not a control — and every guard in the API
+        administrator can widen at will is not a control - and every guard in the API
         resolves against this table at request time.
       </p>
     </div>
@@ -863,7 +863,7 @@ function RetentionSection() {
     <Panel
       eyebrow="Preview only"
       title="Retention"
-      description={`Cases decided before ${formatDateTime(p.cutoff)} — ${p.retentionDays} days.`}
+      description={`Cases decided before ${formatDateTime(p.cutoff)} - ${p.retentionDays} days.`}
     >
       <div className="flex items-start gap-2.5 rounded-sm border border-status-elevated/30 bg-status-elevated/[0.06] px-3 py-2.5">
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-status-elevated" />
@@ -911,7 +911,7 @@ function RetentionSection() {
                 {c.caseNumber}
               </Link>
               <span className="font-mono text-2xs text-ink-tertiary">
-                decided {c.decidedAt ? formatDateTime(c.decidedAt) : "—"}
+                decided {c.decidedAt ? formatDateTime(c.decidedAt) : "-"}
               </span>
             </li>
           ))}

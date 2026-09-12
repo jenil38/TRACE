@@ -78,7 +78,7 @@ const BAND_STYLE: Record<RiskBand, { cls: string; label: string }> = {
 };
 
 /**
- * Risk is never colour alone — the numeric score is always present, which is
+ * Risk is never colour alone - the numeric score is always present, which is
  * what makes it readable under any colour-vision deficiency.
  */
 export function RiskPill({
@@ -332,7 +332,7 @@ export function Delta({
   invert?: boolean;
 }) {
   if (value === 0)
-    return <span className="font-mono text-2xs text-ink-tertiary">—</span>;
+    return <span className="font-mono text-2xs text-ink-tertiary">-</span>;
   const positive = value > 0;
   const good = invert ? !positive : positive;
   return (

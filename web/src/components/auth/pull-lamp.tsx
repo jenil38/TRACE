@@ -18,8 +18,8 @@ import { usePrefersReducedMotion } from "@/hooks";
  *
  * Off, it sways slowly on its cord with a dim, unsteady ember glowing in the
  * dome's mouth. Click the dome, or drag the chain down and release the way a
- * real one works, and the bulb stutters on — a few failed flickers, then
- * steady — throwing a moonlight beam that swings with the lamp.
+ * real one works, and the bulb stutters on - a few failed flickers, then
+ * steady - throwing a moonlight beam that swings with the lamp.
  *
  * Colour comes from `--lamp` / `--lamp-glow` on an ancestor, so the whole
  * scene retints from one place.
@@ -120,7 +120,7 @@ export function PullLamp({
   }, [lit, onToggle, pull]);
 
   // Pointer is tracked on the window so a fast drag that leaves the chain
-  // still completes — otherwise the lamp feels broken exactly when pulled hard.
+  // still completes - otherwise the lamp feels broken exactly when pulled hard.
   React.useEffect(() => {
     if (!dragging) return;
     const startY = pull.get();
@@ -188,7 +188,7 @@ export function PullLamp({
         />
 
         <div className="relative" style={{ width: SHADE_W, height: SHADE_H, marginTop: -6 }}>
-          {/* dome — clicking it is a pointer shortcut to the chain's switch */}
+          {/* dome - clicking it is a pointer shortcut to the chain's switch */}
           <div
             aria-hidden
             onClick={() => onToggle(!lit)}
@@ -331,7 +331,7 @@ export function PullLamp({
   );
 }
 
-/** Deterministic scatter for the dust — Math.random would differ between the
+/** Deterministic scatter for the dust - Math.random would differ between the
  *  server render and hydration. */
 const MOTES = Array.from({ length: 26 }, (_, i) => {
   const r = (n: number) => {

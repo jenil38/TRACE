@@ -27,7 +27,7 @@ const PRESETS = [
  * Retrieval space over the real index.
  *
  * The value of this view is that it shows *what was excluded* as well as what
- * was retrieved — a ranked list alone hides the threshold decision that produced
+ * was retrieved - a ranked list alone hides the threshold decision that produced
  * it, and that decision is what makes the copilot's refusals trustworthy.
  */
 export function SearchView() {
@@ -79,7 +79,7 @@ export function SearchView() {
   const above = (response?.results ?? []).filter((r) => r.score >= threshold);
   const below = (response?.results ?? []).filter((r) => r.score < threshold);
 
-  /** Project hits into the retrieval-space scene: distance encodes 1 − score. */
+  /** Project hits into the retrieval-space scene: distance encodes 1 - score. */
   const chunks: RetrievalChunk[] = React.useMemo(() => {
     if (!response) return [];
     const rand = seeded(response.query || "seed");

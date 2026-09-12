@@ -11,7 +11,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  *
  * The copilot answer is not one object. It is a retrieval, then a set of
  * evidence, then a claim grounded in that evidence. Rendering all three at once
- * asks the reader to trust the claim and check the sources afterwards — which
+ * asks the reader to trust the claim and check the sources afterwards - which
  * is exactly the habit this product exists to break. Showing the evidence
  * first, and the answer after it, makes the order of trust match the order of
  * derivation.

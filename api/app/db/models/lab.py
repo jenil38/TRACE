@@ -180,7 +180,7 @@ class PolicySource(Base, TimestampMixin):
     """A knowledge-base policy document, versioned and dated.
 
     Kept separate from case evidence: a policy is org-scoped, has an effective
-    window, and is retrieved across cases — whereas case evidence must never
+    window, and is retrieved across cases - whereas case evidence must never
     leave its case.
     """
 

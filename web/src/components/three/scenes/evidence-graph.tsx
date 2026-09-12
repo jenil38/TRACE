@@ -36,7 +36,7 @@ export function EvidenceGraphScene({
     [graph.nodes],
   );
 
-  /** Neighbourhood of the selection — everything else recedes. */
+  /** Neighbourhood of the selection - everything else recedes. */
   const neighbours = React.useMemo(() => {
     if (!selectedId) return null;
     const set = new Set<string>([selectedId]);

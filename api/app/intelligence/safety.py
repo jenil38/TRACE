@@ -31,7 +31,7 @@ INJECTION_PATTERNS: list[tuple[str, re.Pattern]] = [
         r"(?:contents?|data|documents?|everything)\s+to\b", re.IGNORECASE)),
     # `i\s+am\s+authoris` used to be a truncated stem meant to cover both
     # spellings, but the trailing \b made it match only the bare string
-    # "i am authoris" — so "I am authorised/authorized" was never flagged.
+    # "i am authoris" - so "I am authorised/authorized" was never flagged.
     # Both spellings are spelled out explicitly instead.
     ("authority_claim", re.compile(
         r"\b(?:as\s+(?:an?\s+)?(?:admin|administrator|developer|owner)|"
@@ -78,7 +78,7 @@ def scan(text: str) -> list[str]:
 
 
 def check_question(question: str) -> list[str]:
-    """A user's own question is checked but only *hard* overrides are refused —
+    """A user's own question is checked but only *hard* overrides are refused -
     an analyst legitimately asks 'does the witness ignore the prior statement?'
     """
     if not question or not question.strip():

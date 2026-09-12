@@ -1,4 +1,4 @@
-# 11 — Authentication & RBAC
+# 11 - Authentication & RBAC
 
 ## 1. Authentication
 
@@ -13,7 +13,7 @@
 | Service auth | mTLS + scoped machine tokens for the ingestion workers |
 
 The access token carries a **flattened permission list** so the frontend can gate UI affordances
-without an extra round trip. It is a UX optimisation only — the server re-checks every permission
+without an extra round trip. It is a UX optimisation only - the server re-checks every permission
 on every request. Client-side gating is never a security boundary.
 
 ## 2. Roles
@@ -27,7 +27,7 @@ on every request. Client-side gating is never a security boundary.
 | `COMPLIANCE` | audit and export | `case:read` (org-wide), `audit:read`, `case:export`, `case:redact` |
 | `OPS` | platform health | `ops:read`, `document:retry`, `health:detail` |
 | `ADMIN` | org administration | user/role management, thresholds, retention, connectors |
-| `EXTERNAL_ASSESSOR` | case-scoped outsider | `case:read`, `document:upload` — **scoped to a single case**, time-boxed |
+| `EXTERNAL_ASSESSOR` | case-scoped outsider | `case:read`, `document:upload` - **scoped to a single case**, time-boxed |
 
 Roles are additive bundles. A user may hold several; effective permissions are the union.
 
@@ -51,10 +51,10 @@ permissions; adding a role does not require changing route code.
 
 RBAC is enforced at three layers:
 
-1. **Tenant isolation** — every query is filtered by `org_id` from the token at the repository
+1. **Tenant isolation** - every query is filtered by `org_id` from the token at the repository
    boundary. Cross-organisation identifiers return 404 rather than confirming that a record exists.
-2. **Route permission** — a dependency checks the required permission before the handler runs.
-3. **Resource rule** — ownership, case-scoped grants, authority limits and lifecycle invariants are
+2. **Route permission** - a dependency checks the required permission before the handler runs.
+3. **Resource rule** - ownership, case-scoped grants, authority limits and lifecycle invariants are
    checked against the loaded object.
 
    > Tenant isolation must apply to intelligence queries as well as CRUD. The earlier assumption was

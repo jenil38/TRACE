@@ -76,7 +76,7 @@ def _escalation(db, case_id: str) -> list[str]:
 
 
 def _linked(db, case: Case) -> list[str]:
-    """Cases sharing a normalised entity value — the constellation edges."""
+    """Cases sharing a normalised entity value - the constellation edges."""
     values = db.scalars(
         select(Entity.normalised_value).where(
             Entity.case_id == case.id, Entity.entity_type.in_(["ORG", "PERSON", "VEHICLE"])
@@ -449,7 +449,7 @@ def delete_case(
     db: DbSession,
     principal: Principal = Depends(require(Permission.CASE_DELETE)),
 ):
-    """Hard delete. ADMIN only, and audited — the case ledger goes with it, so
+    """Hard delete. ADMIN only, and audited - the case ledger goes with it, so
     archiving is the correct action in almost every situation."""
     case = get_case_or_404(db, principal, case_id)
     events.audit(

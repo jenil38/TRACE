@@ -30,7 +30,7 @@ export function Badge({ className, tone, ...props }: BadgeProps) {
   return <span className={cn(badgeVariants({ tone }), className)} {...props} />;
 }
 
-/** Chip — sentence-case, denser than Badge, used for filters and metadata. */
+/** Chip - sentence-case, denser than Badge, used for filters and metadata. */
 export function Chip({
   className,
   children,

@@ -106,7 +106,7 @@ def record_tokens(
     cost_usd: float | None = None,
 ) -> None:
     """Record one model call. Counts are exact when the provider supplies them,
-    character-estimated otherwise — and the row says which."""
+    character-estimated otherwise - and the row says which."""
     estimated = input_tokens is None and output_tokens is None
     try:
         db.add(
@@ -139,7 +139,7 @@ def record_tokens(
 
 
 def prune(db: Session, *, days: int = METRIC_RETENTION_DAYS) -> int:
-    """Metrics are operational, not evidential — they age out on a short window
+    """Metrics are operational, not evidential - they age out on a short window
     so the table cannot grow without bound."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     result = db.execute(delete(RequestMetric).where(RequestMetric.created_at < cutoff))

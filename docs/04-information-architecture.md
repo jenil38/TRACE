@@ -1,4 +1,4 @@
-# 04 — Information Architecture, Page Hierarchy & Navigation
+# 04 - Information Architecture, Page Hierarchy & Navigation
 
 ## 1. Object hierarchy
 
@@ -44,7 +44,7 @@ a document span. That is the whole information architecture in one sentence.
 ```
 
 Sub-navigation inside a case is **tabs on the center pane**, not a route change of the whole
-shell: the left rail, right rail and case header persist. This is deliberate — the user must never
+shell: the left rail, right rail and case header persist. This is deliberate - the user must never
 lose the "which case am I in" anchor. Routes still change so the URL is shareable and the back
 button behaves.
 
@@ -78,18 +78,18 @@ unusable.
 
 | Item | Route | Badge |
 | --- | --- | --- |
-| Command Center | `/command-center` | – |
+| Command Center | `/command-center` | - |
 | Cases | `/cases` | open case count |
 | Review | `/review` | pending review count (accent) |
 | System Health | `/health` | degraded-service dot |
-| Settings | `/settings` | – |
+| Settings | `/settings` | - |
 
 Collapsible to a 56 px icon rail (persisted in `localStorage`), auto-collapsed below 1280 px,
 replaced by a bottom tab bar below 768 px.
 
 ### Breadcrumbs
 
-`Cases / CLM-2024-88431 / Findings` — the case segment is a **switcher**, not a link: clicking it
+`Cases / CLM-2024-88431 / Findings` - the case segment is a **switcher**, not a link: clicking it
 opens a popover of recent and assigned cases so lateral movement between cases costs one click.
 
 ## 4. Case Workspace zones
@@ -150,5 +150,5 @@ is one CSS variable swap rather than a component-level branch.
 - All *ephemeral* state lives in React (hover, drag, transient selection).
 
 Consequence: any workspace view is shareable by URL, including a specific finding on a specific
-page of a specific document — `/cases/CLM-2024-88431/documents?doc=DOC-004&page=2&finding=F-014`.
+page of a specific document - `/cases/CLM-2024-88431/documents?doc=DOC-004&page=2&finding=F-014`.
 That property is what makes the citation UX possible.

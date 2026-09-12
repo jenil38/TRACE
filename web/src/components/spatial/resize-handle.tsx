@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Draggable divider between workspace panes.
  *
  * Deliberately not a panel-layout library. The workspace has exactly two
- * resizable edges, both persisted, both clamped — a dependency for that would
+ * resizable edges, both persisted, both clamped - a dependency for that would
  * be more configuration than implementation.
  *
  * Keyboard resizing is not a nicety here: a rail that can only be sized by
@@ -28,7 +28,7 @@ export function ResizeHandle({
   onChange: (next: number) => void;
   min: number;
   max: number;
-  /** Which side of the layout this handle sits on — decides drag polarity. */
+  /** Which side of the layout this handle sits on - decides drag polarity. */
   side: "left" | "right";
   label: string;
   className?: string;

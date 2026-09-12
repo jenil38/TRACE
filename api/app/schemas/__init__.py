@@ -1,7 +1,7 @@
 """API schemas.
 
 Serialised in camelCase so the payloads match the TypeScript contract the
-frontend already has in `web/src/types` — Phase 2 changes transport, not shapes.
+frontend already has in `web/src/types` - Phase 2 changes transport, not shapes.
 """
 
 from __future__ import annotations

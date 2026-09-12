@@ -2,13 +2,13 @@
 
 The default provider is local and dependency-free so the whole product runs,
 seeds and tests with no API keys and no model download. It is *feature hashing
-over word and character n-grams* — a signed random projection of a sublinear-TF
+over word and character n-grams* - a signed random projection of a sublinear-TF
 bag of n-grams onto a fixed-dimension unit sphere.
 
 Be honest about what that buys: it captures lexical and morphological similarity
 (shared words, stems, misspellings, numbers) but not deep paraphrase. That is
-precisely why retrieval is hybrid and why the domain's decisive tokens — policy
-numbers, VINs, invoice refs, clause references — are the ones it handles best.
+precisely why retrieval is hybrid and why the domain's decisive tokens - policy
+numbers, VINs, invoice refs, clause references - are the ones it handles best.
 Swap `ECI_EMBEDDING_PROVIDER=openai` for a true dense model; nothing above this
 module changes.
 """
@@ -43,7 +43,7 @@ def _strip_separators(token: str) -> str:
 
 
 def _is_identifier(token: str) -> bool:
-    """Mixed alphanumeric with at least one digit — a reference, not a word."""
+    """Mixed alphanumeric with at least one digit - a reference, not a word."""
     return bool(IDENT_RE.match(token))
 
 
@@ -59,7 +59,7 @@ class Embedder(ABC):
 
 
 class LocalHashingEmbedder(Embedder):
-    """Deterministic, offline, and identical across processes and restarts —
+    """Deterministic, offline, and identical across processes and restarts -
     which also makes retrieval tests reproducible."""
 
     def __init__(self, dim: int = 384):

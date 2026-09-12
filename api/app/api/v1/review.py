@@ -155,7 +155,7 @@ def record_decision(
     """Record the human verdict against the standing recommendation.
 
     `agreement` is derived here rather than trusted from the client, because it
-    is the field an override-rate metric is computed from — a reviewer must not
+    is the field an override-rate metric is computed from - a reviewer must not
     be able to record a modification as an agreement.
     """
     case = get_case_or_404(db, principal, case_id)
@@ -187,7 +187,7 @@ def record_decision(
         agreement = "MODIFIED" if final_action == rec.action else "OVERTURNED"
 
     # Authority is checked against the value actually being committed, not the
-    # recommended one — a reviewer must not raise a settlement past their limit.
+    # recommended one - a reviewer must not raise a settlement past their limit.
     committed = payload.final_value if payload.final_value is not None else float(
         case.claim_value or 0
     )
@@ -306,7 +306,7 @@ def review_stats(
     db: DbSession,
     principal: Principal = Depends(require(Permission.REVIEW_READ)),
 ):
-    """Override rate — the single most useful signal about whether the
+    """Override rate - the single most useful signal about whether the
     recommendation is actually trusted."""
     rows = db.scalars(
         select(ReviewDecision).where(ReviewDecision.org_id == principal.org_id)
@@ -344,7 +344,7 @@ def case_brief(
     """One assembled view of where the investigation stands.
 
     Deliberately not a generated summary. Every line is read from stored rows,
-    and the facts carry the citations they were extracted from — this is the
+    and the facts carry the citations they were extracted from - this is the
     document a reviewer would have to defend line by line, so a fluent
     paragraph that cannot be traced would be the wrong artefact.
 

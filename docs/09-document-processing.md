@@ -1,4 +1,4 @@
-# 09 — Document Processing Architecture
+# 09 - Document Processing Architecture
 
 ## 1. Pipeline
 
@@ -45,7 +45,7 @@ Each step is a separately retryable job keyed `(document_id, stage)` and writes 
 ## 2. Why OCR is conditional, not universal
 
 Running OCR on a born-digital PDF destroys quality: it discards exact text and reintroduces
-character errors. The gate is `text_layer_coverage` — the fraction of page area covered by
+character errors. The gate is `text_layer_coverage` - the fraction of page area covered by
 extractable text blocks. Below 5%, the page is a scan. Between 5% and 60% the page is *mixed*
 (a digital form with a scanned signature block), and only the empty regions are OCR'd, then
 merged back by bbox. This hybrid path is where most real-world claim documents live.
@@ -56,7 +56,7 @@ Naive fixed-window chunking is the single biggest cause of bad citations. Rules 
 
 1. Never cross a document boundary.
 2. Never split inside a table row; a table becomes one chunk per row group with a repeated header.
-3. Never split a numbered policy clause — clause boundaries are hard boundaries.
+3. Never split a numbered policy clause - clause boundaries are hard boundaries.
 4. Prefer heading boundaries; carry `section_path` down so a citation can say "§4.2 Exclusions".
 5. Target 512 tokens, hard max 900, overlap 64 tokens between adjacent chunks.
 6. Preserve the page and bbox union of the source blocks, so a citation can reopen the exact page and highlight the cited chunk. (The viewer highlights at page and chunk level; it does not composite a bbox overlay on the rendered PDF.)
@@ -76,7 +76,7 @@ Naive fixed-window chunking is the single biggest cause of bad citations. Rules 
 | `ASSESSOR_REPORT` | assessor, inspection date, odometer, damage assessment, salvage value |
 
 Each field carries its own confidence and its own citation. A form field extracted from a
-low-confidence OCR region inherits a confidence penalty — extraction confidence is
+low-confidence OCR region inherits a confidence penalty - extraction confidence is
 `min(model_conf, ocr_conf_of_source_region)`, which prevents a confident model from laundering a
 bad scan into a trusted fact.
 
@@ -109,5 +109,5 @@ A named failure with a retry button is a product feature; a red toast is not.
 
 Re-running a stage deletes and rewrites only that stage's artefacts, keyed by checksum. A model
 upgrade triggers `maintenance` re-embedding without touching chunk text or bboxes, so existing
-citations remain valid across model versions — a hard requirement for a system whose old
+citations remain valid across model versions - a hard requirement for a system whose old
 decisions must stay explainable.

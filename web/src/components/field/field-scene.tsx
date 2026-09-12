@@ -17,19 +17,19 @@ import { field } from "./field-store";
  * What replaces them is *structured*:
  *
  *   LATTICE   a ground plane of measured points receding to a horizon. An
- *             analytical grid, not a void — the surface a case is laid out on.
+ *             analytical grid, not a void - the surface a case is laid out on.
  *             A slow travelling wave keeps it alive without anything orbiting.
  *
  *   PLANES    sparse upright rectangles suspended at depth. These are document
  *             surfaces: the actual material of the product, seen edge-on and
  *             far away. They are what makes the space read as an archive.
  *
- *   FILAMENTS thin connections between a few plane positions — relationships
+ *   FILAMENTS thin connections between a few plane positions - relationships
  *             across evidence, the thing the product exists to find.
  *
  * Budget stays three draw calls: two instanced meshes and one merged line
  * geometry. Everything animates by mutating instance matrices and material
- * uniforms — no per-frame allocation, nothing that touches the reconciler.
+ * uniforms - no per-frame allocation, nothing that touches the reconciler.
  */
 
 const GRID_X = 44;

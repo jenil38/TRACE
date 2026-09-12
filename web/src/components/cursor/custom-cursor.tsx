@@ -8,13 +8,13 @@ import { useIsTouch, usePrefersReducedMotion } from "@/hooks";
  * Desktop cursor: the real OS cursor, reskinned, plus a trace effect.
  *
  * The pointer itself is a native CSS cursor drawn from an SVG (see
- * globals.css), so it moves at hardware speed with zero lag — the old
+ * globals.css), so it moves at hardware speed with zero lag - the old
  * JS-driven dot trailed the mouse on a spring. What runs in JS is only the
  * decoration: a flickering lightning trail, a click shockwave that sweeps
  * past every corner of the viewport, and a context label.
  *
  * Context labels are declared on elements with `data-cursor="…"`, named after
- * what the thing *is* (a document, a relationship), not the gesture — so the
+ * what the thing *is* (a document, a relationship), not the gesture - so the
  * interaction vocabulary lives in this one file rather than in call sites.
  *
  * Text fields keep the I-beam and elements with their own cursor (resize,
@@ -93,7 +93,7 @@ function kickFrom(a: BoltPoint, b: BoltPoint, p: BoltPoint, amount: number): Bol
 
 /**
  * Turn the smooth pointer path into a lightning bolt, by two-level midpoint
- * displacement — the standard way to draw a strike.
+ * displacement - the standard way to draw a strike.
  *
  * The path is resampled at an even spacing first (a slow drag otherwise
  * yields points a pixel apart and the bolt goes straight), and each interior

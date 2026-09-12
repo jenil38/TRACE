@@ -15,7 +15,7 @@ import { usePrefersReducedMotion } from "@/hooks";
 /**
  * Scroll-linked motion.
  *
- * Everything in the product before this used `whileInView` — a binary trigger
+ * Everything in the product before this used `whileInView` - a binary trigger
  * that fires once when an element crosses the viewport. That is the right tool
  * for a list appearing, and the wrong one for narrative: it cannot express
  * "this happens *as* you move", which is the whole basis of scroll storytelling.
@@ -32,7 +32,7 @@ import { usePrefersReducedMotion } from "@/hooks";
  *
  * `offset` follows framer's convention: `["start end", "end start"]` means
  * 0 when the element's top hits the viewport bottom, 1 when its bottom hits the
- * viewport top — i.e. the full travel while any part of it is visible.
+ * viewport top - i.e. the full travel while any part of it is visible.
  */
 export function useScrollProgress<T extends HTMLElement>(
   offset: ["start end", "end start"] | ["start start", "end start"] | ["start end", "end end"] = [
@@ -82,7 +82,7 @@ export function Parallax({
   const { ref, progress } = useScrollProgress<HTMLDivElement>();
 
   // Travel is expressed in viewport units so the effect is consistent across
-  // screen sizes — a fixed pixel offset is a strong effect on a laptop and an
+  // screen sizes - a fixed pixel offset is a strong effect on a laptop and an
   // invisible one on a 4K display.
   const distance = depth * 100;
   const shift = useTransform(progress, [0, 1], [`${distance}%`, `${-distance}%`]);
@@ -110,7 +110,7 @@ export function Parallax({
  * Reveals content behind a wipe rather than fading it in.
  *
  * A fade says "this is arriving". A mask says "this is being uncovered", which
- * is the right verb for evidence — and it keeps the text at full contrast for
+ * is the right verb for evidence - and it keeps the text at full contrast for
  * the whole transition instead of passing through an unreadable 40% state.
  */
 export function MaskReveal({
@@ -166,8 +166,8 @@ export interface ScrollSceneRenderProps {
  * sticky child stays put for `height`, and the render prop receives progress so
  * the beat can animate against it.
  *
- * Under reduced motion the pin is dropped entirely — the content renders once,
- * at rest, in normal flow — because a pinned section is itself a motion effect.
+ * Under reduced motion the pin is dropped entirely - the content renders once,
+ * at rest, in normal flow - because a pinned section is itself a motion effect.
  */
 export function ScrollScene({
   children,
@@ -237,7 +237,7 @@ export function ScrollScene({
 /* ------------------------------------------------------------- helpers --- */
 
 /**
- * Maps scene progress onto a value that rises, holds, then falls — so a beat
+ * Maps scene progress onto a value that rises, holds, then falls - so a beat
  * can appear, sit still while it is read, and leave, from one scalar.
  */
 export function useBeat(

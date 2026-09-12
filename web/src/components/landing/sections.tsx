@@ -61,7 +61,7 @@ const LAYERS = [
     label: "API",
     tech: "FastAPI · JWT · RBAC · SSE",
     detail:
-      "Modular monolith with four enforced package boundaries. Audit events are written in the same transaction as the state change they describe — no outbox, no drift.",
+      "Modular monolith with four enforced package boundaries. Audit events are written in the same transaction as the state change they describe - no outbox, no drift.",
   },
   {
     icon: Layers,
@@ -75,7 +75,7 @@ const LAYERS = [
     label: "Data",
     tech: "PostgreSQL · pgvector · SQLite (local)",
     detail:
-      "One datastore for state and vectors. The ledger has UPDATE and DELETE revoked at the database role level — integrity is not left to the ORM.",
+      "One datastore for state and vectors. The ledger has UPDATE and DELETE revoked at the database role level - integrity is not left to the ORM.",
   },
 ];
 
@@ -133,15 +133,15 @@ export function ArchitectureSection() {
 /**
  * What the evaluation harness measures.
  *
- * This section previously rendered four hardcoded numbers — groundedness 0.95,
- * citation precision 0.93, hit@8 0.92, false escalation 0.15 — in a grid with
+ * This section previously rendered four hardcoded numbers - groundedness 0.95,
+ * citation precision 0.93, hit@8 0.92, false escalation 0.15 - in a grid with
  * pass indicators, under the heading "Gates that block a release". Every one of
  * those was invented, `value` was set equal to `gate` so the check always
  * passed, and no CI job runs the harness, so nothing blocked any release.
  *
  * Describing the method is honest and is the part that is actually interesting.
  * The real numbers are computed per run in the Evaluation Lab, against a
- * labelled set, and shown there with their sample sizes — which is the only
+ * labelled set, and shown there with their sample sizes - which is the only
  * place a number means anything.
  */
 const EVALUATION_METHOD: [string, string][] = [
@@ -155,7 +155,7 @@ const EVALUATION_METHOD: [string, string][] = [
   ],
   [
     "Questions the evidence cannot answer",
-    "The set includes questions with no supporting evidence. Correctly declining scores as a pass — a system that always answers is not measurable on its refusals.",
+    "The set includes questions with no supporting evidence. Correctly declining scores as a pass - a system that always answers is not measurable on its refusals.",
   ],
   [
     "Unmeasurable is not zero",
@@ -168,7 +168,7 @@ export function EvaluationSection() {
     <Section
       eyebrow="Evaluation"
       title="Measured, not asserted."
-      lede="The harness grades retrieval and answer quality against a labelled evaluation set. Results are produced per run and shown with their sample sizes in the Evaluation Lab — there are no published scores here, because a number without the run behind it is decoration."
+      lede="The harness grades retrieval and answer quality against a labelled evaluation set. Results are produced per run and shown with their sample sizes in the Evaluation Lab - there are no published scores here, because a number without the run behind it is decoration."
     >
       <div className="grid gap-px overflow-hidden rounded-md border border-line-subtle bg-line-subtle sm:grid-cols-2">
         {EVALUATION_METHOD.map(([label, body], i) => (
@@ -190,8 +190,8 @@ export function EvaluationSection() {
  * Four statements were removed from this list because nothing implements them:
  * a nightly rolling hash chain, hash checkpoints, a provenance export bundle,
  * and retention hard-deletion at expiry (the retention endpoint previews what
- * *would* be removed and never executes). A fifth — "every query is scoped by
- * organisation at the repository layer" — was actively false: global retrieval
+ * *would* be removed and never executes). A fifth - "every query is scoped by
+ * organisation at the repository layer" - was actively false: global retrieval
  * filtered by case and not by tenant, so a search without a case id pooled
  * candidates across organisations. That is fixed and regression-tested, and the
  * claim below now describes where the scoping actually lives.
@@ -199,7 +199,7 @@ export function EvaluationSection() {
 const SECURITY = [
   [
     "Append-only ledger",
-    "On PostgreSQL, UPDATE and DELETE on both event tables — the case ledger and the security log — are rejected by a trigger installed in the migration. Every state change appends a row; nothing edits one.",
+    "On PostgreSQL, UPDATE and DELETE on both event tables - the case ledger and the security log - are rejected by a trigger installed in the migration. Every state change appends a row; nothing edits one.",
   ],
   [
     "Denormalised actors",
@@ -215,7 +215,7 @@ const SECURITY = [
   ],
   [
     "Grounding is structural",
-    "A generated sentence survives only if it is contained in the chunk it cites, or clears a lexical-overlap check whose numbers all appear in the source. This is a heuristic support check, not entailment — it is strong against invented figures and will not catch a paraphrased contradiction.",
+    "A generated sentence survives only if it is contained in the chunk it cites, or clears a lexical-overlap check whose numbers all appear in the source. This is a heuristic support check, not entailment - it is strong against invented figures and will not catch a paraphrased contradiction.",
   ],
   [
     "Retention, previewed",

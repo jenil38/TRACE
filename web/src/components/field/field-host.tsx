@@ -14,7 +14,7 @@ import { FieldScene } from "./field-scene";
  *
  * **React owns the measurement, not R3F.** Left to itself, R3F sizes its
  * drawing buffer from a ResizeObserver on a wrapper it creates. In this app it
- * consistently read zero on that first callback — the host is dynamically
+ * consistently read zero on that first callback - the host is dynamically
  * imported, so it mounts after layout has settled and no further resize ever
  * arrives to correct it. The renderer kept its default 300x150 buffer and
  * stretched it across the whole viewport, which is exactly why the field looked
@@ -61,7 +61,7 @@ export default function FieldHost({ intensity }: { intensity: number }) {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  // Context loss on an ambient layer is not worth a retry banner — the CSS
+  // Context loss on an ambient layer is not worth a retry banner - the CSS
   // floor painted underneath by `FieldCanvas` is already a complete fallback.
   if (lost) return null;
 

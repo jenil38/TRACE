@@ -144,7 +144,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     def _identity(request: Request, path: str, client: str) -> str:
         """Who this request is limited as.
 
-        Previously this was `auth[-24:]` — the *unvalidated* tail of whatever
+        Previously this was `auth[-24:]` - the *unvalidated* tail of whatever
         the client put in the Authorization header. Anyone brute-forcing the
         login endpoint could send a different random bearer string per attempt
         and land in a fresh bucket every time, so the 10-per-minute rule counted
@@ -184,7 +184,7 @@ class MetricsMiddleware(BaseHTTPMiddleware):
 
     Uses its own short-lived session: reusing the request's session would tie
     the metric write to the handler's transaction, and a rolled-back handler
-    would erase the record of its own failure — exactly the case worth keeping.
+    would erase the record of its own failure - exactly the case worth keeping.
     """
 
     SKIP = ("/api/v1/health", "/docs", "/redoc", "/openapi.json", "/metrics")

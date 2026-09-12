@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
  *
  * There is deliberately **no `loading` placeholder**. Everything exported here
  * is rendered *inside* an R3F `<Canvas>`, where children are reconciled into
- * the three.js scene graph rather than the DOM — so a placeholder returning
+ * the three.js scene graph rather than the DOM - so a placeholder returning
  * markup throws `R3F: Div is not part of the THREE namespace!`, the error
  * boundary catches it, and the scene silently drops to its 2D fallback. That
  * failure looked exactly like a WebGL problem and was not one.

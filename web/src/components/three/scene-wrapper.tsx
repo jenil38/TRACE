@@ -39,7 +39,7 @@ export function SceneWrapper({
   hideToggle = false,
 }: {
   children: React.ReactNode;
-  /** Lossless 2D equivalent. Required — no information exists only in 3D. */
+  /** Lossless 2D equivalent. Required - no information exists only in 3D. */
   fallback: React.ReactNode;
   className?: string;
   camera?: CameraProps;
@@ -66,7 +66,7 @@ export function SceneWrapper({
       className={cn("relative flex w-full flex-col", minHeight, className)}
       style={{ minHeight: "18rem" }}
     >
-      {/* Toggle is a real, visible control — not a hidden preference. */}
+      {/* Toggle is a real, visible control - not a hidden preference. */}
       <div className="absolute right-2.5 top-2.5 z-20 flex items-center gap-1.5">
         {overlay}
         {canRender3D && !hideToggle && (
@@ -119,7 +119,7 @@ export function SceneWrapper({
             <div className="mb-2 flex items-center justify-between gap-3 rounded-sm border border-line bg-surface-3 px-2.5 py-1.5">
               <span className="flex items-center gap-1.5 text-xs text-ink-secondary">
                 <MonitorOff className="size-3.5 text-ink-tertiary" />
-                Graphics context was lost — showing the list view.
+                Graphics context was lost - showing the list view.
               </span>
               <Button
                 size="xs"
@@ -198,7 +198,7 @@ export function A11yProxy({
         {items.map((n) => (
           <li key={n.id}>
             <button type="button" onFocus={() => onFocusItem?.(n.id)}>
-              {n.label} — {n.detail}
+              {n.label} - {n.detail}
             </button>
           </li>
         ))}

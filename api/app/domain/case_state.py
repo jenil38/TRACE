@@ -1,4 +1,4 @@
-"""Case and document state machines — pure functions over plain values.
+"""Case and document state machines - pure functions over plain values.
 
 `domain/` may not import from `services/`, `db/` or `api/`. That is what keeps
 these rules cheap to unit-test and identical to their documentation (docs/03).
@@ -91,7 +91,7 @@ def assert_decision_invariants(
 
 
 def is_mutable(state: str) -> bool:
-    """CLOSED is immutable — reads and exports only."""
+    """CLOSED is immutable - reads and exports only."""
     return state != CaseState.CLOSED
 
 

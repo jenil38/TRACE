@@ -1,6 +1,6 @@
 """Backend correctness: ledger sequencing, reprocessing idempotency, immutability.
 
-These cover bugs that only appear on the second run or under concurrency — the
+These cover bugs that only appear on the second run or under concurrency - the
 kind a single happy-path test never reaches.
 """
 
@@ -142,7 +142,7 @@ class TestReprocessingIdempotency:
         self, client, analyst_headers, case, db, pdf_bytes
     ):
         """Deleting the only document that mentioned an entity must not leave
-        the entity behind — a name with nothing behind it is worse than absent
+        the entity behind - a name with nothing behind it is worse than absent
         in a product whose claim is provenance."""
         from app.db.models import Document, Entity
 
@@ -178,7 +178,7 @@ class TestCaseImmutability:
         There is no shortcut: DRAFT only reaches CLOSED via
         INTAKE → ANALYSIS → READY_FOR_DECISION → DECIDED → CLOSED, the decision
         itself is what moves the case into DECIDED, and a decision is refused
-        without at least one accepted finding carrying a citation — so the case
+        without at least one accepted finding carrying a citation - so the case
         needs real ingested evidence first.
         """
         upload(client, auth(admin), case["id"],
@@ -255,7 +255,7 @@ class TestEvaluationIsolation:
         `run_experiment` used to assign `settings.retrieval_top_k` and
         `settings.tau_retrieval` for the duration of a run. `settings` is a
         single process-wide object, so every concurrent user request retrieved
-        with the experiment's parameters — and a run that raised between the
+        with the experiment's parameters - and a run that raised between the
         assignment and the restore left the server misconfigured until restart.
         """
         from app.core.config import settings

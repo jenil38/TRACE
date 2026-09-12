@@ -249,7 +249,7 @@ def stream_ticket(
 ):
     """Mint a 60-second credential for one case's event stream.
 
-    Obtained over a normal authenticated request — bearer in a header — so the
+    Obtained over a normal authenticated request - bearer in a header - so the
     access token never has to appear in a URL. The caller must already be able
     to read the case, which is checked here rather than inside the stream.
     """
@@ -390,7 +390,7 @@ def health_detail(
     buckets: dict[str, int] = {}
     for value in ocr_rows:
         low = int(float(value) * 10) / 10
-        buckets[f"{low:.1f}–{low + 0.1:.1f}"] = buckets.get(f"{low:.1f}–{low + 0.1:.1f}", 0) + 1
+        buckets[f"{low:.1f}-{low + 0.1:.1f}"] = buckets.get(f"{low:.1f}-{low + 0.1:.1f}", 0) + 1
 
     chunk_count = db.scalar(
         select(func.count(Chunk.id)).where(Chunk.org_id == principal.org_id)

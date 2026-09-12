@@ -20,8 +20,8 @@ def _jsonable(value):
     """Coerce ORM value types into something the JSON column can store.
 
     Numeric columns surface as Decimal and datetimes as objects; either one
-    would raise at INSERT time and take the whole transaction — including the
-    state change the event describes — down with it.
+    would raise at INSERT time and take the whole transaction - including the
+    state change the event describes - down with it.
     """
     if isinstance(value, Decimal):
         return float(value)
@@ -55,7 +55,7 @@ def emit(
     reordering are detectable.
 
     The increment is done **by the database**, not in Python. It used to read
-    `case.event_seq` into the process, add one, and write it back — so two
+    `case.event_seq` into the process, add one, and write it back - so two
     concurrent appends to the same case (an upload finishing while a reviewer
     acts, which is routine) both read the same value and both tried to write the
     next one. The unique constraint then turned that race into an IntegrityError
@@ -113,7 +113,7 @@ def audit(
     request_id: str | None = None,
     detail: dict | None = None,
 ) -> AuditEvent:
-    """Security/access log — deliberately separate from the case ledger."""
+    """Security/access log - deliberately separate from the case ledger."""
     row = AuditEvent(
         org_id=org_id,
         actor_id=actor_id,

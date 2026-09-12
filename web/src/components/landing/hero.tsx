@@ -13,7 +13,7 @@ import { BRAND } from "@/lib/brand";
 /**
  * The opening.
  *
- * The environment behind this is the shared `FieldCanvas` — the hero does not
+ * The environment behind this is the shared `FieldCanvas` - the hero does not
  * mount a canvas of its own. That is the fix for the page previously running
  * two WebGL contexts at once: one for the hero constellation and one further
  * down. Browsers evict the oldest context when a page holds too many, which
@@ -34,7 +34,7 @@ export function Hero() {
   );
 
   // The hero recedes as the first beat arrives, rather than simply scrolling
-  // away — the page reads as one continuous space instead of stacked sections.
+  // away - the page reads as one continuous space instead of stacked sections.
   const y = useTransform(progress, [0, 1], ["0%", "18%"]);
   const opacity = useTransform(progress, [0, 0.75], [1, 0]);
   const scale = useTransform(progress, [0, 1], [1, 0.96]);
@@ -90,7 +90,7 @@ export function Hero() {
           transition={{ duration: SPATIAL.settle, ease: EASE.out, delay: 0.38 }}
           className="mt-7 max-w-lg text-md leading-relaxed text-ink-secondary text-pretty"
         >
-          Evidence-grounded investigation, retrieval and human review — where
+          Evidence-grounded investigation, retrieval and human review - where
           every answer cites the page it came from, and the system declines when
           the evidence does not support one.
         </motion.p>
@@ -119,7 +119,7 @@ export function Hero() {
           className="mt-12 max-w-md font-mono text-2xs leading-relaxed text-ink-tertiary"
         >
           Every document in the demo is generated at seed time and processed
-          through the real pipeline — extraction, OCR, chunking, embedding and
+          through the real pipeline - extraction, OCR, chunking, embedding and
           retrieval all actually run. All data is fictional.
         </motion.p>
       </motion.div>

@@ -163,7 +163,7 @@ def _structure_aware(
 
 
 def _bbox_for(page: ExtractedPage, body: str) -> dict | None:
-    """Union of the regions whose text appears in this chunk — this is what
+    """Union of the regions whose text appears in this chunk - this is what
     makes the citation highlightable in the viewer."""
     if not page.regions:
         return None

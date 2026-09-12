@@ -55,7 +55,7 @@ export function usePersistedState<T>(key: string, initial: T) {
       const raw = window.localStorage.getItem(key);
       if (raw !== null) setValue(JSON.parse(raw) as T);
     } catch {
-      /* private mode, cleared storage, blocked site data — fall back to initial */
+      /* private mode, cleared storage, blocked site data - fall back to initial */
     }
     loaded.current = true;
   }, [key]);
@@ -234,7 +234,7 @@ export function useCopy(resetMs = 1600) {
         setCopied(true);
         setTimeout(() => setCopied(false), resetMs);
       } catch {
-        /* clipboard blocked — silently no-op rather than throwing at the user */
+        /* clipboard blocked - silently no-op rather than throwing at the user */
       }
     },
     [resetMs],

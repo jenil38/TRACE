@@ -30,7 +30,7 @@ const ACTOR_ICON = {
 /**
  * The distinction between "a person decided" and "a model proposed" is the most
  * important affordance in the audit surface, so it is carried by icon, border
- * treatment and label — never by colour alone.
+ * treatment and label - never by colour alone.
  */
 export function ActivityFeed({ events }: { events: CaseEvent[] }) {
   return (
