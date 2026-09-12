@@ -30,11 +30,5 @@ api/storage/
 
 .DS_Store
 
-# Local AI-assistant / editor config (never publish)
-.claude/
-**/.claude/
-AGENTS.md
-CLAUDE.md
-
 # Internal portfolio / interview notes (kept locally, not published)
 docs/20-portfolio-notes.md
