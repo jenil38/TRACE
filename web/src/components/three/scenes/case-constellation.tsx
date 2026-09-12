@@ -132,7 +132,7 @@ function CaseNode({
         onPointerOver={(e) => {
           e.stopPropagation();
           setHovered(true);
-          document.body.style.cursor = "pointer";
+          document.body.style.cursor = "var(--cursor-pointer, pointer)";
         }}
         onPointerOut={() => {
           setHovered(false);

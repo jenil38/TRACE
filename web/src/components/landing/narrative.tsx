@@ -43,6 +43,53 @@ function useProgress(progress?: MotionValue<number>) {
   return progress ?? fallback;
 }
 
+/**
+ * Idle drift: the object hovers in place, independent of scroll.
+ *
+ * Each index gets its own period and phase so neighbours never bob in unison —
+ * lockstep motion reads as one sheet moving rather than objects floating. This
+ * is a separate wrapper, not motion props on the object itself, because an
+ * inline transform would override positioning utilities like -translate-x-1/2.
+ */
+function Float({
+  children,
+  index = 0,
+  amplitude = 12,
+  className,
+}: {
+  children: React.ReactNode;
+  index?: number;
+  amplitude?: number;
+  className?: string;
+}) {
+  const reduced = usePrefersReducedMotion();
+  if (reduced) return <div className={className}>{children}</div>;
+  const a = amplitude;
+  const tilt = index % 2 ? 1.2 : -1.2;
+  const sway = index % 2 ? 0.45 : -0.45;
+  return (
+    <motion.div
+      className={className}
+      // A loop through four offsets rather than a plain bob: up, across, down,
+      // back. It traces a slow ellipse, which reads as hovering rather than as
+      // a spring bouncing.
+      animate={{
+        y: [0, -a, 0, a * 0.6, 0],
+        x: [0, a * sway, 0, -a * sway, 0],
+        rotate: [0, tilt, 0, -tilt, 0],
+      }}
+      transition={{
+        duration: 6 + (index % 3) * 1.1,
+        delay: index * 0.35,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 /* --------------------------------------------------------------- shell --- */
 
 function BeatCopy({
@@ -96,7 +143,9 @@ function Beat({
   const fired = React.useRef(false);
   return (
     <ScrollScene
-      height="260vh"
+      // One screen per beat. The scenes float on their own now rather than
+      // being driven by scroll, so a longer pin would just be dead scrolling.
+      height="100vh"
       contentClassName="px-5 lg:px-10"
       onProgress={(step) => {
         if (step > 0.2 && step < 0.8 && !fired.current) {
@@ -172,53 +221,30 @@ function DocSurface({
 
 /* ------------------------------------------------------------- beat 1 ---- */
 
+/** A loose pile — unrelated files, no shared structure — laid out so every card
+ *  sits fully inside the stage without overlapping its neighbours. */
 const SCATTER = [
-  { x: -6, y: -18, r: -9, name: "FNOL-88431-claim-form.pdf" },
-  { x: 42, y: 6, r: 5, name: "PR-2024-11-08-4471.pdf" },
-  { x: 8, y: 46, r: -4, name: "assessor-report-vh-8821.pdf" },
-  { x: 52, y: 58, r: 8, name: "kestrel-INV-20412.pdf" },
-  { x: 26, y: 24, r: -2, name: "thread-r-whitfield.eml" },
-  { x: 66, y: 30, r: 11, name: "towing-receipt-2231.jpg" },
+  { x: 5, y: 10, r: -6, name: "FNOL-88431-claim-form.pdf" },
+  { x: 37, y: 8, r: 4, name: "PR-2024-11-08-4471.pdf" },
+  { x: 60, y: 22, r: -3, name: "assessor-report-vh-8821.pdf" },
+  { x: 8, y: 56, r: 5, name: "kestrel-INV-20412.pdf" },
+  { x: 35, y: 44, r: -2, name: "thread-r-whitfield.eml" },
+  { x: 59, y: 62, r: 7, name: "towing-receipt-2231.jpg" },
 ];
 
-/** One scattered document. A component rather than inline JSX because each
- *  needs its own transforms, and hooks cannot be called inside `.map()`. */
-function ScatteredDoc({
-  doc,
-  index,
-  t,
-  reduced,
-}: {
-  doc: (typeof SCATTER)[number];
-  index: number;
-  t: MotionValue<number>;
-  reduced: boolean;
-}) {
-  const restLeft = `${(index % 3) * 30}%`;
-  const restTop = `${Math.floor(index / 3) * 44}%`;
-  const left = useTransform(t, [0, 1], [`${doc.x}%`, restLeft]);
-  const top = useTransform(t, [0, 1], [`${doc.y}%`, restTop]);
-  const rotate = useTransform(t, [0, 1], [doc.r, 0]);
-
-  return (
-    <motion.div
-      className="absolute"
-      style={reduced ? { left: restLeft, top: restTop } : { left, top, rotate }}
-    >
-      <DocSurface label={doc.name} className="!relative" />
-    </motion.div>
-  );
-}
-
-function BeatFragments({ progress }: { progress?: MotionValue<number> }) {
-  const reduced = usePrefersReducedMotion();
-  // Scattered at the start, ordered by the end: the beat *is* the sort.
-  const t = useTransform(useProgress(progress), [0.1, 0.75], [0, 1]);
-
+function BeatFragments() {
   return (
     <div className="relative h-full w-full">
       {SCATTER.map((d, i) => (
-        <ScatteredDoc key={d.name} doc={d} index={i} t={t} reduced={reduced} />
+        <div
+          key={d.name}
+          className="absolute"
+          style={{ left: `${d.x}%`, top: `${d.y}%`, rotate: `${d.r}deg` }}
+        >
+          <Float index={i}>
+            <DocSurface label={d.name} className="!relative" />
+          </Float>
+        </div>
       ))}
     </div>
   );
@@ -238,9 +264,8 @@ const ENTITY_LINKS: [string, string][] = [
   ["veh", "per"], ["veh", "pol"], ["per", "loc"], ["pol", "amt"], ["veh", "amt"],
 ];
 
-function BeatEntities({ progress }: { progress?: MotionValue<number> }) {
+function BeatEntities() {
   const reduced = usePrefersReducedMotion();
-  const draw = useTransform(useProgress(progress), [0.15, 0.7], [0, 1]);
 
   return (
     <div className="relative h-full w-full">
@@ -256,26 +281,39 @@ function BeatEntities({ progress }: { progress?: MotionValue<number> }) {
               stroke="hsl(var(--accent))"
               strokeWidth={1}
               strokeOpacity={0.35}
-              style={reduced ? undefined : { pathLength: draw, opacity: draw }}
-              initial={reduced ? undefined : { pathLength: 0 }}
-              transition={{ delay: i * 0.06 }}
+              initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: SPATIAL.settle, ease: EASE.out, delay: 0.3 + i * 0.08 }}
             />
           );
         })}
       </svg>
       {ENTITIES.map((e, i) => (
-        <motion.span
+        // Three layers so no transform fights another: the outer span owns
+        // the centring translate, Float owns the drift, the inner owns the
+        // reveal. On one element, the reveal's inline transform replaced the
+        // centring and the tags hung off their line ends by the top-left corner.
+        <span
           key={e.id}
-          className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xs border border-line bg-surface-3/90 px-2 py-1 font-mono text-[10px] text-ink shadow-lift-1 backdrop-blur-[6px]"
+          className="absolute -translate-x-1/2 -translate-y-1/2"
           style={{ left: `${e.x}%`, top: `${e.y}%` }}
-          initial={reduced ? false : { opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: SPATIAL.approach, ease: EASE.out, delay: 0.1 + i * 0.07 }}
         >
-          <span className="mr-1.5 text-ink-tertiary">{e.kind}</span>
-          {e.label}
-        </motion.span>
+          {/* Held under the tag's half-height, so the line end stays hidden
+              beneath the tag instead of poking out as it drifts. */}
+          <Float index={i} amplitude={7}>
+            <motion.span
+              className="block whitespace-nowrap rounded-xs border border-line bg-surface-3/90 px-2 py-1 font-mono text-[10px] text-ink shadow-lift-1 backdrop-blur-[6px]"
+              initial={reduced ? false : { opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: SPATIAL.approach, ease: EASE.out, delay: 0.1 + i * 0.07 }}
+            >
+              <span className="mr-1.5 text-ink-tertiary">{e.kind}</span>
+              {e.label}
+            </motion.span>
+          </Float>
+        </span>
       ))}
     </div>
   );
@@ -452,49 +490,55 @@ function BeatRisk() {
 
 /* ------------------------------------------------------------- beat 6 ---- */
 
-function BeatReview({ progress }: { progress?: MotionValue<number> }) {
+function BeatReview() {
   const reduced = usePrefersReducedMotion();
-  const converge = useTransform(useProgress(progress), [0.2, 0.7], [0, 1]);
-  // Hoisted rather than written inline in `style`: a transform created inside a
-  // conditional expression is a conditionally-called hook.
-  const slideFromLeft = useTransform(converge, [0, 1], [-30, 0]);
-  const slideFromRight = useTransform(converge, [0, 1], [30, 0]);
+  const reveal = (delay: number) => ({
+    initial: reduced ? false : { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true },
+    transition: { duration: SPATIAL.approach, ease: EASE.out, delay },
+  });
 
   return (
     <div className="relative h-full w-full">
-      <motion.div
-        className="absolute left-0 top-[14%] w-[46%] rounded-md border border-line bg-surface-2/85 p-3 shadow-lift-2 backdrop-blur-[6px]"
-        style={reduced ? undefined : { x: slideFromLeft, opacity: converge }}
-      >
-        <p className="label-micro mb-1.5">AI recommendation</p>
-        <p className="text-xs font-medium text-ink">Request evidence</p>
-        <ul className="mt-2 space-y-1">
-          {[
-            ["+0.45", "Unresolved contradiction"],
-            ["+0.30", "Evidence outstanding"],
-            ["+0.15", "Document unreadable"],
-          ].map(([w, l]) => (
-            <li key={l} className="flex items-center gap-2 font-mono text-[10px]">
-              <span className="text-status-critical">{w}</span>
-              <span className="truncate text-ink-tertiary">{l}</span>
-            </li>
-          ))}
-        </ul>
+      {/* Inset from the frame edges so the float's sway never clips a card. */}
+      <motion.div className="absolute left-[3%] top-[14%] w-[44%]" {...reveal(0.1)}>
+        <Float
+          index={0}
+          className="rounded-md border border-line bg-surface-2/85 p-3 shadow-lift-2 backdrop-blur-[6px]"
+        >
+          <p className="label-micro mb-1.5">AI recommendation</p>
+          <p className="text-xs font-medium text-ink">Request evidence</p>
+          <ul className="mt-2 space-y-1">
+            {[
+              ["+0.45", "Unresolved contradiction"],
+              ["+0.30", "Evidence outstanding"],
+              ["+0.15", "Document unreadable"],
+            ].map(([w, l]) => (
+              <li key={l} className="flex items-center gap-2 font-mono text-[10px]">
+                <span className="text-status-critical">{w}</span>
+                <span className="truncate text-ink-tertiary">{l}</span>
+              </li>
+            ))}
+          </ul>
+        </Float>
       </motion.div>
 
-      <motion.div
-        className="absolute right-0 bottom-[14%] w-[46%] rounded-md border border-accent/40 bg-surface-2/85 p-3 shadow-glow backdrop-blur-[6px]"
-        style={reduced ? undefined : { x: slideFromRight, opacity: converge }}
-      >
-        <p className="label-micro mb-1.5">Human decision</p>
-        <p className="text-xs font-medium text-ink">Refer for investigation</p>
-        <p className="mt-2 rounded-xs border border-status-critical/40 bg-status-critical/10 px-1.5 py-0.5 text-center font-mono text-[10px] uppercase text-status-critical">
-          overturned
-        </p>
-        <p className="mt-2 text-[10px] leading-relaxed text-ink-tertiary">
-          Agreement is derived on the server, so an override cannot be filed as
-          an agreement.
-        </p>
+      <motion.div className="absolute right-[3%] bottom-[14%] w-[44%]" {...reveal(0.25)}>
+        <Float
+          index={1}
+          className="rounded-md border border-accent/40 bg-surface-2/85 p-3 shadow-glow backdrop-blur-[6px]"
+        >
+          <p className="label-micro mb-1.5">Human decision</p>
+          <p className="text-xs font-medium text-ink">Refer for investigation</p>
+          <p className="mt-2 rounded-xs border border-status-critical/40 bg-status-critical/10 px-1.5 py-0.5 text-center font-mono text-[10px] uppercase text-status-critical">
+            overturned
+          </p>
+          <p className="mt-2 text-[10px] leading-relaxed text-ink-tertiary">
+            Agreement is derived on the server, so an override cannot be filed as
+            an agreement.
+          </p>
+        </Float>
       </motion.div>
     </div>
   );

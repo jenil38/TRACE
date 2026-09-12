@@ -403,12 +403,123 @@
   }
 }
 
-/* Custom cursor: hide the native one only when the engine is actually active. */
-html[data-cursor="custom"],
-html[data-cursor="custom"] * {
-  cursor: none !important;
+/* Custom cursor: the native pointer, reskinned as a sky-blue dart. Being a real
+   CSS cursor it has no lag. Elements that declare their own cursor (resize,
+   grab, not-allowed) are excluded via [class*="cursor-"] so they keep it. */
+html[data-cursor="custom"] {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='%237DD3FC' stroke='%230B0D10' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+      5 4,
+    default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='%23BAE6FD' stroke='%230B0D10' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3.6' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.8'/%3E%3Ccircle cx='21' cy='21' r='3.6' fill='none' stroke='%237DD3FC' stroke-width='1.9'/%3E%3C/svg%3E")
+      5 4,
+    pointer;
+  cursor: var(--cursor-default);
 }
-html[data-cursor="custom"] [data-cursor-native="true"],
-html[data-cursor="custom"] [data-cursor-native="true"] * {
-  cursor: revert !important;
+html[data-cursor="custom"]
+  :is(
+    :any-link,
+    button,
+    [role="button"],
+    [role="tab"],
+    [role="radio"],
+    [role="checkbox"],
+    [role="switch"],
+    [role="menuitem"],
+    [role="option"],
+    summary,
+    select,
+    label[for],
+    input:is(
+        [type="button"],
+        [type="submit"],
+        [type="reset"],
+        [type="checkbox"],
+        [type="radio"],
+        [type="file"],
+        [type="color"],
+        [type="image"]
+      )
+  ):not(:disabled, [aria-disabled="true"], [class*="cursor-"]),
+html[data-cursor="custom"] .cursor-pointer {
+  cursor: var(--cursor-pointer);
+}
+html[data-cursor="custom"] :is(:disabled, input[type="range"]):not([class*="cursor-"]) {
+  cursor: var(--cursor-default);
+}
+html[data-cursor="custom"] [data-cursor-native="true"]:not([class*="cursor-"]) {
+  cursor: auto;
+}
+html[data-cursor="custom"]
+  :is(
+    input:not(
+        [type="button"],
+        [type="submit"],
+        [type="reset"],
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"],
+        [type="file"],
+        [type="image"]
+      ),
+    textarea,
+    [contenteditable]:not([contenteditable="false"])
+  ):not(:disabled, [class*="cursor-"]) {
+  cursor: text;
+}
+
+/* Sign-in room: light shafts drifting through the lamp's beam. */
+.lamp-rays {
+  background: repeating-linear-gradient(
+    96deg,
+    transparent 0 26px,
+    hsl(var(--lamp) / 0.055) 26px 31px,
+    transparent 31px 58px
+  );
+  background-size: 200% 100%;
+  animation: lamp-rays 14s ease-in-out infinite alternate;
+}
+@keyframes lamp-rays {
+  0% {
+    background-position: 0% 0;
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 40% 0;
+    opacity: 0.65;
+  }
+}
+
+/* Film grain: a stepped jitter of static noise, so it reads as grain rather
+   than as a texture sliding across the screen. The layer overhangs the
+   viewport by 50% of itself on each side, and translate percentages are of the
+   layer (200% of the viewport), so every offset must stay within ±25% or an
+   edge of the screen is left uncovered and shows as a band. */
+.film-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: film-grain 9s steps(10) infinite;
+}
+@keyframes film-grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -6%); }
+  20% { transform: translate(-9%, 3%); }
+  30% { transform: translate(4%, -12%); }
+  40% { transform: translate(-3%, 12%); }
+  50% { transform: translate(-9%, 6%); }
+  60% { transform: translate(9%, 0); }
+  70% { transform: translate(0, 9%); }
+  80% { transform: translate(2%, 14%); }
+  90% { transform: translate(-6%, 6%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .lamp-rays {
+    animation: none;
+  }
 }
