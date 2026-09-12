@@ -471,7 +471,7 @@ Ordered by what would matter most, not by what is easiest.
 
 ```
 docs/          architecture (01–17), Phase 2 implementation (18),
-               engineering decisions (19), interview notes (20)
+               engineering decisions (19), deployment (21)
 api/           FastAPI backend — 14,000 lines
   app/core/          config, security, permissions, middleware
   app/db/            34 tables, dialect-portable types, session
@@ -505,7 +505,6 @@ docker-compose.yml
 | [`docs/01`–`docs/17`](docs/) | Product and technical architecture, data model, API spec, RBAC, design/motion/3D systems, demo case |
 | [`docs/18`](docs/18-phase2-implementation.md) | Phase 2 implementation, including where the Phase 1 design was wrong |
 | [`docs/19`](docs/19-engineering-decisions.md) | Engineering decision log — what was chosen, what was rejected, and what a measurement changed |
-| [`docs/20`](docs/20-portfolio-notes.md) | Project summary, CV bullets, interview talking points, demo walkthrough |
 | [`docs/21`](docs/21-deployment.md) | Deployment: topology, what changes for production, configuration reference, release checklist |
 
 ---
