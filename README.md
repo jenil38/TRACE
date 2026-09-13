@@ -16,10 +16,24 @@ humans actually disagreed with it.
 
 **All seeded data is fictional.** No real claim, person or policy appears anywhere.
 
+## Live demo
+
+| | |
+| --- | --- |
+| **Web app** | https://trace-two-gamma.vercel.app |
+| **API** | https://trace-api-23cu.onrender.com/api/v1/health (interactive docs at `/docs`) |
+
+Sign in with any of the [demo accounts](#demo-accounts). The demo runs on free
+tiers, so two things are deliberate: the API sleeps when idle, and the first
+request after a quiet spell is slow while it wakes, migrates and re-seeds; and
+nothing you upload survives a restart. [docs/21 §8](docs/21-deployment.md)
+describes the hosted shape and why it differs from the full topology.
+
 ---
 
 ## Contents
 
+- [Live demo](#live-demo)
 - [What it does](#what-it-does)
 - [Quick start](#quick-start)
 - [The scripted demo](#the-scripted-demo)
