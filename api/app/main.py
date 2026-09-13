@@ -52,8 +52,15 @@ async def lifespan(_app: FastAPI):
     # behaviour there; the deploy runs `alembic upgrade head` first.
     if settings.environment in {"development", "test"}:
         Base.metadata.create_all(bind=engine)
+    stop_worker = None
+    if settings.embedded_worker:
+        from app.workers.worker import start_embedded
+
+        stop_worker = start_embedded()
     log.info("TRACE API ready (db=%s)", "postgres" if settings.is_postgres else "sqlite")
     yield
+    if stop_worker is not None:
+        stop_worker()
 
 
 app = FastAPI(

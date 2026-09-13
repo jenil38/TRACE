@@ -1,0 +1,29 @@
+# Render blueprint for the live demo API.
+#
+# One free web service: the API with the job worker running in-process, on
+# SQLite. The free tier has no persistent disk and sleeps when idle, so each
+# cold start rebuilds the schema and re-seeds the fictional demo case. That is
+# deliberate for a public demo: it resets itself, and nothing a visitor uploads
+# outlives a restart.
+services:
+  - type: web
+    name: trace-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    dockerCommand: sh start.sh
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: ECI_ENVIRONMENT
+        value: production
+      - key: ECI_DEBUG
+        value: "false"
+      - key: ECI_EMBEDDED_WORKER
+        value: "true"
+      - key: ECI_JWT_SECRET
+        generateValue: true
+      # The web app's origin, as a JSON list, e.g. ["https://trace.vercel.app"].
+      - key: ECI_CORS_ORIGINS
+        sync: false

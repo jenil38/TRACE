@@ -11,7 +11,9 @@ from __future__ import annotations
 import logging
 import signal
 import sys
+import threading
 import time
+from collections.abc import Callable
 
 from app.core.config import settings
 from app.db.models import Base, Job
@@ -87,9 +89,14 @@ def main() -> int:
         "postgres" if settings.is_postgres else "sqlite",
         settings.embedding_provider,
     )
+    run_forever()
+    log.info("worker stopped")
+    return 0
 
+
+def run_forever(should_continue: Callable[[], bool] = lambda: True) -> None:
     idle_ticks = 0
-    while _running:
+    while _running and should_continue():
         db = SessionLocal()
         try:
             if idle_ticks % 60 == 0:
@@ -106,8 +113,27 @@ def main() -> int:
             idle_ticks += 1
             time.sleep(settings.worker_poll_seconds)
 
-    log.info("worker stopped")
-    return 0
+
+def start_embedded() -> Callable[[], None]:
+    """Run the job loop on a daemon thread inside the API process.
+
+    Returns a shutdown function that lets the current job finish, then joins.
+    """
+    stop = threading.Event()
+    thread = threading.Thread(
+        target=run_forever,
+        args=(lambda: not stop.is_set(),),
+        name="embedded-worker",
+        daemon=True,
+    )
+    thread.start()
+    log.info("embedded worker started")
+
+    def shutdown() -> None:
+        stop.set()
+        thread.join(timeout=10)
+
+    return shutdown
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -94,6 +94,10 @@ class Settings(BaseSettings):
     # --- worker ---
     worker_poll_seconds: float = 1.0
     worker_max_attempts: int = 3
+    # Run the job loop on a thread inside the API process. For single-process
+    # hosting only (one free web service, no separate worker); the separate
+    # worker process remains the default everywhere else.
+    embedded_worker: bool = False
 
     @property
     def is_postgres(self) -> bool:

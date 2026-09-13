@@ -1,3 +1,14 @@
+// In production the API is a separate origin, read from NEXT_PUBLIC_API_URL at
+// build time. connect-src must name it, or every fetch and the SSE stream are
+// blocked by the policy below.
+const apiOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_API_URL ?? "").origin;
+  } catch {
+    return "";
+  }
+})();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -21,7 +32,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' http://localhost:* https://localhost:* ws://localhost:* wss://localhost:*",
+              `connect-src 'self' ${apiOrigin} http://localhost:* https://localhost:* ws://localhost:* wss://localhost:*`.replace(/\s+/g, " "),
               "media-src 'self' blob:",
               "worker-src 'self' blob:",
               "child-src 'self' blob:",
