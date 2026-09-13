@@ -121,8 +121,8 @@ that looks like an API outage.
 Terminate TLS at the load balancer. The application already sends
 `Content-Security-Policy: default-src 'none'`, `X-Frame-Options: DENY`,
 `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`, on error
-responses as well as successful ones. Add HSTS at the edge - it is a transport
-concern and belongs with the TLS terminator.
+responses as well as successful ones. Outside development and test it also
+sends `Strict-Transport-Security`; keeping HSTS at the edge as well does no harm.
 
 ### 3.5 Rate limiting
 
@@ -167,6 +167,7 @@ Everything is `ECI_`-prefixed. Defaults run offline with no API keys.
 | `ECI_OCR_ENGINE` | `auto` | pinning Tesseract or RapidOCR |
 | `ECI_RATE_LIMIT_ENABLED` | `true` | never, in production |
 | `ECI_WORKER_POLL_SECONDS` | `1.0` | trading queue latency against database load |
+| `ECI_EMBEDDED_WORKER` | `false` | hosting the API and worker as one process, e.g. a single free web service |
 
 ### Changing the embedder is not a config change
 
@@ -220,3 +221,42 @@ trustworthy, not more.
    the vector index reads `ivfflat`. If it says brute-force, the extension is
    missing and search will be slow rather than broken - which is exactly the
    failure that is easy to miss without the display.
+
+---
+
+## 8 · Hosted demo: Render and Vercel
+
+The public demo runs the smallest honest shape of this system, on free tiers.
+
+| Piece | Where | How |
+| --- | --- | --- |
+| **web** | Vercel | root directory `web`, with `NEXT_PUBLIC_API_URL` set before the first build |
+| **api + worker** | Render, one Docker web service | `render.yaml`; `api/start.sh` migrates, seeds, then serves on `$PORT` |
+| **db** | SQLite inside the API container | the free tier has no persistent disk |
+
+What differs from §1, and why:
+
+- **One process, not two.** `ECI_EMBEDDED_WORKER=true` runs the job loop on a
+  thread inside the API, because the free tier offers no background workers.
+  That is exactly the GIL contention §1 warns about. For a demo it is an
+  acceptable trade; the separate worker remains the default everywhere else.
+- **SQLite, and it resets.** The service has no persistent disk and sleeps when
+  idle, so every cold start rebuilds the schema and re-seeds the fictional demo
+  case. Nothing a visitor uploads outlives a restart, and vector search is
+  brute-force, which the observability page reports.
+- **Cold starts are slow.** The first request after a quiet spell wakes the
+  service, and it answers only once migrations and the seed have run.
+- **No signing key is ever typed.** Render generates `ECI_JWT_SECRET`
+  (`generateValue` in the blueprint), so it is never committed or copied.
+
+Order of operations, because each side needs the other's URL:
+
+1. Create the Render blueprint from `render.yaml` with a placeholder
+   `ECI_CORS_ORIGINS`, and note the service URL.
+2. Import the repository into Vercel with root directory `web` and
+   `NEXT_PUBLIC_API_URL=https://<render-service>/api/v1`, then deploy.
+3. Set `ECI_CORS_ORIGINS=["https://<vercel-domain>"]` on Render; the API
+   restarts with the new origin.
+
+`NEXT_PUBLIC_API_URL` also feeds the web app's Content-Security-Policy
+`connect-src`, so a build without it blocks every API call from the browser.
