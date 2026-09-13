@@ -339,7 +339,7 @@ each column carries the parameter it was actually measured at.
 cd api && ../.venv/Scripts/python -m pytest
 ```
 
-**409 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
+**410 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
 real pipeline - no mocks. A pass means the actual code path works.
 
 | File | Tests | What it pins down |
@@ -348,6 +348,7 @@ real pipeline - no mocks. A pass means the actual code path works.
 | `unit/test_ingestion.py` | 44 | magic bytes beat a spoofed extension; scanned-PDF detection; chunk determinism; date and money normalisation |
 | `unit/test_intelligence.py` | 26 | identifier formatting is noise but identity is not; injection defanged rather than deleted; hallucinated numbers dropped |
 | `unit/test_safety.py` | 78 | all six injection categories fire; benign investigative phrasing does not; hard overrides refuse while soft flags pass through; known false positives are pinned rather than papered over |
+| `unit/test_migrations.py` | 1 | the migrations build the full schema on a fresh SQLite database, not only on PostgreSQL |
 | `api/test_auth.py` | 26 | uniform login failure; refresh rotation with reuse detection; reuse after logout is refused; the full role × permission matrix |
 | `api/test_cases.py` | 28 | ledger sequence contiguity; tenant isolation returns 404; authority limit blocks a decision |
 | `api/test_tenant_isolation.py` | 36 | every derived-intelligence and operational endpoint is org-scoped; cross-tenant reads 404, not 403 |
@@ -485,7 +486,7 @@ api/           FastAPI backend - 14,000 lines
   app/workers/       background worker
   app/scripts/       seed, demo
   alembic/           migrations
-  tests/             409 tests
+  tests/             410 tests
 web/           Next.js 15 frontend - 19,000 lines
   src/lib/api.ts     typed client
   src/app/           landing · command center · cases · review · lab ·
