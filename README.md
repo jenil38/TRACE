@@ -353,7 +353,7 @@ each column carries the parameter it was actually measured at.
 cd api && ../.venv/Scripts/python -m pytest
 ```
 
-**410 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
+**412 tests, all passing** (`cd api && python -m pytest`). They run against a real file-backed database and the
 real pipeline - no mocks. A pass means the actual code path works.
 
 | File | Tests | What it pins down |
@@ -371,7 +371,7 @@ real pipeline - no mocks. A pass means the actual code path works.
 | `api/test_evidence_integrity.py` | 8 | every citation resolves to a real chunk on a real page; an injection inside an uploaded document cannot steer the answer; a quoted or non-ASCII filename cannot break the download header |
 | `api/test_data_consistency.py` | 9 | the ledger sequence survives a stale case object; reprocessing is idempotent; entities do not outlive their evidence; a closed case is immutable |
 | `api/test_case_brief.py` | 8 | the brief carries citations; empty sections state their reason; only accepted findings become key facts; a cross-org brief 404s |
-| `api/test_phase3.py` | 53 | agreement derived not trusted; unavailable metrics carry reasons; an unknown experiment knob is refused; the startup guard fires; a disguised executable is rejected; the rate limiter throttles |
+| `api/test_phase3.py` | 55 | agreement derived not trusted; unavailable metrics carry reasons; an unknown experiment knob is refused; the startup guard fires; a disguised executable is rejected; the rate limiter throttles |
 
 Several tests assert a *property* rather than a constant - retrieval quality
 asserts the separation between relevant and irrelevant populations, so it
@@ -500,7 +500,7 @@ api/           FastAPI backend - 14,000 lines
   app/workers/       background worker
   app/scripts/       seed, demo
   alembic/           migrations
-  tests/             410 tests
+  tests/             412 tests
 web/           Next.js 15 frontend - 19,000 lines
   src/lib/api.ts     typed client
   src/app/           landing · command center · cases · review · lab ·

@@ -736,3 +736,35 @@ class TestRateLimit:
         )
         assert limited.status_code == 429
         assert limited.headers.get("Retry-After")
+
+    def test_other_endpoints_do_not_spend_the_documents_allowance(
+        self, client, analyst_headers, case, monkeypatch
+    ):
+        """The documents rule shared a bucket with every other unlisted path, so
+        a page load (dozens of requests) used up its 60 per minute and the
+        evidence rail silently emptied on the next navigation."""
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "rate_limit_enabled", True)
+        for _ in range(70):
+            assert client.get("/api/v1/cases", headers=analyst_headers).status_code == 200
+
+        response = client.get(
+            f"/api/v1/cases/{case['id']}/documents", headers=analyst_headers
+        )
+        assert response.status_code == 200
+
+    def test_the_documents_limit_still_applies_on_its_own(
+        self, client, analyst_headers, case, monkeypatch
+    ):
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "rate_limit_enabled", True)
+        codes = [
+            client.get(
+                f"/api/v1/cases/{case['id']}/documents", headers=analyst_headers
+            ).status_code
+            for _ in range(65)
+        ]
+        assert codes[:60] == [200] * 60
+        assert 429 in codes[60:]

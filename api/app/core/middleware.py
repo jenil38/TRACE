@@ -88,7 +88,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 return limit, window
         if path.endswith("/ask"):
             return 30, 60
-        if path.endswith("/documents") :
+        if path.endswith("/documents"):
             return 60, 60
         return self.DEFAULT
 
@@ -176,6 +176,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 return prefix
         if path.endswith("/ask"):
             return "ask"
+        # `_rule` gives this path its own limit, so it needs its own bucket. In
+        # the shared "default" bucket every other request (entities, findings,
+        # events...) counted against the documents allowance, and two page loads
+        # inside a minute made /documents answer 429 while everything else worked.
+        if path.endswith("/documents"):
+            return "documents"
         return "default"
 
 
