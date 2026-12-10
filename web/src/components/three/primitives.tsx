@@ -31,34 +31,34 @@ function readTheme() {
     return raw ? new THREE.Color(`hsl(${raw.replace(/ /g, ", ")})`) : new THREE.Color(fallback);
   };
   return {
-    bg: c("--bg-base", "#0b0d10"),
-    accent: c("--accent", "#4fd1b5"),
-    line: c("--line", "#2b3037"),
-    lineSubtle: c("--line-subtle", "#22262c"),
-    ink: c("--text-primary", "#eef0f3"),
-    inkTertiary: c("--text-tertiary", "#767c86"),
-    critical: c("--status-critical", "#e5484d"),
-    high: c("--status-high", "#f0733c"),
-    elevated: c("--status-elevated", "#f0b429"),
-    guarded: c("--status-guarded", "#d4b13f"),
-    stable: c("--status-stable", "#48b06c"),
-    info: c("--status-info", "#5b9bd5"),
+    bg: c("--bg-base", "#0C111E"),
+    accent: c("--accent", "#F2765C"),
+    line: c("--line", "#39445A"),
+    lineSubtle: c("--line-subtle", "#2A3242"),
+    ink: c("--text-primary", "#F2EBDC"),
+    inkTertiary: c("--text-tertiary", "#8A8D98"),
+    critical: c("--status-critical", "#E05C7E"),
+    high: c("--status-high", "#E8773F"),
+    elevated: c("--status-elevated", "#F2A63B"),
+    guarded: c("--status-guarded", "#DFBA4D"),
+    stable: c("--status-stable", "#4FA98C"),
+    info: c("--status-info", "#6CA9D1"),
   };
 }
 
 const DEFAULT_THEME = {
-  bg: new THREE.Color("#0b0d10"),
-  accent: new THREE.Color("#4fd1b5"),
-  line: new THREE.Color("#2b3037"),
-  lineSubtle: new THREE.Color("#22262c"),
-  ink: new THREE.Color("#eef0f3"),
-  inkTertiary: new THREE.Color("#767c86"),
-  critical: new THREE.Color("#e5484d"),
-  high: new THREE.Color("#f0733c"),
-  elevated: new THREE.Color("#f0b429"),
-  guarded: new THREE.Color("#d4b13f"),
-  stable: new THREE.Color("#48b06c"),
-  info: new THREE.Color("#5b9bd5"),
+  bg: new THREE.Color("#0C111E"),
+  accent: new THREE.Color("#F2765C"),
+  line: new THREE.Color("#39445A"),
+  lineSubtle: new THREE.Color("#2A3242"),
+  ink: new THREE.Color("#F2EBDC"),
+  inkTertiary: new THREE.Color("#8A8D98"),
+  critical: new THREE.Color("#E05C7E"),
+  high: new THREE.Color("#E8773F"),
+  elevated: new THREE.Color("#F2A63B"),
+  guarded: new THREE.Color("#DFBA4D"),
+  stable: new THREE.Color("#4FA98C"),
+  info: new THREE.Color("#6CA9D1"),
 };
 
 export type SceneTheme = typeof DEFAULT_THEME;
@@ -143,7 +143,7 @@ export function CameraRig({
 export function SceneLights() {
   return (
     <>
-      <hemisphereLight intensity={0.55} groundColor="#0a0c0f" />
+      <hemisphereLight intensity={0.55} groundColor="#080D18" />
       <directionalLight position={[14, 22, 12]} intensity={0.9} />
     </>
   );

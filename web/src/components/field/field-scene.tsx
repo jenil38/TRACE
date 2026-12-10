@@ -40,9 +40,9 @@ const PLANE_COUNT = 14;
 /** Read live theme tokens so the field never hard-codes a colour. */
 function useFieldColours() {
   const [colours, setColours] = React.useState(() => ({
-    bloom: new THREE.Color("#5b6b78"),
-    mote: new THREE.Color("#4bb3a0"),
-    warm: new THREE.Color("#e08a3c"),
+    bloom: new THREE.Color("#D9C49A"),
+    mote: new THREE.Color("#DCD2BE"),
+    warm: new THREE.Color("#F2A63B"),
   }));
 
   React.useEffect(() => {
@@ -55,9 +55,9 @@ function useFieldColours() {
           : new THREE.Color(fallback);
       };
       setColours({
-        bloom: hsl("--field-bloom", "#5b6b78"),
-        mote: hsl("--accent", "#4bb3a0"),
-        warm: hsl("--signal-warm", "#e08a3c"),
+        bloom: hsl("--field-bloom", "#D9C49A"),
+        mote: hsl("--field-particle", "#DCD2BE"),
+        warm: hsl("--signal-warm", "#F2A63B"),
       });
     };
     read();

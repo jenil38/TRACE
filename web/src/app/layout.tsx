@@ -1,36 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 
 /**
- * Type system: one sans across display and UI, plus a technical mono.
+ * Type system: three voices, deliberately from different worlds.
  *
- * Display was a high-contrast Didone serif, chosen to read "legal". It did not
- * - a Didone is a *fashion* letterform, and at hero size it made the page look
- * like a magazine cover rather than an instrument. Premium-technical products
- * carry display weight with a tight, low-contrast grotesque instead, and the
- * hierarchy comes from size, tracking and colour rather than from a second
- * typeface. Dropping it also removes a font download.
+ * The previous system ran one neutral grotesque across display and UI, on the
+ * theory that a second typeface would make the product look like a magazine.
+ * The result was a page with nothing to say typographically: every line, from
+ * the hero promise to a row of metadata, spoke in the same register.
+ *
+ * Here the registers are separated. `Archivo` is the instrument - slightly
+ * narrow, even colour, holds up at 11px in a dense table. `Instrument Serif`
+ * is the voice, used only at display sizes, where its high contrast and sharp
+ * bracketed serifs do the work the old system was trying to get from tight
+ * tracking. `JetBrains Mono` carries anything the machine produced: case
+ * numbers, confidences, timestamps, the ledger.
+ *
+ * The serif ships a single weight on purpose. See `font-synthesis-weight: none`
+ * in globals.css - a faux-bolded editorial face is worse than no serif at all.
  */
-const sans = Inter({
+const sans = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "700"],
   variable: "--font-mono",
   display: "swap",
 });
 
-/** Display is the same family, loaded once and re-exposed under its own
- *  variable so the token layer keeps a display/UI distinction to tune later. */
-const display = Inter({
+const display = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -45,8 +53,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d10" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C111E" },
+    { media: "(prefers-color-scheme: light)", color: "#F0E8D6" },
   ],
   width: "device-width",
   initialScale: 1,

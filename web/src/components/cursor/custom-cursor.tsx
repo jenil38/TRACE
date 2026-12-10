@@ -1,25 +1,29 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { useIsTouch, usePrefersReducedMotion } from "@/hooks";
 
 /**
- * Desktop cursor: the real OS cursor, reskinned, plus a trace effect.
+ * Viewfinder focus brackets, desktop only.
  *
- * The pointer itself is a native CSS cursor drawn from an SVG (see
- * globals.css), so it moves at hardware speed with zero lag - the old
- * JS-driven dot trailed the mouse on a spring. What runs in JS is only the
- * decoration: a flickering lightning trail, a click shockwave that sweeps
- * past every corner of the viewport, and a context label.
+ * The pointer itself is a real CSS cursor - a machinist's crosshair, defined in
+ * globals.css, so it has zero lag. This layer draws the commentary: four corner
+ * brackets that sit loosely around the crosshair and *snap to the bounding box*
+ * of whatever can be acted on, the way a camera's autofocus boxes lock onto a
+ * subject. Lag is correct here; a focus system that arrived instantly would
+ * read as a highlight rather than as an instrument finding its target.
  *
- * Context labels are declared on elements with `data-cursor="…"`, named after
- * what the thing *is* (a document, a relationship), not the gesture - so the
- * interaction vocabulary lives in this one file rather than in call sites.
+ * This replaces the previous lightning trail. A trail decorates the pointer's
+ * past; brackets describe the interface's present - which of the hundred things
+ * on a dense screen the pointer currently means.
  *
- * Text fields keep the I-beam and elements with their own cursor (resize,
- * grab, not-allowed) keep it. The lightning and shockwave are off under
- * prefers-reduced-motion; nothing here runs on touch devices.
+ * States are declared on elements with `data-cursor="…"`. The vocabulary is
+ * deliberately about *what the thing is*, not what gesture is available: an
+ * element says it is a document, and the cursor decides that documents open.
+ *
+ * Nothing renders on touch devices. Under prefers-reduced-motion the brackets
+ * still track and still snap - they simply stop interpolating, because the
+ * information (what is focused) is not the decoration (the travel).
  */
 
 type CursorState =
@@ -30,10 +34,11 @@ type CursorState =
   | "relationship"
   | "compare"
   | "drag"
-  | "focus";
+  | "focus"
+  | "resize";
 
 const LABEL: Partial<Record<CursorState, string>> = {
-  graph: "drag to orbit",
+  graph: "orbit",
   document: "open",
   evidence: "inspect",
   relationship: "trace",
@@ -42,104 +47,33 @@ const LABEL: Partial<Record<CursorState, string>> = {
   focus: "focus",
 };
 
-/** Sky-blue lightning: a #7DD3FC glow around a paler #BAE6FD core line,
- *  matching the cursor SVG in globals.css. */
-const GLOW = "199, 95%, 74%";
-const CORE = "201, 94%, 86%";
-/** Near-white blue: the white-hot centre of a lightning bolt. */
-const HOT = "200, 100%, 96%";
-const TRAIL_MS = 320;
-/** Resample spacing and max sideways kick of the bolt, in px. */
-const BOLT_STEP = 18;
-const BOLT_JITTER = 8;
-/** Per-point, per-frame chance of a fork crackling off the bolt. */
-const FORK_CHANCE = 0.06;
-/** Glow → body → core, widest and faintest first. */
-const BOLT_PASSES: [width: number, alpha: number, hsl: string][] = [
-  [7, 0.1, GLOW],
-  [2.6, 0.3, GLOW],
-  [0.9, 1, HOT],
-];
-const WAVE_MS = 950;
-const ECHO_DELAY_MS = 110;
-const FLASH_MS = 220;
-const MAX_POINTS = 64;
+/** What counts as a target worth locking onto. */
+const INTERACTIVE =
+  "a[href],button,[role='button'],[role='tab'],[role='switch'],[role='menuitem'],[role='option'],[role='checkbox'],[role='radio'],summary,select,label[for],[data-cursor]";
+
+/** Idle box size, when the pointer is over nothing in particular. */
+const IDLE = 26;
+/** Breathing room between a locked target's edge and the brackets. */
+const PAD = 5;
+/** A target wider or taller than this is not a control; the brackets stay idle
+ *  rather than framing a whole panel, which would read as a selection. */
+const MAX_LOCK = 560;
 
 export function CursorProvider({ children }: { children: React.ReactNode }) {
   const isTouch = useIsTouch();
-  const reduced = usePrefersReducedMotion();
 
   return (
     <>
       {children}
-      {!isTouch && <CursorLayer effects={!reduced} />}
+      {!isTouch && <Viewfinder />}
     </>
   );
 }
 
-type Point = { x: number; y: number; t: number };
-type Wave = Point & { reach: number };
-type BoltPoint = { x: number; y: number; life: number };
-
-const jitter = (amp: number) => (Math.random() * 2 - 1) * amp;
-
-/** Perpendicular kick of `p` relative to the line `a`→`b`. */
-function kickFrom(a: BoltPoint, b: BoltPoint, p: BoltPoint, amount: number): BoltPoint {
-  const nx = -(b.y - a.y);
-  const ny = b.x - a.x;
-  const len = Math.hypot(nx, ny) || 1;
-  return { x: p.x + (nx / len) * amount, y: p.y + (ny / len) * amount, life: p.life };
-}
-
-/**
- * Turn the smooth pointer path into a lightning bolt, by two-level midpoint
- * displacement - the standard way to draw a strike.
- *
- * The path is resampled at an even spacing first (a slow drag otherwise
- * yields points a pixel apart and the bolt goes straight), and each interior
- * point is kicked sideways at random: the big irregular kinks. A displaced
- * midpoint is then inserted in every segment, at a fraction of the segment's
- * length: the fine crackle inside each kink. A single regular level reads as a
- * coiled spring; two random levels read as lightning.
- *
- * Re-randomised every frame, which is what makes it flicker. The newest point
- * stays pinned so the bolt always leaves the cursor tip.
- */
-function toBolt(trail: Point[], now: number): BoltPoint[] {
-  const pts: BoltPoint[] = [];
-  const lifeAt = (t: number) => Math.max(0, 1 - (now - t) / TRAIL_MS);
-  for (let i = 1; i < trail.length; i++) {
-    const a = trail[i - 1];
-    const b = trail[i];
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / BOLT_STEP));
-    for (let s = i === 1 ? 0 : 1; s <= steps; s++) {
-      const f = s / steps;
-      pts.push({ x: a.x + dx * f, y: a.y + dy * f, life: lifeAt(a.t + (b.t - a.t) * f) });
-    }
-  }
-  const kinked = pts.map((p, i) =>
-    i === 0 || i === pts.length - 1
-      ? p
-      : kickFrom(pts[i - 1], pts[i + 1], p, jitter(BOLT_JITTER)),
-  );
-
-  const bolt: BoltPoint[] = kinked.length ? [kinked[0]] : [];
-  for (let i = 1; i < kinked.length; i++) {
-    const a = kinked[i - 1];
-    const b = kinked[i];
-    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, life: (a.life + b.life) / 2 };
-    bolt.push(kickFrom(a, b, mid, jitter(Math.hypot(b.x - a.x, b.y - a.y) * 0.3)), b);
-  }
-  return bolt;
-}
-
-const easeOut = (p: number) => 1 - (1 - p) ** 3;
-
-function CursorLayer({ effects }: { effects: boolean }) {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const labelRef = React.useRef<HTMLDivElement>(null);
+function Viewfinder() {
+  const reduced = usePrefersReducedMotion();
+  const frameRef = React.useRef<HTMLDivElement>(null);
+  const labelRef = React.useRef<HTMLSpanElement>(null);
   const [label, setLabel] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -150,214 +84,127 @@ function CursorLayer({ effects }: { effects: boolean }) {
   }, []);
 
   React.useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = effects && canvas ? canvas.getContext("2d") : null;
-    const trail: Point[] = [];
-    const waves: Wave[] = [];
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    // Current and target geometry, in viewport pixels. Kept out of React: this
+    // updates every frame, and a setState per frame on a layer that sits above
+    // the whole application is how a cursor effect becomes a jank report.
+    let x = -200, y = -200, w = IDLE, h = IDLE;
+    let tx = -200, ty = -200, tw = IDLE, th = IDLE;
+    let locked = false;
+    let visible = false;
     let raf = 0;
 
-    const ring = (
-      x: number,
-      y: number,
-      r: number,
-      width: number,
-      alpha: number,
-      hsl: string = GLOW,
-    ) => {
-      // A negative radius makes arc() throw, which kills the loop for good.
-      if (!ctx || alpha <= 0 || r <= 0) return;
-      ctx.strokeStyle = `hsla(${hsl}, ${alpha})`;
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.stroke();
+    const write = () => {
+      frame.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      frame.style.width = `${w}px`;
+      frame.style.height = `${h}px`;
     };
 
-    const resize = () => {
-      if (!canvas || !ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const draw = () => {
-      if (!ctx) return;
-      // performance.now(), not the rAF timestamp: rAF stamps the frame's
-      // *start*, which can precede a pointerdown handled in that same frame.
-      // The wave's age then came out negative, and so did its radius.
-      const now = performance.now();
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
-      const bolt = toBolt(trail, now);
-      if (bolt.length > 1) {
-        // Frame-to-frame brightness wobble: the flicker of a live arc.
-        const flicker = 0.72 + Math.random() * 0.28;
-        for (const [width, alpha, hsl] of BOLT_PASSES) {
-          for (let i = 1; i < bolt.length; i++) {
-            const a = bolt[i - 1];
-            const b = bolt[i];
-            if (b.life <= 0) continue;
-            ctx.strokeStyle = `hsla(${hsl}, ${alpha * b.life * flicker})`;
-            ctx.lineWidth = width * (0.35 + 0.65 * b.life);
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        // Forks: short jagged offshoots, re-rolled every frame so they
-        // crackle in and out rather than growing from the bolt.
-        for (let i = 2; i < bolt.length - 1; i++) {
-          const p = bolt[i];
-          if (Math.random() > FORK_CHANCE * p.life) continue;
-          const heading =
-            Math.atan2(bolt[i + 1].y - bolt[i - 1].y, bolt[i + 1].x - bolt[i - 1].x) +
-            (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6);
-          const fork: [number, number][] = [[p.x, p.y]];
-          let [fx, fy] = [p.x, p.y];
-          const segments = 3 + Math.floor(Math.random() * 2);
-          for (let k = 0; k < segments; k++) {
-            const step = 6 + Math.random() * 7;
-            const bend = heading + jitter(0.6);
-            fx += Math.cos(bend) * step;
-            fy += Math.sin(bend) * step;
-            fork.push([fx, fy]);
-          }
-          for (const [width, alpha, hsl] of [
-            [2.5, 0.12, GLOW],
-            [0.7, 0.8, HOT],
-          ] as const) {
-            ctx.strokeStyle = `hsla(${hsl}, ${alpha * p.life})`;
-            ctx.lineWidth = width;
-            ctx.beginPath();
-            ctx.moveTo(fork[0][0], fork[0][1]);
-            for (const [x, y] of fork.slice(1)) ctx.lineTo(x, y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (let i = waves.length - 1; i >= 0; i--) {
-        const w = waves[i];
-        const age = Math.max(0, now - w.t);
-        if (age > WAVE_MS + ECHO_DELAY_MS * 2) {
-          waves.splice(i, 1);
-          continue;
-        }
-
-        const p = Math.min(1, age / WAVE_MS);
-        const fade = 1 - p;
-        const r = easeOut(p) * w.reach;
-        // Stacked strokes fake a glow far more cheaply than shadowBlur on a
-        // viewport-sized arc.
-        ring(w.x, w.y, r, 20 * fade + 4, 0.02 * fade);
-        ring(w.x, w.y, r, 8 * fade + 2, 0.045 * fade);
-        ring(w.x, w.y, r, 1.4, 0.2 * fade, CORE);
-
-        for (let k = 1; k <= 2; k++) {
-          const pe = (age - ECHO_DELAY_MS * k) / WAVE_MS;
-          if (pe <= 0 || pe >= 1) continue;
-          ring(w.x, w.y, easeOut(pe) * w.reach, 1, (0.1 / k) * (1 - pe), CORE);
-        }
-
-        const fp = age / FLASH_MS;
-        if (fp < 1) {
-          ctx.fillStyle = `hsla(${CORE}, ${0.15 * (1 - fp)})`;
-          ctx.beginPath();
-          ctx.arc(w.x, w.y, 4 + fp * 14, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Idle costs nothing: the loop stops once there is nothing left to fade.
-      raf = trail.length > 1 || waves.length ? requestAnimationFrame(draw) : 0;
+    const tick = () => {
+      // Position catches up faster than size, so the brackets appear to travel
+      // to the target and then close on it, rather than growing in flight.
+      const ease = locked ? 0.3 : 0.42;
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      w += (tw - w) * (ease * 0.72);
+      h += (th - h) * (ease * 0.72);
+      write();
+      raf =
+        Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tw - w) + Math.abs(th - h) > 0.4
+          ? requestAnimationFrame(tick)
+          : 0;
     };
 
     const kick = () => {
-      if (ctx && !raf) raf = requestAnimationFrame(draw);
+      if (reduced) {
+        x = tx; y = ty; w = tw; h = th;
+        write();
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      if (labelRef.current) {
-        labelRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      if (!visible) {
+        visible = true;
+        frame.style.opacity = "1";
       }
 
       const el = e.target instanceof Element ? e.target : null;
-      const state = el?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor as
-        | CursorState
-        | undefined;
-      setLabel((state && LABEL[state]) || null);
+      const target = el?.closest<HTMLElement>(INTERACTIVE) ?? null;
+      const state = (target?.dataset.cursor as CursorState | undefined) ?? "default";
+      setLabel(LABEL[state] ?? null);
 
-      if (ctx) {
-        trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-        if (trail.length > MAX_POINTS) trail.shift();
-        kick();
+      const rect = target?.getBoundingClientRect();
+      if (
+        rect &&
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.width <= MAX_LOCK &&
+        rect.height <= MAX_LOCK
+      ) {
+        locked = true;
+        tx = rect.left - PAD;
+        ty = rect.top - PAD;
+        tw = rect.width + PAD * 2;
+        th = rect.height + PAD * 2;
+      } else {
+        locked = false;
+        tx = e.clientX - IDLE / 2;
+        ty = e.clientY - IDLE / 2;
+        tw = IDLE;
+        th = IDLE;
       }
-    };
-
-    const onDown = (e: PointerEvent) => {
-      if (!ctx || e.pointerType === "touch" || e.button !== 0) return;
-      const { clientX: x, clientY: y } = e;
-      // Far enough to clear the most distant corner, so the wave leaves the
-      // whole screen rather than dying mid-page.
-      const reach =
-        Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 40;
-      waves.push({ x, y, t: performance.now(), reach });
+      frame.dataset.locked = String(locked);
       kick();
     };
 
-    const onLeave = () => setLabel(null);
+    const onLeave = () => {
+      visible = false;
+      frame.style.opacity = "0";
+      setLabel(null);
+    };
 
-    resize();
-    window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
     document.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
     };
-  }, [effects]);
+  }, [reduced]);
+
+  // One bracket per corner. Borders rather than SVG so the thickness stays
+  // exactly 1px at any device pixel ratio.
+  const corner =
+    "absolute size-[9px] border-accent transition-colors duration-fast";
 
   return (
-    <>
-      {effects && (
-        <canvas
-          ref={canvasRef}
-          aria-hidden
-          className="pointer-events-none fixed inset-0 z-[100] h-full w-full"
-        />
+    <div
+      ref={frameRef}
+      aria-hidden
+      data-locked="false"
+      style={{ opacity: 0 }}
+      className="pointer-events-none fixed left-0 top-0 z-[9500] transition-opacity duration-base group"
+    >
+      <span className={`${corner} left-0 top-0 border-l border-t`} />
+      <span className={`${corner} right-0 top-0 border-r border-t`} />
+      <span className={`${corner} bottom-0 left-0 border-b border-l`} />
+      <span className={`${corner} bottom-0 right-0 border-b border-r`} />
+
+      {label && (
+        <span
+          ref={labelRef}
+          className="absolute left-full top-full ml-2 mt-1.5 whitespace-nowrap border border-accent/30 bg-base/90 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-accent backdrop-blur-sm"
+        >
+          {label}
+        </span>
       )}
-      <div
-        ref={labelRef}
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[101]"
-        style={{ transform: "translate3d(-200px, -200px, 0)" }}
-      >
-        <AnimatePresence>
-          {label && (
-            <motion.span
-              key={label}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: effects ? 0.14 : 0 }}
-              className="absolute left-5 top-6 whitespace-nowrap rounded-xs border border-[#7DD3FC]/35 bg-surface-2/90 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#BAE6FD] shadow-sm backdrop-blur-sm"
-            >
-              {label}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </div>
-    </>
+    </div>
   );
 }

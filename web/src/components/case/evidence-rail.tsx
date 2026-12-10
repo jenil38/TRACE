@@ -478,16 +478,18 @@ function DocumentItem({
     onError: (e) => toast({ tone: "warning", title: "Delete failed", description: e.message }),
   });
 
+  // No <li> here: the caller wraps each row in a `TraceAnchor as="li"`, and
+  // nesting a second one produced `li > li` - invalid HTML, and a hydration
+  // error React reported on every case route.
   return (
-    <li>
-      <div
-        className={cn(
-          "block rounded-sm px-2 py-1.5 transition-colors duration-fast",
-          failed
-            ? "border border-status-critical/25 bg-status-critical/[0.05]"
-            : "hover:bg-surface-3",
-        )}
-      >
+    <div
+      className={cn(
+        "block rounded-sm px-2 py-1.5 transition-colors duration-fast",
+        failed
+          ? "border border-status-critical/25 bg-status-critical/[0.05]"
+          : "hover:bg-surface-3",
+      )}
+    >
         <div className="flex items-center gap-2">
           <FileText className="size-3.5 shrink-0 text-ink-tertiary" />
           <Link
@@ -555,7 +557,6 @@ function DocumentItem({
             {d.ocrConfidence < 0.85 && " · extractions capped by source quality"}
           </p>
         )}
-      </div>
-    </li>
+    </div>
   );
 }

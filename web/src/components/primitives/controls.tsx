@@ -5,6 +5,10 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
 import { cn } from "@/lib/utils";
+import {
+  TravellingIndicator,
+  useTravellingIndicator,
+} from "@/components/motion/traveller";
 
 /* ------------------------------------------------------------------- input -- */
 
@@ -198,6 +202,16 @@ export function Kbd({
 
 /* ---------------------------------------------------------------- segmented -- */
 
+/**
+ * A segmented control whose selection *travels*.
+ *
+ * The selected state used to be a background colour on whichever button
+ * happened to be active, so switching option read as one highlight vanishing
+ * and another appearing. Here a single pill is measured onto the active
+ * option and sprung into place, so the selection becomes one object sliding
+ * to its new home. See `TravellingIndicator` for why this is measured rather
+ * than handed to Framer's `layoutId`.
+ */
 export function Segmented<T extends string>({
   value,
   onChange,
@@ -211,14 +225,19 @@ export function Segmented<T extends string>({
   size?: "xs" | "sm";
   label: string;
 }) {
+  const { containerRef, box } = useTravellingIndicator<HTMLDivElement>(value);
+
   return (
     <div
+      ref={containerRef}
       role="radiogroup"
       aria-label={label}
-      className={cn(
-        "inline-flex items-center gap-0.5 rounded-sm border border-line bg-surface-2 p-0.5",
-      )}
+      className="relative inline-flex items-center gap-0.5 border border-line bg-surface-2 p-0.5"
     >
+      <TravellingIndicator
+        box={box}
+        className="top-0.5 bottom-0.5 border border-accent/35 bg-surface-4 shadow-e1"
+      />
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -227,13 +246,15 @@ export function Segmented<T extends string>({
             role="radio"
             aria-checked={active}
             type="button"
+            data-traveller={active ? "active" : undefined}
             onClick={() => onChange(o.value)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-xs px-2 font-medium transition-colors duration-fast",
+              // Above the indicator, which is painted first so it sits behind
+              // every label rather than only the one it currently covers.
+              "relative z-10 inline-flex items-center gap-1.5 px-2 font-medium",
+              "transition-colors duration-fast",
               size === "xs" ? "h-5 text-2xs" : "h-6 text-xs",
-              active
-                ? "bg-surface-4 text-ink shadow-e1"
-                : "text-ink-tertiary hover:text-ink-secondary",
+              active ? "text-ink" : "text-ink-tertiary hover:text-ink-secondary",
             )}
           >
             {o.icon}

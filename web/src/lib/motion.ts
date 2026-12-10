@@ -35,6 +35,27 @@ export const SPRING_SOFT: Transition = {
   mass: 1,
 };
 
+/**
+ * The travelling indicator under a set of tabs.
+ *
+ * Deliberately under-damped. `SPRING` is tuned to arrive and stop, which is
+ * right for a panel: an overshooting panel reads as a physics toy. An
+ * indicator is the opposite case - it is a single small object whose entire
+ * job is to show *movement between two places*, and a tiny overshoot at the
+ * end is what makes it read as one continuous thing flowing across rather than
+ * a highlight being switched off here and on over there.
+ *
+ * Damping ratio lands near 0.69: enough overshoot to be felt, not enough to
+ * wobble. Width is sprung on the same curve, so the indicator reshapes as it
+ * travels rather than sliding at a fixed size.
+ */
+export const SPRING_LIQUID: Transition = {
+  type: "spring",
+  stiffness: 360,
+  damping: 26,
+  mass: 1,
+};
+
 /* --------------------------------------------------------- spatial tier -- */
 
 /**

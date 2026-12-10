@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import {
   AlertTriangle,
   Bot,
@@ -19,7 +18,10 @@ import {
   Radio,
   Search,
 } from "lucide-react";
-import { SPRING } from "@/lib/motion";
+import {
+  TravellingIndicator,
+  useTravellingIndicator,
+} from "@/components/motion/traveller";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/primitives/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/primitives/dialog";
@@ -116,6 +118,11 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
       contradictions.filter((c) => c.status === "OPEN").length || undefined,
   };
 
+  // Re-measured when the active tab changes and when the count badges arrive,
+  // since a badge widens the tab the indicator is sitting on.
+  const { containerRef: tabStripRef, box: tabBox } =
+    useTravellingIndicator<HTMLElement>(`${activeTab}:${JSON.stringify(counts)}`);
+
   if (!detail) return null;
 
   return (
@@ -170,7 +177,19 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               </Drawer>
             </div>
 
-            <nav aria-label="Case views" className="flex items-center gap-0.5">
+            <nav
+              ref={tabStripRef}
+              aria-label="Case views"
+              className="relative flex items-center gap-0.5"
+            >
+              {/* One travelling selection: a plate and the rule on the
+                  console's bottom edge move together as a single object. */}
+              <TravellingIndicator
+                box={tabBox}
+                className="inset-y-0 border-x border-t border-line-subtle bg-surface-2"
+              >
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />
+              </TravellingIndicator>
               {TABS.map((t) => {
                 const active = activeTab === t.slug;
                 return (
@@ -178,8 +197,9 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     key={t.slug}
                     href={`/cases/${caseId}/${t.slug}`}
                     aria-current={active ? "page" : undefined}
+                    data-traveller={active ? "active" : undefined}
                     className={cn(
-                      "relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5",
+                      "relative z-10 flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5",
                       "text-xs transition-colors duration-fast",
                       active ? "text-ink" : "text-ink-tertiary hover:text-ink-secondary",
                     )}
@@ -189,7 +209,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     {counts[t.slug] !== undefined && (
                       <span
                         className={cn(
-                          "rounded-xs px-1 font-mono text-[9px] tabular",
+                          "px-1 font-mono text-[9px] tabular",
                           t.slug === "contradictions"
                             ? "bg-status-critical/15 text-status-critical"
                             : "bg-surface-4 text-ink-tertiary",
@@ -197,13 +217,6 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                       >
                         {counts[t.slug]}
                       </span>
-                    )}
-                    {active && (
-                      <motion.span
-                        layoutId="workspace-tab"
-                        transition={SPRING}
-                        className="absolute inset-x-1.5 -bottom-px h-[2px] rounded-full bg-accent"
-                      />
                     )}
                   </Link>
                 );

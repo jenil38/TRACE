@@ -3,203 +3,251 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   OBSIDIAN - token layer
-   Colour truth lives here as HSL channel triplets so Tailwind utilities can
-   compose alpha. Nothing below this block should hard-code a colour.
+   FERROUS - token layer
+
+   The room is warm and nearly black, the type is bone, and the one metal in it
+   is brass. Colour truth lives here as HSL channel triplets so Tailwind
+   utilities can compose alpha. Nothing below this block hard-codes a colour.
+
+   The governing idea: an evidence archive, not a dashboard. Milled plates and
+   guillotined paper rather than lit glass - which is why every corner is square
+   and every panel is framed by an engraved hairline instead of a top highlight.
    ========================================================================== */
 
 @layer base {
   :root {
     /* --- neutral ramp (dark is primary) -------------------------------------
-       Graphite, not blue-grey and not green. Saturation is held at 6-8%: just
-       enough to keep the greys from going flat and dead, low enough that the
-       accent is the only colour on screen with any real chroma. The steps
-       widen as they rise (4.5 → 7.5 → 10 → 14 → 18) because equal lightness
-       steps do not read as equal separation on a dark ground - the eye needs
-       more distance between the upper surfaces to see them as stacked. */
-    --bg-base: 216 9% 4.5%;
-    --bg-sunken: 216 10% 3%;
-    --surface-1: 216 8% 7.5%;
-    --surface-2: 214 7% 10%;
-    --surface-3: 214 7% 14%;
-    --surface-4: 214 6% 18%;
+       Navy, held at 20-38% saturation on a blue hue. Deep enough to read as
+       ink rather than as "dark grey with a tint", and cool enough that cream
+       type sits on it as warm paper rather than as off-white. The steps widen
+       as they rise because equal lightness steps do not read as equal
+       separation on a dark ground. */
+    --bg-base: 220 38% 7.5%;
+    --bg-sunken: 221 42% 5%;
+    --surface-1: 219 32% 11%;
+    --surface-2: 218 28% 14%;
+    --surface-3: 217 24% 18.5%;
+    --surface-4: 216 21% 24%;
 
-    --line-subtle: 214 7% 17%;
-    --line: 214 7% 22%;
-    --line-strong: 214 6% 30%;
+    --line-subtle: 217 22% 21%;
+    --line: 216 20% 29%;
+    --line-strong: 214 18% 42%;
 
-    --text-primary: 210 12% 95%;
-    --text-secondary: 214 7% 70%;
-    /* 48% measured 4.46:1 against the field - just under the 4.5 AA floor for
-       normal text, and this token carries metadata people actually read. */
-    --text-tertiary: 220 9% 53%;
-    --text-disabled: 220 8% 34%;
+    /* Cream, not white. A pure white on navy is a hole punched in the page;
+       cream reads as paper lying on it, which is the whole metaphor. */
+    --text-primary: 42 36% 93%;
+    --text-secondary: 40 18% 78%;
+    --text-tertiary: 38 12% 60%;
+    --text-disabled: 32 9% 41%;
 
-    /* --- accent: mineral teal - attention, never semantics --------------------
-       Pulled down from 62% to 44% saturation. The brighter mint read as candy
-       against near-black: high-chroma accents on a dark ground are what makes
-       an interface look consumer rather than instrument-grade. This sits closer
-       to oxidised copper - still unmistakably the one interactive colour, but
-       it no longer glows. */
-    --accent: 174 44% 46%;
-    --accent-hover: 174 46% 54%;
-    --accent-muted: 174 30% 19%;
-    --accent-contrast: 216 20% 5%;
+    /* --- accent: coral - attention and interaction, never semantics ----------
+       The only saturated colour in the system, and it is rationed. Coral on
+       navy is a high-energy pairing: a little carries enormous weight, and a
+       lot turns the product into a toy. Everything that merely needs to be
+       *visible* uses cream or a line colour; coral is reserved for what can be
+       acted on, for the live state, and for the mark. Roughly a tenth of the
+       ink on any given screen, by design. */
+    --accent: 8 82% 65%;
+    --accent-hover: 10 88% 72%;
+    --accent-muted: 8 44% 19%;
+    --accent-contrast: 221 45% 8%;
 
     /* --- signal: state, never decoration ------------------------------------
-       Saturation appears only where the system is telling you something. A
-       contradiction gets warm amber rather than red: red reads as "error", and
-       two documents disagreeing is a finding, not a fault. */
-    --signal-warm: 28 78% 58%;
-    --signal-caution: 38 70% 55%;
+       Conflict is amber. Coral already owns "you can act on this", so a
+       contradiction needs a hue far enough away to survive beside it - and
+       using the accent for an alarm would mean the product shouts in the same
+       colour it uses for its primary button. */
+    --signal-warm: 36 88% 60%;
+    --signal-caution: 44 82% 58%;
 
-    /* --- status ramp: ordinal, reserved ------------------------------------ */
-    --status-critical: 358 68% 58%;
-    --status-high: 18 78% 56%;
-    --status-elevated: 38 84% 56%;
-    --status-guarded: 48 62% 52%;
-    --status-stable: 142 46% 50%;
-    --status-neutral: 220 9% 52%;
-    --status-info: 206 62% 58%;
+    /* --- status ramp: ordinal, reserved --------------------------------------
+       Always inside a labelled pill with its own tinted ground, so these may
+       sit nearer the accent in hue than a free-floating colour ever could.
+       Critical is pushed to rose rather than red: at coral's hue it would be
+       indistinguishable from a primary button at a glance. */
+    --status-critical: 350 70% 62%;
+    --status-high: 20 78% 60%;
+    --status-elevated: 38 85% 58%;
+    --status-guarded: 46 72% 56%;
+    --status-stable: 162 40% 50%;
+    --status-neutral: 218 12% 56%;
+    --status-info: 204 58% 64%;
 
-    /* --- radius ------------------------------------------------------------ */
-    --radius-xs: 3px;
-    --radius-sm: 5px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
+    /* --- radius -------------------------------------------------------------
+       Zero, deliberately and everywhere. The one shape decision that does more
+       than any colour: square corners are what separate an archive plate from
+       a web card. */
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
 
     /* --- depth field --------------------------------------------------------
-       The environment sits below every surface. Deeper and cooler than
-       surface-1 so a panel reads as lifted off it rather than drawn on it. */
-    --field: 216 12% 3.2%;
-    /* Was a 40%-saturation teal, which is what tinted every surface in the
-       product green - the bloom sits under the whole page, so its hue
-       contaminates everything composited above it. A near-neutral cool light
-       gives the same sense of an illuminated depth without staining the greys. */
-    --field-bloom: 210 14% 42%;
+       The environment under every surface: a navy room with one warm light
+       leaking in from above. The light is cream rather than coral on purpose -
+       ambience is not interaction, and tinting the whole room with the accent
+       would spend the ten percent before a single button was drawn. */
+    --field: 221 44% 4.5%;
+    /* Carries the room's light, and is also the colour of the WebGL document
+       planes - which composite at 2-4% alpha. Saturation has to be high enough
+       to survive that, or the sheets read as grey rectangles rather than as
+       paper catching a warm light. */
+    --field-bloom: 40 58% 70%;
+    /* Ambient particles: dust in the beam, the WebGL lattice. Decoupled from
+       `--accent` so the atmosphere can be cream while coral stays rationed. */
+    --field-particle: 40 42% 82%;
 
     /* --- elevation ----------------------------------------------------------
-       Shadows carry a blue-black tint rather than neutral black: an untinted
-       shadow on a cool surface reads as a hole punched in it, a tinted one
-       reads as the surface being lit from above. `edge` is the 1px inset
-       highlight that does most of the work - it is what makes a dark panel
-       look like a physical object catching light on its top edge. */
-    --shadow-e1: 0 1px 2px hsl(220 40% 2% / 0.45);
-    --shadow-e2: 0 4px 16px -4px hsl(220 40% 2% / 0.58);
-    --shadow-e3: 0 16px 48px -12px hsl(220 40% 2% / 0.72);
-    --shadow-e4: 0 32px 80px -16px hsl(220 40% 2% / 0.82);
+       Shadows are warm-black rather than blue-black, and deeper than before:
+       a plate on a dark table casts a long soft shadow, and that shadow is
+       nearly the only thing separating two surfaces now that both are matte.
 
-    --edge-luminous: inset 0 1px 0 hsl(0 0% 100% / 0.075);
-    --edge-luminous-strong: inset 0 1px 0 hsl(0 0% 100% / 0.13);
+       `edge-engraved` replaces the old lit top edge. A full inset frame reads
+       as a milled plate catching light on all four sides; a single top
+       highlight reads as glass. */
+    --shadow-e1: 0 1px 2px hsl(222 50% 2% / 0.55), 0 2px 6px -2px hsl(222 50% 2% / 0.5);
+    --shadow-e2: 0 10px 28px -10px hsl(222 52% 2% / 0.7);
+    --shadow-e3: 0 24px 60px -18px hsl(222 52% 2% / 0.8);
+    --shadow-e4: 0 44px 110px -28px hsl(222 54% 1.5% / 0.88);
 
-    --glow-accent: 0 0 0 1px hsl(var(--accent) / 0.35),
-      0 0 24px -6px hsl(var(--accent) / 0.3);
-    --glow-warm: 0 0 0 1px hsl(var(--signal-warm) / 0.32),
-      0 0 28px -8px hsl(var(--signal-warm) / 0.28);
+    /* Cream, not coral: the frame is light catching an edge, not a highlight. */
+    --edge-engraved: inset 0 0 0 1px hsl(42 40% 86% / 0.055);
+    --edge-engraved-strong: inset 0 0 0 1px hsl(42 44% 88% / 0.11);
 
-    /* Depth planes. Composed of opacity + scale + blur rather than translateZ
-       alone, so the 2D fallback is the same declaration with blur removed. */
+    --glow-accent: 0 0 0 1px hsl(var(--accent) / 0.5),
+      0 0 32px -10px hsl(var(--accent) / 0.45);
+    --glow-warm: 0 0 0 1px hsl(var(--signal-warm) / 0.45),
+      0 0 32px -10px hsl(var(--signal-warm) / 0.4);
+
+    /* Depth planes, composed of opacity + scale + blur so the 2D fallback is
+       the same declaration with blur removed. */
     --plane-mid-opacity: 0.92;
     --plane-mid-scale: 0.978;
     --plane-back-opacity: 0.7;
     --plane-back-scale: 0.94;
     --plane-back-blur: 1.5px;
-    --panel-translucency: 0.9;
+    --panel-translucency: 0.92;
 
-    /* --- motion ------------------------------------------------------------ */
-    --dur-instant: 80ms;
-    --dur-fast: 140ms;
-    --dur-base: 220ms;
-    --dur-slow: 380ms;
-    --dur-deliberate: 620ms;
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
-    --ease-precise: cubic-bezier(0.4, 0, 0.2, 1);
+    /* --- motion -------------------------------------------------------------
+       Longer and heavier than the previous vocabulary, on a curve that leaves
+       slowly and arrives decisively. Transitions here should read as a cut or a
+       dissolve, not as a property changing. */
+    --dur-instant: 90ms;
+    --dur-fast: 160ms;
+    --dur-base: 260ms;
+    --dur-slow: 440ms;
+    --dur-deliberate: 760ms;
+    --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+    --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-precise: cubic-bezier(0.33, 0, 0.12, 1);
 
     /* --- layout ------------------------------------------------------------ */
     --rail-w: 15rem;
     --intel-w: 22.5rem;
     --row-h: 2.75rem;
+    --console-h: 3.5rem;
 
-    /* --- patterns ---------------------------------------------------------- */
-    --pattern-grid: linear-gradient(
-        to right,
-        hsl(var(--line-subtle) / 0.55) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, hsl(var(--line-subtle) / 0.55) 1px, transparent 1px);
-    --pattern-grid-fine: linear-gradient(
-        to right,
-        hsl(var(--line-subtle) / 0.32) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, hsl(var(--line-subtle) / 0.32) 1px, transparent 1px);
+    /* --- patterns -----------------------------------------------------------
+       Ledger rules, not graph paper. Horizontal lines read as a record being
+       kept; a square grid reads as a design tool's canvas. */
+    --pattern-rule: repeating-linear-gradient(
+      to bottom,
+      hsl(var(--line-subtle) / 0.5) 0 1px,
+      transparent 1px 34px
+    );
+    --pattern-rule-fine: repeating-linear-gradient(
+      to bottom,
+      hsl(var(--line-subtle) / 0.34) 0 1px,
+      transparent 1px 22px
+    );
     --pattern-scanline: repeating-linear-gradient(
       to bottom,
-      hsl(var(--line-subtle) / 0.25) 0px,
-      hsl(var(--line-subtle) / 0.25) 1px,
+      hsl(var(--line-subtle) / 0.22) 0px,
+      hsl(var(--line-subtle) / 0.22) 1px,
       transparent 1px,
       transparent 4px
     );
+    /* Diagonal hatching: the redaction / "withheld" texture. */
+    --pattern-hatch: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--line) / 0.5) 0 1px,
+      transparent 1px 7px
+    );
+    /* Film sprockets, for the edge of a strip. */
+    --pattern-sprocket: repeating-linear-gradient(
+      to right,
+      hsl(var(--line) / 0.75) 0 10px,
+      transparent 10px 22px
+    );
   }
 
-  /* --- light theme: re-derived, not inverted ------------------------------ */
+  /* --- light theme: re-derived, not inverted -------------------------------
+     Aged paper rather than white: the same archive under a desk lamp. */
   .light {
-    --bg-base: 220 20% 97.5%;
-    --bg-sunken: 220 18% 94%;
-    --surface-1: 0 0% 100%;
-    --surface-2: 220 22% 99%;
-    --surface-3: 220 20% 96%;
-    --surface-4: 0 0% 100%;
+    --bg-base: 42 40% 92%;
+    --bg-sunken: 40 32% 85%;
+    --surface-1: 44 54% 97.5%;
+    --surface-2: 43 46% 95.5%;
+    --surface-3: 41 34% 91%;
+    --surface-4: 40 28% 87%;
 
-    --line-subtle: 220 16% 90%;
-    --line: 220 14% 84%;
-    --line-strong: 220 12% 72%;
+    --line-subtle: 38 22% 82%;
+    --line: 36 18% 71%;
+    --line-strong: 30 14% 54%;
 
-    --text-primary: 220 26% 12%;
-    --text-secondary: 220 12% 38%;
-    --text-tertiary: 220 10% 52%;
-    --text-disabled: 220 10% 68%;
+    /* Navy ink on cream paper: the dark theme turned inside out rather than
+       inverted. The hue stays navy so both themes are recognisably one brand. */
+    --text-primary: 219 44% 13%;
+    --text-secondary: 218 22% 31%;
+    /* Measured, not guessed. The token that carries metadata people actually
+       read has to clear 4.5:1 on cream, which puts the ceiling near 42%. */
+    --text-tertiary: 216 17% 40%;
+    --text-disabled: 214 12% 62%;
 
-    --accent: 168 68% 30%;
-    --accent-hover: 168 68% 26%;
-    --accent-muted: 168 52% 90%;
-    --accent-contrast: 0 0% 100%;
+    /* Coral has to go a long way down to clear AA on cream: at the dark
+       theme's 65% lightness it measures under 2:1 against the paper and fails
+       under its own button label. 42% holds both, and reads as a deep
+       terracotta - the same colour, in ink rather than in light. */
+    --accent: 6 68% 42%;
+    --accent-hover: 5 74% 34%;
+    --accent-muted: 8 62% 90%;
+    --accent-contrast: 44 60% 98%;
 
-    --status-critical: 358 62% 46%;
-    --status-high: 18 72% 44%;
-    --status-elevated: 34 82% 40%;
-    --status-guarded: 44 72% 36%;
-    --status-stable: 142 52% 32%;
-    --status-neutral: 220 9% 44%;
-    --status-info: 206 68% 42%;
+    /* Measured: at 38% lightness this scored 4.35:1 on cream, just under AA,
+       on the colour that marks a contradiction. 33% clears it. */
+    --signal-warm: 24 82% 33%;
+    --signal-caution: 36 78% 32%;
 
-    --signal-warm: 28 74% 42%;
-    --signal-caution: 38 72% 38%;
+    --status-critical: 350 62% 44%;
+    --status-high: 18 68% 42%;
+    --status-elevated: 32 76% 36%;
+    --status-guarded: 42 70% 32%;
+    --status-stable: 162 44% 28%;
+    --status-neutral: 218 12% 42%;
+    --status-info: 204 56% 38%;
 
-    --field: 220 22% 95%;
-    --field-bloom: 168 40% 62%;
+    --field: 42 36% 89%;
+    --field-bloom: 36 48% 58%;
+    --field-particle: 219 30% 46%;
 
-    --shadow-e1: 0 1px 2px rgb(16 20 28 / 0.06);
-    --shadow-e2: 0 4px 16px -4px rgb(16 20 28 / 0.1);
-    --shadow-e3: 0 16px 48px -12px rgb(16 20 28 / 0.14);
-    --shadow-e4: 0 32px 80px -16px rgb(16 20 28 / 0.18);
+    --shadow-e1: 0 1px 2px hsl(220 35% 20% / 0.1);
+    --shadow-e2: 0 8px 22px -10px hsl(220 35% 20% / 0.2);
+    --shadow-e3: 0 20px 50px -18px hsl(220 35% 20% / 0.26);
+    --shadow-e4: 0 36px 90px -26px hsl(220 35% 20% / 0.3);
 
-    /* Light mode is lit from above too, but a white highlight on a white
-       surface is invisible - the edge becomes a subtle dark underline instead. */
-    --edge-luminous: inset 0 -1px 0 hsl(220 20% 40% / 0.06);
-    --edge-luminous-strong: inset 0 -1px 0 hsl(220 20% 40% / 0.1);
+    /* On paper the engraving is a dark impression, not a light one. */
+    --edge-engraved: inset 0 0 0 1px hsl(219 30% 25% / 0.07);
+    --edge-engraved-strong: inset 0 0 0 1px hsl(219 30% 25% / 0.13);
 
-    --glow-accent: 0 0 0 1px hsl(var(--accent) / 0.28),
-      0 0 24px -8px hsl(var(--accent) / 0.35);
-    --glow-warm: 0 0 0 1px hsl(var(--signal-warm) / 0.3),
-      0 0 24px -8px hsl(var(--signal-warm) / 0.3);
+    --glow-accent: 0 0 0 1px hsl(var(--accent) / 0.4),
+      0 0 26px -10px hsl(var(--accent) / 0.4);
+    --glow-warm: 0 0 0 1px hsl(var(--signal-warm) / 0.4),
+      0 0 26px -10px hsl(var(--signal-warm) / 0.35);
 
-    --panel-translucency: 0.92;
+    --panel-translucency: 0.94;
   }
-
 
   /* density */
   [data-density="compact"] {
@@ -212,12 +260,51 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+
+    /* The landing header is sticky, so an un-padded anchor lands its target
+       underneath the header. Clear it, plus a little air. */
+    scroll-padding-top: calc(var(--console-h) + 1.5rem);
+  }
+
+  /* Stop scroll chaining: reaching the end of a panel should stop there rather
+     than handing the remaining momentum to the page behind it. The product is
+     built from nested panels, so without this a flick inside the evidence rail
+     ends up scrolling something else entirely. Harmless on elements that do
+     not scroll. */
+  * {
+    overscroll-behavior: contain;
+  }
+
+  /* Anchor jumps ease rather than teleport. Scoped away from Lenis: where
+     Lenis is running it animates the scroll position itself, and the native
+     smooth behaviour would be a second animation competing for the same
+     property. This is what the rest of the site uses, and what everyone gets
+     when Lenis is switched off for reduced motion. */
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis's own requirements: it drives the real document scroll, so it needs
+     the native smooth behaviour out of the way while it is running, and the
+     document left at its natural height. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
     @apply bg-base text-ink font-sans antialiased;
-    font-feature-settings: "cv05" 1, "ss01" 1;
+    font-feature-settings: "ss01" 1, "cv11" 1;
     text-rendering: optimizeLegibility;
+    /* The display serif ships one weight. Faux-bolding it is the single
+       fastest way to make an editorial face look cheap. */
+    font-synthesis-weight: none;
   }
 
   /* numbers must never jitter */
@@ -227,47 +314,66 @@
   }
 
   ::selection {
-    background: hsl(var(--accent) / 0.28);
+    background: hsl(var(--accent) / 0.3);
     color: hsl(var(--text-primary));
   }
 
-  /* Focus: double ring so it is visible on every surface level. */
+  /* Focus: a square brass frame held off the element by the page colour, so it
+     is legible on every surface level without touching the element's own edge. */
   :focus-visible {
     outline: none;
     box-shadow:
       0 0 0 2px hsl(var(--bg-base)),
-      0 0 0 4px hsl(var(--accent));
-    border-radius: var(--radius-sm);
+      0 0 0 3px hsl(var(--accent));
+    border-radius: 0;
   }
 
-  /* Scrollbars styled as instrument furniture, not OS chrome. */
+  /* Scrollbars as instrument furniture: square, and brass only on contact. */
   * {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--line-strong)) transparent;
   }
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--line) / 0.9);
-    border: 3px solid transparent;
+    background: hsl(var(--line) / 0.95);
+    border: 4px solid transparent;
     background-clip: content-box;
-    border-radius: 999px;
+    border-radius: 0;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--line-strong));
+    background: hsl(var(--accent) / 0.65);
     background-clip: content-box;
+  }
+
+  /* Film grain over the entire application.
+     Fixed, non-interactive, and above the content but below the cursor layer.
+     This is what ties a dense data screen to the cinematic surfaces: the same
+     emulsion sits on the hero and on a table of numbers. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: film-grain 8s steps(8) infinite;
   }
 }
 
 @layer components {
-  /* Micro-label: the uppercase tracking used for every section eyebrow. */
+  /* Micro-label: the uppercase tracking used for every section eyebrow.
+     Now mono and spaced far wider than before - 82 labels across the product
+     change character from this one rule, which is most of why the interface
+     reads as a filing system rather than a dashboard. */
   .label-micro {
-    @apply text-2xs font-medium uppercase tracking-[0.08em] text-ink-tertiary;
+    @apply font-mono text-2xs font-medium uppercase tracking-[0.2em] text-ink-tertiary;
   }
 
   /* Hairline separator used inside dense panels. */
@@ -275,61 +381,77 @@
     @apply h-px w-full bg-line-subtle;
   }
 
-  /* E1..E4 elevation recipes.
-     Every raised surface in the product resolves through these four, which is
-     why the lit top edge is applied here rather than per component: a surface
-     cannot take the drop shadow and forget the highlight. The edge is what
-     makes a dark panel read as an object catching light rather than a lighter
-     rectangle painted on the background. */
-  .surface-e1 {
-    @apply rounded-md border border-line-subtle shadow-lift-1;
-    /* Translucent so the field reads *through* the panel - that is what makes
-       a surface look suspended rather than pasted on. No backdrop-blur here:
-       a dense screen can hold twenty of these, and twenty blur passes is a
-       real frame cost for an effect nobody would notice at this alpha.
-       `SpatialPanel` adds blur for the few surfaces that earn it. */
-    background-color: hsl(var(--surface-2) / var(--panel-translucency));
-    /* A shallow top-down gradient over the flat fill.
-       A single flat colour plus a border is what makes a dark panel read as a
-       rectangle rather than a surface - real materials are brighter where they
-       face the light. Two percent of lightness across the panel is invisible
-       as a gradient and decisive as a cue: combined with the lit top edge it
-       is the whole difference between "div" and "object". */
-    background-image: linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.022) 0%,
-      hsl(0 0% 100% / 0) 42%
-    );
-  }
-  .surface-e2 {
-    @apply rounded-md border border-line bg-surface-3 shadow-lift-2;
-    background-image: linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.03) 0%,
-      hsl(0 0% 100% / 0) 46%
-    );
-  }
-  .surface-e3 {
-    @apply rounded-lg border border-line-strong bg-surface-4 shadow-lift-3;
-  }
-  .surface-e4 {
-    @apply rounded-lg border border-line-strong bg-surface-4 shadow-lift-4;
+  /* Corner registration marks, as on a printing plate or a contact sheet.
+     Eight gradients: a horizontal and a vertical bar at each corner. Drawn in
+     the background rather than with pseudo-elements so it composes onto
+     anything, including elements that already use ::before and ::after. */
+  .ticks {
+    /* Drawn in the line colour, not the accent. Registration marks appear on
+       every plate in the product; in coral they would alone account for more
+       of the page than the primary button. */
+    background-image: linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85)),
+      linear-gradient(hsl(var(--line-strong) / 0.85), hsl(var(--line-strong) / 0.85));
+    background-size: 9px 1px, 1px 9px, 9px 1px, 1px 9px, 9px 1px, 1px 9px, 9px 1px,
+      1px 9px;
+    background-position: top left, top left, top right, top right, bottom left,
+      bottom left, bottom right, bottom right;
+    background-repeat: no-repeat;
   }
 
-  /* Interactive card: lift means "actionable"; the accent bar means "active". */
+  /* E1..E4 elevation recipes.
+     Every raised surface resolves through these four, which is why the
+     engraved frame is applied here rather than per component: a surface cannot
+     take the drop shadow and forget the frame. Matte fills, no gradient - the
+     previous system's top-down sheen was glass, and this one is metal. */
+  .surface-e1 {
+    @apply border border-line-subtle shadow-lift-1;
+    background-color: hsl(var(--surface-2) / var(--panel-translucency));
+  }
+  .surface-e2 {
+    @apply border border-line bg-surface-3 shadow-lift-2;
+  }
+  .surface-e3 {
+    @apply border border-line-strong bg-surface-4 shadow-lift-3;
+  }
+  .surface-e4 {
+    @apply border border-line-strong bg-surface-4 shadow-lift-4;
+  }
+
+  /* Interactive card. The lift is gone: a plate does not hover. What changes
+     is the light on its edge - the top rule warms to brass, which is a far
+     quieter signal and survives being used on a hundred rows at once. */
   .card-interactive {
-    @apply surface-e1 transition-[background-color,border-color,box-shadow,transform] duration-fast ease-out;
+    @apply surface-e1 relative transition-[background-color,border-color,box-shadow] duration-fast ease-out;
+  }
+  .card-interactive::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-base;
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--accent) / 0.85),
+      transparent
+    );
   }
   .card-interactive:hover {
-    @apply -translate-y-[2px] border-line bg-surface-3 shadow-lift-2;
+    @apply border-line bg-surface-3;
+  }
+  .card-interactive:hover::before {
+    @apply opacity-100;
   }
   .card-interactive:active {
-    @apply translate-y-0 scale-[0.995];
+    @apply bg-surface-2;
   }
 
   /* Skeleton shimmer that mirrors real layout dimensions. */
   .skeleton {
-    @apply relative overflow-hidden rounded-sm bg-surface-3;
+    @apply relative overflow-hidden bg-surface-3;
   }
   .skeleton::after {
     content: "";
@@ -337,21 +459,46 @@
     background: linear-gradient(
       90deg,
       transparent,
-      hsl(var(--text-primary) / 0.045),
+      hsl(var(--text-primary) / 0.07),
       transparent
     );
   }
 
-  /* The blueprint field used behind hero + spatial surfaces. */
+  /* The ledger field behind hero and spatial surfaces. Ruled paper, seen at an
+     angle through the dark. */
   .field-grid {
-    background-image: var(--pattern-grid-fine);
-    background-size: 32px 32px;
+    background-image: var(--pattern-rule-fine);
     background-position: center;
   }
 
   /* Vignette that pushes the eye toward the centre of a spatial canvas. */
   .vignette {
-    mask-image: radial-gradient(ellipse 78% 70% at 50% 45%, #000 42%, transparent 100%);
+    mask-image: radial-gradient(ellipse 76% 68% at 50% 46%, #000 40%, transparent 100%);
+  }
+
+    /* A speck of dust in the beam.
+     Everything that does not vary per particle lives here rather than in an
+     inline style. Inline floats are a hydration hazard: React serialises
+     `1.9479956` to `1.948px` on the server and keeps the raw number on the
+     client, and the two do not compare equal. */
+  .mote {
+    position: absolute;
+    border-radius: 9999px;
+    opacity: 0;
+    background-color: hsl(var(--field-particle));
+    box-shadow: 0 0 6px hsl(var(--field-particle) / 0.5);
+  }
+
+  /* A brass rule with weight at the left, used to open a section. */
+  .rule-brass {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      hsl(var(--accent) / 0.9),
+      hsl(var(--accent) / 0.25) 18%,
+      hsl(var(--line) / 0.7) 46%,
+      transparent
+    );
   }
 }
 
@@ -375,6 +522,27 @@
   .text-pretty {
     text-wrap: pretty;
   }
+
+  /* Letterbox bars, for surfaces that are meant to read as a frame of film. */
+  .letterbox::before,
+  .letterbox::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--letterbox-h, 2.25rem);
+    background: hsl(var(--bg-sunken));
+    z-index: 20;
+    pointer-events: none;
+  }
+  .letterbox::before {
+    top: 0;
+    border-bottom: 1px solid hsl(var(--line-subtle) / 0.8);
+  }
+  .letterbox::after {
+    bottom: 0;
+    border-top: 1px solid hsl(var(--line-subtle) / 0.8);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -392,26 +560,38 @@
   .skeleton::after {
     display: none;
   }
+  body::after {
+    animation: none;
+  }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --line-subtle: 220 10% 30%;
-    --line: 220 10% 38%;
-    --text-secondary: 220 12% 82%;
-    --text-tertiary: 220 10% 68%;
+    --line-subtle: 30 12% 32%;
+    --line: 30 12% 40%;
+    --text-secondary: 34 14% 84%;
+    --text-tertiary: 32 12% 70%;
+  }
+  body::after {
+    display: none;
   }
 }
 
-/* Custom cursor: the native pointer, reskinned as a sky-blue dart. Being a real
-   CSS cursor it has no lag. Elements that declare their own cursor (resize,
-   grab, not-allowed) are excluded via [class*="cursor-"] so they keep it. */
+/* --------------------------------------------------------------------------
+   Cursor: a machinist's crosshair rather than an arrow.
+
+   A real CSS cursor, so it has no lag. The viewfinder brackets that snap to
+   interactive elements are drawn separately in JS (components/cursor); they are
+   allowed to lag because they are commentary, while this is the pointer itself.
+   Elements that declare their own cursor (resize, grab, not-allowed) are
+   excluded via [class*="cursor-"] so they keep it.
+   -------------------------------------------------------------------------- */
 html[data-cursor="custom"] {
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='%237DD3FC' stroke='%230B0D10' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
-      5 4,
-    default;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M5 3.5 22.5 11.2 14 13.8 10.6 22.4Z' fill='%23BAE6FD' stroke='%230B0D10' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3.6' fill='none' stroke='white' stroke-opacity='.85' stroke-width='3.8'/%3E%3Ccircle cx='21' cy='21' r='3.6' fill='none' stroke='%237DD3FC' stroke-width='1.9'/%3E%3C/svg%3E")
-      5 4,
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg stroke='%2309101C' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M13 2.5v6.2M13 17.3v6.2M2.5 13h6.2M17.3 13h6.2'/%3E%3C/g%3E%3Cg stroke='%23F2765C' stroke-width='1.25' stroke-linecap='round'%3E%3Cpath d='M13 2.5v6.2M13 17.3v6.2M2.5 13h6.2M17.3 13h6.2'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='1' fill='%23F2765C'/%3E%3C/svg%3E")
+      13 13,
+    crosshair;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg stroke='%2309101C' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M13 1.8v5M13 19.2v5M1.8 13h5M19.2 13h5'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='5.6' fill='none' stroke='%2309101C' stroke-opacity='.85' stroke-width='3.2'/%3E%3Cg stroke='%23FF8E73' stroke-width='1.25' stroke-linecap='round'%3E%3Cpath d='M13 1.8v5M13 19.2v5M1.8 13h5M19.2 13h5'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='5.6' fill='none' stroke='%23FF8E73' stroke-width='1.4'/%3E%3Ccircle cx='13' cy='13' r='1.3' fill='%23FF8E73'/%3E%3C/svg%3E")
+      13 13,
     pointer;
   cursor: var(--cursor-default);
 }
@@ -468,36 +648,15 @@ html[data-cursor="custom"]
   cursor: text;
 }
 
-/* Sign-in room: light shafts drifting through the lamp's beam. */
-.lamp-rays {
-  background: repeating-linear-gradient(
-    96deg,
-    transparent 0 26px,
-    hsl(var(--lamp) / 0.055) 26px 31px,
-    transparent 31px 58px
-  );
-  background-size: 200% 100%;
-  animation: lamp-rays 14s ease-in-out infinite alternate;
-}
-@keyframes lamp-rays {
-  0% {
-    background-position: 0% 0;
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    background-position: 40% 0;
-    opacity: 0.65;
-  }
-}
+/* --------------------------------------------------------------------------
+   Film grain keyframes.
 
-/* Film grain: a stepped jitter of static noise, so it reads as grain rather
-   than as a texture sliding across the screen. The layer overhangs the
-   viewport by 50% of itself on each side, and translate percentages are of the
-   layer (200% of the viewport), so every offset must stay within ±25% or an
-   edge of the screen is left uncovered and shows as a band. */
+   A stepped jitter, so it reads as emulsion rather than as a texture sliding
+   across the screen. The layer overhangs the viewport by 50% of itself on each
+   side, and translate percentages are of the layer (200% of the viewport), so
+   every offset must stay within +/-25% or an edge of the screen is left
+   uncovered and shows as a band.
+   -------------------------------------------------------------------------- */
 .film-grain {
   position: absolute;
   inset: -50%;
@@ -517,9 +676,66 @@ html[data-cursor="custom"]
   80% { transform: translate(2%, 14%); }
   90% { transform: translate(-6%, 6%); }
 }
+
+/* Dust drifting through a projected beam. Used on the sign-in room. */
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate3d(var(--drift-x, 14px), -120px, 0); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Atmosphere.
+
+   The cinematic layer on the landing page. Every animation here is transform
+   or opacity only - no layout, no filters animated per frame - so the whole
+   atmosphere composites on the GPU and costs nothing measurable while a
+   visitor reads. Durations are in tens of seconds: anything that completes
+   fast enough to notice as a loop stops reading as a room and starts reading
+   as a banner advert.
+   -------------------------------------------------------------------------- */
+
+/* The window light swings slowly, as if the sun were moving. */
+@keyframes shaft-swing {
+  0%, 100% { transform: skewX(-15deg) translate3d(-3%, 0, 0) scaleX(1); opacity: 0.75; }
+  50% { transform: skewX(-10deg) translate3d(5%, 0, 0) scaleX(1.12); opacity: 1; }
+}
+
+/* An anamorphic streak: the horizontal flare a wide lens throws off a
+   highlight. Breathing width rather than position, so it reads as the lens
+   responding to light rather than as an object sliding. */
+@keyframes flare-breathe {
+  0%, 100% { transform: scaleX(0.82) scaleY(1); opacity: 0.4; }
+  50% { transform: scaleX(1.15) scaleY(1.3); opacity: 0.75; }
+}
+
+/* Motes lifting through the beam. `--mote-x` and `--mote-rise` are set per
+   particle so no two take the same path. */
+@keyframes mote {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: var(--mote-peak, 0.7); }
+  85% { opacity: var(--mote-peak, 0.7); }
+  100% {
+    transform: translate3d(var(--mote-x, 20px), var(--mote-rise, -340px), 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* A projector gate opening: the first second of the landing page. */
+@keyframes gate-open {
+  0% { opacity: 0; transform: scale(1.04); }
+  18% { opacity: 0.55; }
+  26% { opacity: 0.2; }
+  42% { opacity: 0.9; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* The global reduced-motion rule above already neutralises every animation;
+   this names the ambient ones explicitly so the intent survives a refactor. */
 @media (prefers-reduced-motion: reduce) {
   .film-grain,
-  .lamp-rays {
-    animation: none;
+  .atmosphere * {
+    animation: none !important;
   }
 }

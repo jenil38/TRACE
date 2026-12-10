@@ -4,10 +4,15 @@ import { BRAND } from "@/lib/brand";
 /**
  * The TRACE mark.
  *
- * Three stacked evidence planes with a single line descending through them to
- * one anchored node - the trace itself. The glyph draws the product's central
- * claim rather than decorating it: a conclusion at the bottom, connected
- * upward through every layer it rests on, back to the source.
+ * A registration target locked onto one line of one page: corner ticks framing
+ * a plate, three rules standing for the document, and a brass reticle sitting
+ * on the middle one.
+ *
+ * The glyph draws the product's central claim rather than decorating it. The
+ * claim is not "layers of evidence" - that was the old mark, and it described
+ * storage. It is that any statement can be resolved to the exact line it came
+ * from, which is an act of *aiming*: the reticle is the whole idea, and it is
+ * the only part in brass.
  *
  * Drawn, not sourced. A glyph lifted from an icon set would undercut the
  * "this was deliberately designed" claim the rest of the product makes.
@@ -20,39 +25,42 @@ export function Mark({ className }: { className?: string }) {
       className={cn("shrink-0", className)}
       aria-hidden
     >
-      {/* three evidence planes, receding */}
+      {/* the plate: four corner registration ticks, never a closed box - a
+          closed box reads as a container, and this is a field of view */}
       <path
-        d="M12 2.5 21 7l-9 4.5L3 7l9-4.5Z"
+        d="M3.2 7.4V3.2h4.2M16.6 3.2h4.2v4.2M20.8 16.6v4.2h-4.2M7.4 20.8H3.2v-4.2"
         stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
+        strokeWidth="1.35"
+        strokeLinecap="square"
         className="text-ink-secondary"
       />
+
+      {/* the document: lines of text, unresolved */}
       <path
-        d="M3 12l9 4.5L21 12"
+        d="M7.6 9.1h8.8M7.6 14.9h8.8"
         stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-        className="text-ink-tertiary"
-      />
-      <path
-        d="M3 16.8l9 4.5 9-4.5"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-        className="text-ink-tertiary opacity-55"
-      />
-      {/* the trace: source node, descending through every layer to the
-          conclusion. This is the only accent-coloured element in the mark. */}
-      <path
-        d="M12 7v13.4"
-        stroke="currentColor"
-        strokeWidth="1.1"
+        strokeWidth="1.2"
         strokeLinecap="round"
-        strokeDasharray="1.6 2.1"
-        className="text-accent opacity-70"
+        className="text-ink-tertiary opacity-60"
       />
-      <circle cx="12" cy="7" r="1.9" className="fill-accent" />
+
+      {/* the located line, and the reticle on it */}
+      <path
+        d="M7.6 12h8.8"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        className="text-accent"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="2.7"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        className="text-accent"
+      />
+      <circle cx="12" cy="12" r="0.95" className="fill-accent" />
     </svg>
   );
 }
@@ -60,9 +68,13 @@ export function Mark({ className }: { className?: string }) {
 /**
  * Mark plus wordmark.
  *
+ * Set in the display serif rather than the UI grotesque. Four letters at wide
+ * tracking in a high-contrast face is a mark; the same four in the interface
+ * font is a label that happens to be in the corner.
+ *
  * `descriptor` adds the second line ("Evidence Intelligence") for places where
- * a four-letter name alone would not say what the product is - the rail, the
- * login card. Omit it in dense contexts where the surrounding UI already
+ * a four-letter name alone would not say what the product is - the console,
+ * the sign-in card. Omit it in dense contexts where the surrounding UI already
  * establishes that.
  */
 export function Wordmark({
@@ -74,29 +86,29 @@ export function Wordmark({
   descriptor?: boolean;
   size?: "sm" | "md" | "lg";
 }) {
-  const glyph = { sm: "size-[18px]", md: "size-[22px]", lg: "size-7" }[size];
+  const glyph = { sm: "size-[19px]", md: "size-[23px]", lg: "size-[30px]" }[size];
   const type = {
-    sm: "text-xs tracking-[0.16em]",
-    md: "text-sm tracking-[0.18em]",
-    lg: "text-md tracking-[0.2em]",
+    sm: "text-[0.95rem] tracking-[0.3em]",
+    md: "text-[1.15rem] tracking-[0.32em]",
+    lg: "text-[1.6rem] tracking-[0.34em]",
   }[size];
 
   return (
     <span className={cn("flex min-w-0 items-center gap-2.5", className)}>
       <Mark className={glyph} />
       <span className="min-w-0">
-        {/* Letter-spaced caps: at four characters a wordmark needs the tracking
-            to read as a mark rather than as a shouted word. */}
         <span
           className={cn(
-            "block font-display font-medium leading-none text-ink",
+            // The right padding compensates for the trailing letter-space, so
+            // the mark still looks optically centred against what follows it.
+            "block pr-[0.3em] font-display uppercase leading-none text-ink",
             type,
           )}
         >
           {BRAND.name}
         </span>
         {descriptor && (
-          <span className="mt-1 block font-mono text-[9px] uppercase leading-none tracking-[0.14em] text-ink-tertiary">
+          <span className="mt-1.5 block font-mono text-[9px] uppercase leading-none tracking-[0.22em] text-ink-tertiary">
             {BRAND.descriptor}
           </span>
         )}

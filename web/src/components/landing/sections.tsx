@@ -8,20 +8,28 @@ import {
   Database,
   Layers,
   Quote,
-  ShieldCheck,
   Workflow,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/primitives";
 import { Button } from "@/components/primitives/button";
 
+/**
+ * A chapter of the document.
+ *
+ * Numbered, opened by a brass rule, and titled in the display serif. The
+ * number is not decoration: these three sections answer the three questions a
+ * technical reader asks in order, and numbering them says the page knows that.
+ */
 function Section({
+  index,
   eyebrow,
   title,
   lede,
   children,
   className,
 }: {
+  index: string;
   eyebrow: string;
   title: React.ReactNode;
   lede?: string;
@@ -30,19 +38,25 @@ function Section({
 }) {
   return (
     <section className={cn("border-b border-line-subtle", className)}>
-      <div className="mx-auto max-w-[100rem] px-5 py-20 lg:px-10">
+      <div className="mx-auto max-w-[100rem] px-5 py-24 lg:px-10">
         <Reveal>
-          <p className="label-micro mb-4">{eyebrow}</p>
-          <h2 className="max-w-[24ch] font-display text-3xl leading-[1.1] tracking-[-0.015em] text-ink">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="font-mono text-2xs tracking-[0.2em] text-accent">
+              {index}
+            </span>
+            <span className="label-micro">{eyebrow}</span>
+            <span aria-hidden className="rule-brass h-px flex-1 opacity-40" />
+          </div>
+          <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.02] tracking-[-0.022em] text-ink">
             {title}
           </h2>
           {lede && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary text-pretty">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary text-pretty">
               {lede}
             </p>
           )}
         </Reveal>
-        {children && <div className="mt-12">{children}</div>}
+        {children && <div className="mt-14">{children}</div>}
       </div>
     </section>
   );
@@ -82,19 +96,39 @@ const LAYERS = [
 export function ArchitectureSection() {
   return (
     <Section
+      index="01"
       eyebrow="Architecture"
-      title="Engineered, not assembled."
+      title={
+        <>
+          Engineered, <span className="italic text-accent">not assembled.</span>
+        </>
+      }
       lede="The whole system is designed around one rule: it must be possible, months later, to reconstruct exactly why a decision was made and on what evidence."
     >
-      <div className="grid gap-px overflow-hidden rounded-md border border-line-subtle bg-line-subtle lg:grid-cols-4">
+      <div className="grid gap-px border border-line-subtle bg-line-subtle lg:grid-cols-4">
         {LAYERS.map((l, i) => (
-          <Reveal key={l.label} delay={i * 0.05} className="bg-surface-2 p-5">
-            <div className="flex items-center gap-2">
-              <l.icon className="size-4 text-ink-tertiary" />
-              <h3 className="text-sm font-medium text-ink">{l.label}</h3>
+          <Reveal
+            key={l.label}
+            delay={i * 0.05}
+            className="group relative bg-surface-1/80 p-6 transition-colors duration-base hover:bg-surface-2"
+          >
+            {/* the layer's index, set as a tab number on the plate */}
+            <span className="absolute right-5 top-5 font-mono text-2xs text-ink-disabled">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-px bg-accent opacity-0 transition-opacity duration-base group-hover:opacity-70"
+            />
+            <div className="flex items-center gap-2.5">
+              <l.icon className="size-4 text-accent" />
+              <h3 className="font-display text-lg leading-none text-ink">{l.label}</h3>
             </div>
-            <p className="mt-2 font-mono text-2xs text-accent">{l.tech}</p>
-            <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+            <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink-tertiary">
+              {l.tech}
+            </p>
+            <span aria-hidden className="mt-4 block h-px w-8 bg-accent/40" />
+            <p className="mt-4 text-xs leading-relaxed text-ink-secondary">
               {l.detail}
             </p>
           </Reveal>
@@ -102,7 +136,7 @@ export function ArchitectureSection() {
       </div>
 
       <Reveal delay={0.2}>
-        <div className="mt-8 grid gap-6 rounded-md border border-line-subtle bg-surface-2 p-6 md:grid-cols-3">
+        <div className="mt-px grid gap-px border border-line-subtle bg-line-subtle md:grid-cols-3">
           {[
             [
               "Hybrid retrieval, always",
@@ -117,9 +151,9 @@ export function ArchitectureSection() {
               "Naive fixed-window chunking is the biggest cause of bad citations. Table rows and numbered clauses are hard boundaries, and every chunk keeps its page and source provenance so a citation reopens the exact page with the chunk highlighted.",
             ],
           ].map(([t, d]) => (
-            <div key={t}>
-              <h4 className="text-sm font-medium text-ink">{t}</h4>
-              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{d}</p>
+            <div key={t} className="bg-surface-1/60 p-6">
+              <h4 className="font-display text-md leading-snug text-ink">{t}</h4>
+              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">{d}</p>
             </div>
           ))}
         </div>
@@ -166,15 +200,30 @@ const EVALUATION_METHOD: [string, string][] = [
 export function EvaluationSection() {
   return (
     <Section
+      index="02"
       eyebrow="Evaluation"
-      title="Measured, not asserted."
+      title={
+        <>
+          Measured, <span className="italic text-accent">not asserted.</span>
+        </>
+      }
       lede="The harness grades retrieval and answer quality against a labelled evaluation set. Results are produced per run and shown with their sample sizes in the Evaluation Lab - there are no published scores here, because a number without the run behind it is decoration."
     >
-      <div className="grid gap-px overflow-hidden rounded-md border border-line-subtle bg-line-subtle sm:grid-cols-2">
+      <div className="grid gap-px border border-line-subtle bg-line-subtle sm:grid-cols-2">
         {EVALUATION_METHOD.map(([label, body], i) => (
-          <Reveal key={label} delay={i * 0.04} className="bg-surface-2 p-5">
-            <p className="text-sm font-medium text-ink">{label}</p>
-            <p className="mt-2 text-2xs leading-relaxed text-ink-tertiary">{body}</p>
+          <Reveal
+            key={label}
+            delay={i * 0.04}
+            className="group relative bg-surface-1/70 p-6 transition-colors duration-base hover:bg-surface-2"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-y-6 left-0 w-px bg-accent opacity-0 transition-opacity duration-base group-hover:opacity-60"
+            />
+            <p className="font-display text-md leading-snug text-ink">{label}</p>
+            <p className="mt-3 text-2xs leading-relaxed tracking-normal text-ink-tertiary">
+              {body}
+            </p>
           </Reveal>
         ))}
       </div>
@@ -226,22 +275,33 @@ const SECURITY = [
 export function SecuritySection() {
   return (
     <Section
+      index="03"
       eyebrow="Security & auditability"
-      title="Built to be examined."
+      title={
+        <>
+          Built to be <span className="italic text-accent">examined.</span>
+        </>
+      }
       lede="Compliance is not a feature bolted on at the end. It is the constraint that produced the data model."
     >
-      <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+      {/* Set as a numbered schedule rather than a card grid: these are clauses,
+          and clauses are read down a page with a rule between them. */}
+      <div className="grid md:grid-cols-2 xl:grid-cols-3">
         {SECURITY.map(([t, d], i) => (
-          <Reveal key={t} delay={i * 0.04}>
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent" />
-              <div>
-                <h3 className="text-sm font-medium text-ink">{t}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary text-pretty">
-                  {d}
-                </p>
-              </div>
+          <Reveal
+            key={t}
+            delay={i * 0.04}
+            className="border-t border-line-subtle py-6 pr-8 xl:pr-12"
+          >
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-2xs tracking-[0.16em] text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-display text-lg leading-snug text-ink">{t}</h3>
             </div>
+            <p className="mt-2.5 pl-8 text-xs leading-relaxed text-ink-secondary text-pretty">
+              {d}
+            </p>
           </Reveal>
         ))}
       </div>
@@ -255,13 +315,17 @@ export function CtaSection() {
   return (
     <section className="relative overflow-hidden">
       <div className="field-grid absolute inset-0 opacity-40" aria-hidden />
-      <div className="relative mx-auto max-w-[100rem] px-5 py-24 text-center lg:px-10">
+      <div className="relative mx-auto max-w-[100rem] px-5 py-28 text-center lg:px-10">
         <Reveal>
-          <Quote className="mx-auto size-5 text-accent" />
-          <h2 className="mx-auto mt-6 max-w-[20ch] font-display text-3xl leading-[1.1] tracking-[-0.015em] text-ink">
-            See it on a real case.
+          <span
+            aria-hidden
+            className="ticks mx-auto mb-10 block h-12 w-full max-w-md opacity-60"
+          />
+          <Quote className="mx-auto size-4 text-accent" />
+          <h2 className="mx-auto mt-6 max-w-[16ch] font-display text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] tracking-[-0.024em] text-ink">
+            See it on a <span className="italic text-accent">real case.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ink-secondary">
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-ink-secondary">
             One fully populated investigation: eight documents, twenty-three
             entities, fourteen findings, three contradictions, one failed scan and
             a thirty-six-event ledger. All fictional.

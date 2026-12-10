@@ -7,17 +7,24 @@ import { use3DEnabled } from "@/hooks";
 import { useFieldState } from "./field-store";
 
 /**
- * The single persistent WebGL layer behind the product.
+ * The single persistent ambient layer behind the product.
  *
- * One context for the whole application. Before this existed, each `SceneWrapper`
- * created its own `<Canvas>` and the landing page mounted two at once - browsers
- * cap simultaneous contexts (~16) and evict the oldest, which shows up as a
- * scene silently going blank rather than as an error.
+ * One WebGL context for the whole application. Before this existed, each
+ * `SceneWrapper` created its own `<Canvas>` and the landing page mounted two at
+ * once - browsers cap simultaneous contexts (~16) and evict the oldest, which
+ * shows up as a scene silently going blank rather than as an error.
  *
- * Mounted once in the product shell and once on the landing page, at z-index 0.
- * Everything else composites above it. If WebGL is unavailable, the same visual
- * intent is carried by a CSS gradient - so no layout, contrast or workflow
- * depends on the canvas existing.
+ * The room itself is CSS, deliberately. It is a warm dark archive lit from one
+ * high window: ruled paper running the full width, a shaft of light falling
+ * across it from the upper left, columns marking the ledger, and dark corners.
+ *
+ * It is drawn flat, not in perspective. The previous version raked a grid into
+ * the floor and lit a horizon across it, which gave every page a vanishing
+ * point and a skyline - a landscape. This product is not a landscape; it is a
+ * document on a table, seen from above. Flat rules say that in one decision.
+ *
+ * If WebGL is unavailable the same visual intent survives intact, so no layout,
+ * contrast or workflow depends on the canvas existing.
  */
 
 const FieldHost = dynamic(() => import("./field-host"), { ssr: false });
@@ -39,7 +46,7 @@ export function FieldCanvas({
    * meant one of them went blank - and the one that lost was the one carrying
    * data. Ambient motion is worth a context on the landing page, where it is
    * the subject; it is not worth one behind a working dashboard, where the CSS
-   * floor already carries the entire look.
+   * room already carries the entire look.
    */
   webgl?: boolean;
 }) {
@@ -49,87 +56,66 @@ export function FieldCanvas({
   return (
     <div
       aria-hidden
-      style={{ opacity: dimmed ? 0.45 : 1 }}
+      style={{ opacity: dimmed ? 0.4 : 1 }}
       className={cn(
         "pointer-events-none fixed inset-0 z-0 overflow-hidden bg-field",
         "transition-opacity duration-deliberate ease-out",
         className,
       )}
     >
-      {/* The CSS floor. Always painted, so the field has a defined look before
-          the canvas loads, if it never loads, and behind it once it does. */}
-      {/* Directional light, not a blob.
-          This was two large radial gradients - a soft coloured mass sitting in
-          the upper-left of every page, which is the "giant blurred colour blob"
-          look the brief rules out and the single biggest reason the landing
-          read as a generic AI startup. Replaced with a shallow linear wash from
-          the top edge plus a very wide, very faint floor: the same sense of an
-          illuminated space, but it behaves like light entering a room rather
-          than a coloured shape floating in one. Kept under 6% alpha so it
-          never competes with a panel edge. */}
+      {/* The paper. Ruled the full width of the viewport and held at a low
+          alpha: close enough to read as a surface with a grain, far enough
+          from legible that it never competes with a real table of numbers. */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 opacity-[0.55]"
         style={{
-          background:
-            "linear-gradient(180deg, hsl(var(--field-bloom) / 0.055) 0%, transparent 38%)," +
-            "radial-gradient(140% 55% at 50% 108%, hsl(var(--field-bloom) / 0.04), transparent 70%)",
-        }}
-      />
-      <div className="field-grid absolute inset-0 opacity-[0.28]" />
-
-      {/* The receding floor.
-          This carries the depth, in CSS, deliberately. The WebGL lattice above
-          it kept failing to size itself and shipped as a black screen more than
-          once; depth that the product's whole identity rests on should not
-          depend on a renderer measuring its container correctly. A perspective-
-          transformed grid is bulletproof, costs nothing, works on mobile and
-          under reduced motion, and reads as the analytical surface a case is
-          laid out on. WebGL is now enhancement on top of this, not the floor. */}
-      <div
-        className="absolute inset-x-[-60%] bottom-0 h-[46%] origin-bottom"
-        style={{
-          transform: "perspective(340px) rotateX(64deg)",
           backgroundImage:
-            "repeating-linear-gradient(to right, hsl(var(--accent) / 0.16) 0 1px, transparent 1px 68px)," +
-            "repeating-linear-gradient(to bottom, hsl(var(--accent) / 0.13) 0 1px, transparent 1px 68px)",
-          maskImage:
-            "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 34%, transparent 78%)",
-          WebkitMaskImage:
-            "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 34%, transparent 78%)",
+            "repeating-linear-gradient(to bottom, hsl(var(--line-subtle) / 0.42) 0 1px, transparent 1px 38px)",
         }}
       />
 
-      {/* Horizon: a single thin line where the floor meets the dark, with a
-          shallow glow above it. One lit edge does more for depth than any
-          amount of atmosphere. */}
+      {/* Ledger columns: four verticals, much fainter than the rules. Two axes
+          at different weights is what separates ruled paper from graph paper. */}
       <div
-        className="absolute inset-x-0"
+        className="absolute inset-0 opacity-[0.5]"
         style={{
-          top: "54%",
-          height: "1px",
-          background:
-            "linear-gradient(to right, transparent, hsl(var(--accent) / 0.22) 26%, hsl(var(--accent) / 0.30) 50%, hsl(var(--accent) / 0.22) 74%, transparent)",
+          backgroundImage:
+            "repeating-linear-gradient(to right, hsl(var(--line-subtle) / 0.3) 0 1px, transparent 1px 25vw)",
         }}
       />
+
+      {/* The shaft. One directional light entering from the upper left, warm,
+          and wide enough that it reads as a window rather than a spotlight.
+          Skewed so it falls across the page instead of straight down it. */}
       <div
-        className="absolute inset-x-0"
+        className="absolute -inset-y-[20%] left-[-10%] w-[70%] opacity-[0.5]"
         style={{
-          top: "42%",
-          height: "12%",
+          transform: "skewX(-14deg)",
           background:
-            "linear-gradient(to top, hsl(var(--accent) / 0.05), transparent)",
+            "linear-gradient(100deg, transparent, hsl(var(--field-bloom) / 0.09) 42%, hsl(var(--field-bloom) / 0.035) 62%, transparent 78%)",
+          filter: "blur(22px)",
+        }}
+      />
+
+      {/* Where the shaft lands: a shallow pool of warmth low on the page. */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[42%]"
+        style={{
+          background:
+            "radial-gradient(120% 100% at 32% 120%, hsl(var(--field-bloom) / 0.07), transparent 68%)",
         }}
       />
 
       {caps.enabled && webgl && <FieldHost intensity={intensity} />}
 
-      {/* Vignette: keeps the viewport edges dark so panel borders stay crisp
-          wherever the bloom happens to drift. */}
+      {/* Dark corners. Heavier than the previous vignette because the room is
+          warmer: without it the light leak spreads to the edges and the whole
+          frame turns sepia, which reads as a filter rather than as lighting. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 100% at 50% 50%, transparent 45%, hsl(var(--field) / 0.85) 100%)",
+            "radial-gradient(125% 105% at 42% 38%, transparent 34%, hsl(var(--field) / 0.72) 76%, hsl(var(--bg-sunken) / 0.95) 100%)",
         }}
       />
     </div>
